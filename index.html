@@ -777,6 +777,37 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .rubric-material-card .material-copy-link:is(:hover,:focus-visible){background:var(--accent-soft);outline:2px solid currentColor;outline-offset:2px}
 .material-copy-link svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
+<style>
+/* Названия разделов и подразделов в боковом меню */
+.sidebar .nav :is(button[data-go], .rubric-nav-item) > span{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:normal;
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+}
+.sidebar .nav .rubric-nav-row .rubric-name{overflow-wrap:normal}
+.sidebar .nav .rubric-nav-row .rubric-nav-item{gap:6px;padding-inline:6px}
+@media(min-width:761px){
+  :root, :root[data-design="1"]{--sidebar:292px}
+}
+@media(max-width:760px){
+  .sidebar .nav .rubric-nav-row{
+    display:grid;
+    grid-template-columns:16px minmax(0,1fr) 34px 34px;
+  }
+  .sidebar .nav .rubric-nav-row .rubric-drag-handle{grid-column:1}
+  .sidebar .nav .rubric-nav-row .rubric-nav-edit{grid-column:3}
+  .sidebar .nav .rubric-nav-row .rubric-nav-delete{grid-column:4}
+}
+@media(max-width:300px){
+  .sidebar .nav .rubric-nav-row .rubric-nav-item{grid-column:2 / -1}
+  .sidebar .nav .rubric-nav-row .rubric-nav-edit{grid-column:3;grid-row:2}
+  .sidebar .nav .rubric-nav-row .rubric-nav-delete{grid-column:4;grid-row:2}
+}
+</style>
 </head>
 <body><div id="water-ripple-layer" aria-hidden="true"></div>
 <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
