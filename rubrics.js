@@ -285,7 +285,8 @@ const toolDescriptions={
   'surface-parking-configurator':'Компоновка наземных парковочных мест.',
   'massing-platforms':'Переход к версиям LITE и FULL для массинга.',
   'masonry-sp15':'Проверка гибкости кирпичных стен и перегородок по СП 15.13330.2020.',
-  'lintels':'Подбор железобетонных перемычек и прогонов для проёмов.'
+  'lintels':'Подбор железобетонных перемычек и прогонов для проёмов.',
+  'temperature-joints':'Проверка предельного расстояния между температурно-усадочными швами по СП 63, п. 10.2.3.'
 };
 // Date shown on cards is the last GitHub commit touching the linked SITE FILE.
 // External resources (Google Docs etc.) do not have a reliable GitHub file date.

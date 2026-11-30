@@ -123,6 +123,14 @@
           "primary": false,
           "status": "",
           "archived": false
+        },
+        {
+          "id": "temperature-joints",
+          "name": "11 · Калькулятор температурно-усадочных швов",
+          "url": "/tools/temperature-joints/",
+          "primary": false,
+          "status": "",
+          "archived": false
         }
       ]
     },
