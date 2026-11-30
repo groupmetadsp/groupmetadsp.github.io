@@ -11,6 +11,14 @@
           "primary": true,
           "status": "development",
           "archived": false
+        },
+        {
+          "id": "meta-process",
+          "name": "МЕТА Процессы",
+          "url": "/tools/meta-process/",
+          "primary": false,
+          "status": "",
+          "archived": false
         }
       ]
     }
