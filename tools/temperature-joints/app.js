@@ -276,7 +276,14 @@ function openNormMap(id,trigger){
  const controls=document.createElement('div');controls.className='map-tools';controls.innerHTML='<label>Лист карты<select id="mapSheet">'+items.map(([name],i)=>'<option value="'+i+'">'+esc(name)+'</option>').join('')+'</select></label><div class="map-zoom"><button type="button" id="mapZoomOut" class="secondary" aria-label="Уменьшить карту">−</button><output id="mapZoomValue">100%</output><button type="button" id="mapZoomIn" class="secondary" aria-label="Увеличить карту">+</button><button type="button" id="mapFit" class="secondary">По ширине</button></div>';body.append(controls);
  const note=document.createElement('p');note.className='dialog-note';note.textContent='Колесо — масштаб · Перетаскивание — перемещение. Температуру определите по изотермам и введите снизу.';body.append(note);
  const viewer=document.createElement('div');viewer.className='norm-map-viewer';viewer.tabIndex=0;viewer.setAttribute('aria-label','Карта с увеличением и прокруткой');const img=document.createElement('img');img.className='norm-map-image';img.alt='Карта '+number+' СП20: нормативные значения '+(isMin?'минимальной':'максимальной')+' температуры воздуха';img.draggable=false;viewer.append(img);body.append(viewer);
- const credit=document.createElement('p');credit.className='map-credit';body.append(credit);
+ const mapStatus=document.createElement('p');
+ mapStatus.className='meta';
+ mapStatus.setAttribute('role','status');
+ mapStatus.hidden=true;
+ viewer.before(mapStatus);
+ img.addEventListener('load',()=>{mapStatus.hidden=true;});
+ img.addEventListener('error',()=>{mapStatus.textContent='Не удалось загрузить карту. Откройте исходный PDF по ссылке под картой.';mapStatus.hidden=false;});
+  const credit=document.createElement('p');credit.className='map-credit';body.append(credit);
  const inputLabel=document.createElement('label');inputLabel.textContent='Определённое вами значение '+id+', °C';const draft=document.createElement('input');draft.type='number';draft.step='any';draft.id='mapTemperatureValue';draft.value=$(id).value;inputLabel.append(draft);body.append(inputLabel);
  const info=document.createElement('p');info.className='meta';info.textContent='Значение вводится вручную по карте для места строительства. Кнопка «Применить» запишет его вместе с номером карты и листа в исходные данные расчёта.';body.append(info);
  const footer=parameterDialog.querySelector('.dialog-footer');footer.innerHTML='<button type="button" class="secondary" id="mapCancel">Отмена</button><button type="button" id="mapApply">Применить значение</button>';footer.prepend(inputLabel);footer.querySelector('#mapCancel').addEventListener('click',closeParameterDialog);const apply=footer.querySelector('#mapApply');
@@ -295,7 +302,7 @@ function openNormMap(id,trigger){
   viewer.scrollLeft+=after.left+x*after.width-event.clientX;
   viewer.scrollTop+=after.top+y*after.height-event.clientY;
  },{passive:false});
- const loadSheet=()=>{const [name,path,page]=items[Number(sheet.value)];img.src=path;setZoom(100);viewer.scrollLeft=viewer.scrollTop=0;credit.innerHTML='Оригинальное изображение из '+esc(MAP_ASSETS.edition)+' · '+esc(name)+'. <a href="sources/pdf/sp20-maps-source.pdf#page='+page+'" target="_blank" rel="noopener">Исходный PDF · страница '+page+' ↗</a>';};
+ const loadSheet=()=>{const [name,path,page]=items[Number(sheet.value)];mapStatus.textContent='Загружается карта…';mapStatus.hidden=false;img.src=path;if(img.complete&&img.naturalWidth)mapStatus.hidden=true;setZoom(100);viewer.scrollLeft=viewer.scrollTop=0;credit.innerHTML='Оригинальное изображение из '+esc(MAP_ASSETS.edition)+' · '+esc(name)+'. <a href="sources/pdf/sp20-maps-source.pdf#page='+page+'" target="_blank" rel="noopener">Исходный PDF · страница '+page+' ↗</a>';};
  sheet.value=$(id).dataset.mapSheetIndex||'0';sheet.addEventListener('change',()=>{loadSheet();draft.value='';check()});controls.querySelector('#mapZoomIn').addEventListener('click',()=>setZoom(scale*2));controls.querySelector('#mapZoomOut').addEventListener('click',()=>setZoom(scale/2));controls.querySelector('#mapFit').addEventListener('click',()=>{setZoom(100);viewer.scrollLeft=viewer.scrollTop=0});
  let pan=null;
  const stopPan=()=>{pan=null;viewer.classList.remove('is-panning')};
