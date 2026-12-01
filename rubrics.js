@@ -187,8 +187,15 @@ function pick(rubric){
 }
 function copyForEditing(rubric,subId){
   let s=drafts[rubric].find(x=>x.id===subId);
-  if(s)return s;
   const base=published[rubric].find(x=>x.id===subId);
+  if(s){
+    // Keep local edits while adding materials published after this draft was created.
+    const ids=new Set(s.materials.map(m=>m.id));
+    for(const m of base?.materials||[]){
+      if(!ids.has(m.id)){s.materials.push({...m});ids.add(m.id);}
+    }
+    return s;
+  }
   if(!base)return null;
   s={id:base.id,name:base.name,materials:base.materials.map(t=>({...t}))};
   drafts[rubric].push(s);
