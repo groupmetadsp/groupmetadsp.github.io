@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>МЕТА | Раскрой арматуры</title>
+<style>
+:root{color-scheme:light;--ink:#333b38;--muted:#666b64;--paper:#fcfaf6;--line:#d9d5cb;--accent:#365a4b}
+*{box-sizing:border-box}body{margin:0;background:#f4f1ea;color:var(--ink);font:15px/1.5 Arial,sans-serif}
+header{padding:11px 20px;border-bottom:1px solid var(--line);background:var(--paper)}
+header strong{letter-spacing:.08em}header span{border-left:1px solid var(--line);padding-left:14px;margin-left:14px;color:var(--muted)}
+main{max-width:1340px;margin:auto;padding:22px 16px 44px}h1,h2,h3{line-height:1.2;margin:0 0 12px}h1{font-size:clamp(26px,4vw,39px)}h2{font-size:21px}h3{font-size:17px}p{margin:5px 0 12px}.muted,small{color:var(--muted)}
+.panel,details{border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:16px;margin:0 0 13px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0}.toolbar:last-child{margin-bottom:0}
+button,input,select{font:inherit;color:inherit;border-radius:6px;border:1px solid var(--line);background:#fff;padding:7px 9px}button{cursor:pointer}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:white;border-color:var(--accent);font-weight:700}button:disabled{opacity:.55;cursor:default}input,select{width:100%;min-width:0}input[type=checkbox]{width:auto}label{display:block}summary{cursor:pointer;font-weight:700}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 3px}.scroll{overflow:auto}[data-report-hidden]{display:none!important}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:7px 6px;text-align:left;border-bottom:1px solid var(--line)}th{font-size:13px}.status{white-space:pre-line}.bad{color:#9b342c}.ok{color:var(--accent)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:12px 0}.metric,.map{border:1px solid var(--line);border-radius:7px;padding:10px;background:white}.metric b{display:block;font-size:20px}.map{margin:10px 0;break-inside:avoid}.bar{display:flex;height:31px;border:1px solid #a6a79d;border-radius:4px;overflow:hidden;margin:6px 0}.segment{overflow:hidden;white-space:nowrap;text-align:center;min-width:0;font-size:12px;line-height:29px;border-right:1px solid #fff8}.map p{font-size:13px;overflow-wrap:anywhere}.map small{display:block}.nowrap{white-space:nowrap}.labels{display:none}
+.fields{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:12px 16px}
+.fields label{display:grid;grid-template-rows:1fr 42px;gap:5px;min-width:0;line-height:1.3}
+.fields input,.fields select{height:42px;margin:0}
+header{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+header span{margin:0}
+th,td,.metric,.map,.status,.labels div{overflow-wrap:anywhere}
+th{vertical-align:bottom;line-height:1.3}
+td{vertical-align:middle}
+.entry{table-layout:fixed}
+.entry col[data-column="name"]{width:auto}
+.entry col[data-column="grade"]{width:13%}
+.entry col[data-column="diameter"]{width:9%}
+.entry col[data-column="length"]{width:14%}
+.entry col[data-column="qty"]{width:11%}
+.entry col[data-column="price"]{width:11%}
+.entry col[data-column="priority"]{width:10%}
+.entry col[data-column="supply"]{width:18%}
+.entry select{width:100%;min-width:0;min-height:38px;padding:6px 3px}
+.entry:has(col[data-column="supply"]) col[data-column="grade"]{width:10%}
+.entry:has(col[data-column="supply"]) col[data-column="length"]{width:11%}
+.entry:has(col[data-column="supply"]) col[data-column="price"]{width:8%}
+.entry:has(col[data-column="supply"]) col[data-column="priority"]{width:9%}
+@media print{.map{padding:7px;margin:6px 0}.map h3{margin-bottom:4px}.map .bar{height:24px}.map .segment{line-height:22px}}
+.entry col.remove-column{width:42px}
+.entry td{padding:5px 3px}
+.entry input,.entry textarea,.entry button{width:100%;min-width:0;min-height:38px;padding:6px}
+.entry textarea{display:block;field-sizing:content;resize:vertical;font:inherit;line-height:1.35;border:1px solid var(--line);border-radius:6px;background:#fff;color:inherit;overflow-wrap:anywhere}
+.entry th{padding-inline:5px}
+#history:empty{display:none}#history label{min-width:0;max-width:100%}
+#history select{max-width:100%}
+@media screen and (max-width:760px){
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .entry,.entry tbody,.result-table,.result-table tbody{display:block}
+  .entry colgroup,.entry thead,.result-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .entry tr,.result-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .entry td,.result-table td{display:grid;align-content:start;gap:4px;border:0;padding:0;min-width:0}
+  .entry td:before,.result-table td:before{content:attr(data-label);color:var(--muted);font-size:12px;line-height:1.25}
+  .entry td[data-label="Марка"],.entry td[data-label="Поз. КЖ"]{grid-column:1/-1}
+  .entry td.empty-column{display:none}.entry td.remove-cell{align-content:end;justify-items:start}
+  .entry td.remove-cell:before{content:none}
+  .entry .remove-cell button{width:auto;padding-inline:12px}
+}
+@media screen and (max-width:420px){.fields{grid-template-columns:minmax(0,1fr)}}
+@media print{.result-table{table-layout:fixed}.result-table th,.result-table td{padding:4px;font-size:10px}}
+@media(max-width:480px){main{padding:15px 9px}.panel,details{padding:10px}}
+@media print{body{background:white}main{max-width:none;padding:0}header,.inputs,.no-print{display:none!important}.panel,details{background:white}.scroll{overflow:visible}body.print-labels #result{display:none}body.print-labels .labels{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm}.labels div{border:1px solid #888;padding:5mm;break-inside:avoid}.bar{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.map{container-type:inline-size}
+.cut-scale,.cut-mark{--row:var(--row-min)}
+.cut-scale{position:relative;height:calc(8px + var(--row)*17px);border-top:1px solid var(--line);margin-top:-3px}
+.cut-mark i{position:absolute;left:var(--position);top:0;height:calc(8px + var(--row)*17px);border-left:1px solid #5f6963}
+.cut-mark b{position:absolute;left:clamp(var(--half),var(--position),calc(100% - var(--half)));top:calc(8px + var(--row)*17px);transform:translateX(-50%);font:600 11px/17px Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;background:#fff;padding-inline:2px}
+.cut-mark:first-child b{left:0;transform:none}
+.cut-mark:last-child b{left:auto;right:0;transform:none}
+.cut-mark:last-child i{left:auto;right:0}
+@container (min-width:480px){.cut-scale,.cut-mark{--row:var(--row-480)}}
+@container (min-width:760px){.cut-scale,.cut-mark{--row:var(--row-760)}}
+@container (min-width:1000px){.cut-scale,.cut-mark{--row:var(--row-1000)}}
+.segment{position:relative}
+.segment-label{position:absolute;top:0;left:50%;transform:translateX(-50%);width:max-content}
+.cut-notes{display:flex;flex-wrap:wrap;gap:5px 8px;margin-top:6px}
+.cut-notes span{padding:2px 7px;border-radius:4px;background:#f4f1ea;font-size:12px}
+.cut-sequence{display:flex;flex-wrap:wrap;gap:4px 12px;margin:6px 0;font-size:13px}
+.cut-sequence span{min-width:0;overflow-wrap:anywhere}
+dialog{width:min(940px,calc(100% - 24px));max-height:90vh;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);padding:16px;overflow:auto}
+dialog::backdrop{background:#2227}
+.import-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:12px 0}
+.import-map label{display:grid;grid-template-rows:1fr auto;gap:4px}
+#importPreview th,#importPreview td{white-space:normal;overflow-wrap:anywhere}
+</style>
+<header><strong>МЕТА ПЛАТФОРМА</strong><span>Инструменты / Раскрой арматуры</span></header>
+<main>
+  <div class="inputs">
+    <h1>Раскрой арматуры</h1>
+    <p class="muted">Загрузите заготовки и позиции КЖ. Для гнутых деталей укажите готовую длину реза из ведомости.</p>
+    <div class="panel">
+      <label>Название расчёта <input id="job" placeholder="Объект, захватка или номер ведомости"></label>
+      <div class="toolbar">
+        <button id="example">Пример</button><button id="clear">Очистить таблицы</button>
+        <button id="saveProject">Скачать проект JSON</button><button id="loadProject">Открыть проект JSON</button>
+        <button id="saveHistory">Сохранить в историю</button>
+      </div>
+      <div id="history" class="toolbar"></div>
+      <p id="notice" class="status" role="status" hidden></p>
+    </div>
+    <div id="entries"></div>
+    <details>
+      <summary>Параметры раскроя</summary>
+      <div class="fields">
+        <label>Пропил за один рез, мм<input id="kerf" type="number" min="0" step=".001" value="0"></label>
+        <label>Торцовка суммарно, мм<input id="trim" type="number" min="0" step=".001" value="0"></label>
+        <label>Минимальный деловой остаток, мм<input id="offcut" type="number" min="0" step=".001" value="400"></label>
+        <label>Допустимый отход на стержень, мм<input id="waste" type="number" min="0" step=".001" value="50"></label>
+        <label>Режим поиска<select id="mode"><option value="fast">Быстро</option><option value="balance" selected>Баланс</option><option value="max">Максимум</option></select></label>
+        <label>Цель<select id="goal"><option value="stock">Склад в первую очередь</option><option value="length">Минимум длины заготовок</option><option value="cost">Минимум стоимости</option></select></label>
+      </div>
+      <label><input id="strict" type="checkbox"> Только короткие отходы или деловые остатки</label>
+      <small>В строгом режиме остаток должен быть не больше допустимого отхода или не меньше минимального делового остатка. Торцовка включает потери на выравнивание торцов. Отдельный пропил учитывается при отделении детали, кроме последней, если она точно занимает оставшуюся длину.</small>
+    </details>
+    <div class="toolbar"><button class="primary" id="calculate">Рассчитать раскрой</button><span id="progress" role="status"></span></div>
+  </div>
+  <section id="result" hidden aria-live="polite"></section>
+  <div id="labels" class="labels"></div>
+  <details class="no-print">
+    <summary>Как пользоваться калькулятором</summary>
+    <ol>
+      <li><b>Заготовки.</b> Укажите класс, диаметр, длину и источник. Для склада введите количество, включая 0. Для закупки без лимита оставьте количество пустым.</li>
+      <li><b>Ведомость КЖ.</b> Введите позиции вручную, вставьте таблицу из Excel или импортируйте файл. Для гнутых деталей нужна готовая длина реза из ведомости. В XLSX выберите лист, сопоставьте столбцы и откройте список отклонённых строк. После добавления проверьте количество по исходной ведомости: ошибочные строки пропускаются.</li>
+      <li><b>Параметры.</b> Задайте пропил, суммарную торцовку и минимальный деловой остаток. В строгом режиме промежуточные остатки между порогами исключаются из карт.</li>
+      <li><b>Результаты.</b> Нажмите «Рассчитать раскрой». Сверьте заказ, раскроенное количество, дефицит, баланс длины и заявку по мерным длинам. Если оптимум не подтверждён, показан лучший найденный вариант. Отметка реза дана от начала заготовки до границы детали перед пропилом. На узких участках смотрите полную подпись в строке под схемой.</li>
+      <li><b>Выдача.</b> Для участка сохраните карты в PDF, для ПТО и снабжения скачайте Excel с исходными данными и заявкой. В «Разделах отчёта» можно скрыть размерные отметки и исходные данные. Для повторного расчёта сохраните проект JSON. Перенос остатков списывает использованные складские стержни и оставляет в ведомости невыполненные позиции.</li>
+    </ol>
+  </details>
+  <dialog id="importDialog" aria-labelledby="importTitle">
+    <h2 id="importTitle">Предпросмотр импорта</h2>
+    <label id="importSheetField" hidden>Лист Excel <select id="importSheet"></select></label>
+    <label>Строка заголовков <input id="importHeader" type="number" min="0" value="1"></label>
+    <small>Укажите 0, если таблица без заголовков.</small>
+    <div id="importMapping" class="import-map"></div>
+    <p id="importStatus" role="status"></p>
+    <div id="importPreview"></div>
+    <div class="toolbar"><button id="acceptImport" class="primary">Добавить корректные строки</button><button id="cancelImport">Отмена</button></div>
+  </dialog>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
+const number = value => Number(String(value ?? "").trim().replace(",","."));
+const units = value => Math.round(number(value) * 1000);
+const mm = value => (value / 1000).toLocaleString("ru-RU",{maximumFractionDigits:3});
+const fmt = value => value.toLocaleString("ru-RU",{maximumFractionDigits:3});
+const kg = (length, diameter) => length / 1e6 * Math.PI * diameter ** 2 / 4 * 0.00785;
+const material = row => row.grade + " Ø" + row.diameter;
+const parameterIds = ["kerf","trim","offcut","waste","mode","goal"];
+const calculatorVersion="1.1.0";
+const columns = {
+  stock:[["name","Марка"],["grade","Класс"],["diameter","Ø, мм"],["length","Длина, мм"],["qty","На складе"],["price","₽/шт."],["priority","Приоритет"],["supply","Источник"]],
+  parts:[["name","Поз. КЖ"],["grade","Класс"],["diameter","Ø, мм"],["length","Длина, мм"],["qty","Кол-во"],["priority","Приоритет"]]
+};
+
+const state = {stock:[{}],parts:[{}],result:null};
+const colors = ["#afc8b4","#b6cfe4","#ead0a0","#d7c4df","#c8d9e5","#e4bdb2"];
+const setNotice = (message="", error=false) => {
+  $("notice").hidden = !message;
+  $("notice").textContent = message;
+  $("notice").className = error ? "status bad" : "status";
+};
+function invalidate() {
+  if (state.result) $("progress").textContent = "Данные изменились. Пересчитайте раскрой.";
+  state.result = null;
+  $("result").hidden = true;
+}
+function entryControl(key,label,index,value) {
+  const attributes = `aria-label="${label}, строка ${index+1}" data-k="${key}"`;
+  const text = escapeHTML(value);
+  if(key==="supply") return `<select ${attributes}><option value="">Выберите</option><option value="stock" ${value==="stock"?"selected":""}>Склад</option><option value="purchase" ${value==="purchase"?"selected":""}>Закупка без лимита</option></select>`;
+  if (key==="name" || key==="grade") return `<textarea rows="1" ${attributes}>${text}</textarea>`;
+  return `<input ${attributes} inputmode="decimal" value="${text}">`;
+}
+function renderEntries() {
+  $("entries").innerHTML = Object.keys(columns).map(kind => {
+    const stock = kind === "stock";
+    const fields = columns[kind].slice();
+    if (!stock) fields.splice(fields.length-1,0,["price",""]);
+    return `<section class="panel" data-kind="${kind}"><h2>${stock?"Заготовки":"Детали по ведомости КЖ"}</h2>
+      <small>${stock?"Выберите источник. Для склада укажите количество, в том числе 0. Для закупки количество определит расчёт.":"Укажите количество и длину реза для каждой позиции."}</small>
+      <div class="toolbar"><button data-action="add">Добавить строку</button><button data-action="import">Импорт файла</button><button data-action="paste">Вставить таблицу</button><button data-action="export">Скачать список</button></div>
+      <div class="scroll"><table class="entry"><colgroup>${fields.map(([key])=>`<col data-column="${key}">`).join("")}<col class="remove-column"></colgroup><thead><tr>${fields.map(([,label])=>label?`<th scope="col">${label}</th>`:`<th aria-hidden="true"></th>`).join("")}<th scope="col" aria-label="Действие"></th></tr></thead>
+      <tbody>${state[kind].map((row,i)=>`<tr data-i="${i}">${fields.map(([key,label])=>label?`<td data-label="${label}">${entryControl(key,label,i,row[key])}</td>`:`<td class="empty-column" aria-hidden="true"></td>`).join("")}<td class="remove-cell"><button data-action="remove" aria-label="Удалить строку ${i+1}">×</button></td></tr>`).join("")}</tbody></table></div>
+      <div data-paste hidden><p>Вставьте диапазон из Excel или текст с разделителями. Можно добавить заголовки столбцов.</p><textarea rows="4" style="width:100%" aria-label="Таблица из буфера"></textarea><button data-action="apply">Добавить данные</button></div></section>`;
+  }).join("");
+}
+function readRows(kind,rows=state[kind]) {
+  const stock = kind === "stock";
+  return rows.flatMap((row,i) => {
+    if (!Object.values(row).some(value => String(value ?? "").trim())) return [];
+    const grade = String(row.grade ?? "").trim().toUpperCase().replace(/[АВС]/g,c=>({А:"A",В:"B",С:"C"})[c]);
+    const diameter = number(row.diameter);
+    const len = units(row.length);
+    const supply=stock?normalizeSupply(row.supply):"";
+    const unlimited=supply==="purchase";
+    if(stock&&!supply) throw Error(`Заготовки, строка ${i+1}. Укажите источник: склад или закупка без лимита.`);
+    if(stock&&!unlimited&&!String(row.qty??"").trim()) throw Error(`Заготовки, строка ${i+1}. Укажите количество на складе.`);
+    if(unlimited&&String(row.qty??"").trim()) throw Error(`Заготовки, строка ${i+1}. Для закупки без лимита очистите количество.`);
+    const qty = unlimited ? Infinity : number(row.qty);
+    const priority = number(row.priority);
+    const price = number(row.price);
+    if (!grade || !(diameter>0 && diameter<=1000) || !(len>0 && len<=1e10) ||
+        (!unlimited && (!Number.isInteger(qty) || qty<(stock?0:1) || qty>100000)) ||
+        !Number.isSafeInteger(priority) || priority<0 || !Number.isFinite(price) || price<0) {
+      throw Error(`${stock?"Заготовки":"Детали"}, строка ${i+1}. Проверьте класс, диаметр, длину, количество, цену и приоритет.`);
+    }
+    return [{grade,diameter,len,qty,priority,price,unlimited,name:String(row.name??"").trim() || (stock?"Заготовка ":"Поз. ")+(i+1),id:i}];
+  });
+}
+function settings() {
+  const result = Object.fromEntries(parameterIds.map(id=>[id,$(id).value]));
+  for (const key of parameterIds.slice(0,4)) {
+    result[key] = units(result[key]);
+    if (!Number.isSafeInteger(result[key]) || result[key]<0 || result[key]>1e10) throw Error("Проверьте размеры в параметрах раскроя.");
+  }
+  result.strict=$("strict").checked;
+  if(result.strict&&result.waste>=result.offcut) throw Error("Для строгого режима допустимый отход должен быть меньше минимального делового остатка.");
+  return result;
+}
+function remaining(free, len, kerf) {
+  if (free===len) return 0;
+  return free>=len+kerf ? free-len-kerf : -1;
+}
+function compare(left,right) {
+  for (let i=0;i<left.length;i++) if (left[i]!==right[i]) return left[i]<right[i]?-1:1;
+  return 0;
+}
+function objective(plan, rules) {
+  let purchase=0, cost=0, total=0, waste=0, excess=0, priority=0;
+  const missed = new Map();
+  for (const part of plan.missing) missed.set(part.priority,(missed.get(part.priority)||0)+1);
+  for (const bin of plan.bins) {
+    total += bin.source.len;
+    if (bin.source.unlimited) purchase+=bin.source.len;
+    cost += bin.source.price;
+    priority += bin.source.priority;
+    if (bin.free<rules.offcut) {
+      waste+=bin.free;
+      excess+=Math.max(0,bin.free-rules.waste);
+    }
+  }
+  const order = rules.goal==="stock" ? [purchase,priority,total,cost] :
+    rules.goal==="cost" ? [cost,total,priority,purchase] : [total,cost,priority,purchase];
+  return [plan.missing.length,...rules.partPriorities.map(rank=>missed.get(rank)||0),...order,excess,waste,plan.bins.length];
+}
+function optimize(sources, parts, settings) {
+  const rules = {...settings,partPriorities:[...new Set(parts.map(row=>row.priority))].sort((a,b)=>a-b)};
+  const descending = (a,b)=>b.len-a.len || a.priority-b.priority;
+  const priorityFirst = (a,b)=>a.priority-b.priority || descending(a,b);
+  const orders = rules.mode==="fast" ? [priorityFirst] : [priorityFirst,descending,(a,b)=>a.priority-b.priority || a.len-b.len];
+  let best, bestScore;
+  function consider(bins,missing) {
+    if(rules.strict) {
+      const valid=[], excluded=missing.slice();
+      for(const bin of bins) {
+        if(bin.free<=rules.waste||bin.free>=rules.offcut) valid.push(bin);
+        else {
+          const pieces=bin.pieces.slice();
+          let free=bin.free;
+          while(pieces.length&&free<rules.offcut) {
+            const part=pieces.pop();
+            excluded.push(part);
+            free+=part.len+rules.kerf;
+          }
+          if(pieces.length) valid.push({...bin,pieces,free});
+        }
+      }
+      bins=valid;
+      missing=excluded;
+    }
+    const score = objective({bins,missing},rules);
+    if (!best || compare(score,bestScore)<0) {
+      best = {bins:bins.map(bin=>({...bin,pieces:bin.pieces.slice()})),missing:missing.slice()};
+      bestScore = score;
+    }
+  }
+  for (const order of orders) {
+    const bins=[], missing=[], used=new Map(), available=new Set();
+    const minimum=parts.reduce((min,part)=>Math.min(min,part.len),Infinity);
+    for (const part of parts.slice().sort(order)) {
+      let selected=null, score=null;
+      function choose(candidate) {
+        const rank = objective({bins:[candidate],missing:[]},rules);
+        if (!candidate.fresh) rank.splice(1+rules.partPriorities.length,4,0,0,0,0);
+        rank.push(candidate.free);
+        if (!score || compare(rank,score)<0) { selected=candidate; score=rank; }
+      }
+      for (const bin of available) {
+        const free = remaining(bin.free,part.len,rules.kerf);
+        if (free>=0) choose({source:bin.source,free,existing:bin});
+      }
+      for (const source of sources) {
+        if ((used.get(source.id)||0)>=source.qty) continue;
+        const free=remaining(source.len-rules.trim,part.len,rules.kerf);
+        if (free>=0) choose({source,free,fresh:true});
+      }
+      if (!selected) {missing.push(part);continue;}
+      if (selected.fresh) {
+        used.set(selected.source.id,(used.get(selected.source.id)||0)+1);
+        const bin={source:selected.source,free:selected.free,pieces:[part]};
+        bins.push(bin);
+        if (bin.free>=minimum) available.add(bin);
+      } else {
+        selected.existing.free=selected.free;
+        selected.existing.pieces.push(part);
+        if (selected.free<minimum) available.delete(selected.existing);
+      }
+    }
+    consider(bins,missing);
+  }
+  const maxItems = rules.mode==="max"?38:rules.mode==="balance"?24:0;
+  if (parts.length>maxItems) return {...best,exact:false};
+  const ordered=parts.slice().sort(priorityFirst), bins=[], missing=[], used=new Map();
+  const limit = rules.mode==="max"?180000:18000;
+  let nodes=0, interrupted=false;
+  function search(index) {
+    if (++nodes>limit) {interrupted=true;return;}
+    if (missing.length>best.missing.length) return;
+    if (index===ordered.length) {consider(bins,missing);return;}
+    if (missing.length===best.missing.length) {
+      const prefix=1+rules.partPriorities.length+4;
+      if (compare(objective({bins,missing},rules).slice(0,prefix),bestScore.slice(0,prefix))>0) return;
+    }
+    const part=ordered[index], seen=new Set();
+    for (const bin of bins.slice()) {
+      const free=remaining(bin.free,part.len,rules.kerf);
+      const key=bin.source.id+":"+bin.free;
+      if (free<0 || seen.has(key)) continue;
+      seen.add(key);
+      const before=bin.free;
+      bin.free=free; bin.pieces.push(part);
+      search(index+1);
+      bin.pieces.pop(); bin.free=before;
+      if (interrupted) return;
+    }
+    for (const source of sources) {
+      const count=used.get(source.id)||0;
+      if (count>=source.qty) continue;
+      const free=remaining(source.len-rules.trim,part.len,rules.kerf);
+      if (free<0) continue;
+      bins.push({source,free,pieces:[part]}); used.set(source.id,count+1);
+      search(index+1);
+      bins.pop(); used.set(source.id,count);
+      if (interrupted) return;
+    }
+    missing.push(part);
+    search(index+1);
+    missing.pop();
+  }
+  search(0);
+  return {...best,exact:!interrupted};
+}
+function solve(stock, demand, rules) {
+  const groups=new Map();
+  for (const row of demand) {
+    const key=material(row);
+    if (!groups.has(key)) groups.set(key,[]);
+    const list=groups.get(key);
+    for (let i=0;i<row.qty;i++) list.push(row);
+  }
+  return [...groups.entries()].map(([key,parts])=>({
+    key,...optimize(stock.filter(row=>material(row)===key),parts,rules)
+  }));
+}
+</script>
+<script>
+function aggregate(rows,key) {
+  const grouped=new Map();
+  for (const row of rows) {
+    const id=key(row);
+    if (!grouped.has(id)) grouped.set(id,{row,count:0});
+    grouped.get(id).count++;
+  }
+  return [...grouped.values()];
+}
+function summarize(groups,rules) {
+  const totals={bars:0,length:0,parts:0,offcuts:0,waste:0,loss:0,purchased:0,cost:0,missing:0,mass:0,purchasedMass:0,partsMass:0,offcutsMass:0,wasteMass:0};
+  for (const {bins,missing} of groups) {
+    totals.missing+=missing.length;
+    for (const {source,pieces,free} of bins) {
+      const used=pieces.reduce((sum,part)=>sum+part.len,0);
+      totals.bars++;
+      totals.length+=source.len;
+      totals.parts+=used;
+      totals[free>=rules.offcut?"offcuts":"waste"]+=free;
+      totals.loss+=source.len-free-used;
+      totals.cost+=source.price;
+      totals.purchased+=source.unlimited?source.len:0;
+      totals.mass+=kg(source.len,source.diameter);
+      totals.purchasedMass+=source.unlimited?kg(source.len,source.diameter):0;
+      totals.partsMass+=kg(used,source.diameter);
+      totals.offcutsMass+=free>=rules.offcut?kg(free,source.diameter):0;
+      totals.wasteMass+=kg(source.len-used-(free>=rules.offcut?free:0),source.diameter);
+    }
+  }
+  return totals;
+}
+function table(headers,rows) {
+  return `<div class="scroll"><table class="result-table"><thead><tr>${headers.map(v=>`<th scope="col">${escapeHTML(v)}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(row=>`<tr>${row.map((v,index)=>`<td data-label="${escapeHTML(headers[index])}">${escapeHTML(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function mapGroups(group) {
+  return aggregate(group.bins,bin=>JSON.stringify([bin.source.id,bin.pieces.map(p=>p.id)]));
+}
+function auditTables(groups,stock,demand,rules) {
+  const bins=groups.flatMap(group=>group.bins);
+  const counts=new Map(), made=new Map();
+  for(const bin of bins) {
+    counts.set(bin.source.id,(counts.get(bin.source.id)||0)+1);
+    for(const part of bin.pieces) made.set(part.id,(made.get(part.id)||0)+1);
+  }
+  const purchases=new Map();
+  for(const row of stock) {
+    const count=counts.get(row.id)||0;
+    if(!row.unlimited||!count) continue;
+    const key=JSON.stringify([material(row),row.len]);
+    if(!purchases.has(key)) purchases.set(key,[material(row),row.len/1000,0,0,0]);
+    const record=purchases.get(key);
+    record[2]+=count;record[3]+=kg(count*row.len,row.diameter);record[4]+=count*row.price;
+  }
+  const totals=summarize(groups,rules);
+  return {
+    stock:stock.map(row=>[material(row),row.name,row.len/1000,row.unlimited?"Закупка без лимита":"Склад",row.unlimited?"":row.qty,counts.get(row.id)||0,row.price,row.priority]),
+    parts:demand.map(row=>[material(row),row.name,row.len/1000,row.qty,made.get(row.id)||0,row.qty-(made.get(row.id)||0),row.priority]),
+    purchases:[...purchases.values()].map(([kind,len,count,mass,cost])=>[kind,len,count,Number(mass.toFixed(3)),Number(cost.toFixed(2))]),
+    balance:[totals.length,totals.parts,totals.loss,totals.offcuts,totals.waste,totals.length-totals.parts-totals.loss-totals.offcuts-totals.waste].map(value=>value/1000)
+  };
+}
+const auditHeaders={
+  stock:["Материал","Заготовка","Длина, мм","Источник","На складе, шт.","Использовано, шт.","₽/шт.","Приоритет"],
+  parts:["Материал","Поз. КЖ","Длина реза, мм","Заказано, шт.","Раскроено, шт.","Дефицит, шт.","Приоритет"],
+  purchases:["Материал","Мерная длина, мм","Стержней, шт.","Масса, кг","Стоимость, ₽"],
+  balance:["Заготовки, мм","Детали, мм","Технологические потери, мм","Деловые остатки, мм","Отходы, мм","Невязка, мм"]
+};
+function cuts(bin,rules) {
+  const segments=[];
+  let start=0;
+  function add(label,len,color,kind) {
+    if (len>0) {
+      segments.push({label,len,start,end:start+len,color,kind});
+      start+=len;
+    }
+  }
+  add("Торцовка",rules.trim,"#bbb9ad","trim");
+  bin.pieces.forEach(part=>{
+    const index=part.id%colors.length;
+    add(part.name,part.len,colors[index],"part");
+    if (start<bin.source.len) add("Пропил",rules.kerf,"#a09990","kerf");
+  });
+  add(bin.free>=rules.offcut?"Деловой остаток":"Отход",bin.free,"#e7e3db","remainder");
+  return segments;
+}
+const reportBlocks = {maps:"Карты",dimensions:"Размерные отметки",leftovers:"Остатки",missing:"Дефицит",unused:"Склад",inputs:"Исходные данные"};
+const visibleBlocks = new Set(Object.keys(reportBlocks));
+function applyReportSettings() {
+  $("result").querySelectorAll("[data-report-block]").forEach(section=>section.toggleAttribute("data-report-hidden",!visibleBlocks.has(section.dataset.reportBlock)));
+}
+function renderCutScale(segments,length) {
+  // Segment roles are positional because a user can give a detail any name.
+  const marks=[0,...segments.filter(segment=>segment.kind==="part" && segment.end<length).map(segment=>segment.end),length];
+  const labels=marks.map(mark=>({position:mark/length,text:mm(mark),width:mm(mark).length*7+4}));
+  const layouts=[["min",220],["480",480],["760",760],["1000",1000]].map(([key,width])=>{
+    const lanes=[];
+    const rows=labels.map(({position,width:labelWidth})=>{
+      const left=position===0?0:position===1?width-labelWidth:
+        Math.max(0,Math.min(width-labelWidth,position*width-labelWidth/2));
+      let row=lanes.findIndex(right=>left>=right+4);
+      if(row<0) row=lanes.length;
+      lanes[row]=left+labelWidth;
+      return row;
+    });
+    return {key,rows,count:lanes.length};
+  });
+  const rowStyles=value=>layouts.map(layout=>`--row-${layout.key}:${value(layout)}`).join(";");
+  const ticks=labels.map(({position,text,width},index)=>
+    `<span class="cut-mark" style="--position:${100*position}%;--half:${width/2}px;${rowStyles(layout=>layout.rows[index])}"><i aria-hidden="true"></i><b>${text}</b></span>`).join("");
+  return `<div class="cut-scale" style="${rowStyles(layout=>layout.count)}" aria-label="Отметки от начала заготовки, мм">${ticks}</div>`;
+}
+function renderResult() {
+  const {groups,rules,stock}=state.result;
+  const audit=auditTables(groups,stock,state.result.demand,rules);
+  const totals=summarize(groups,rules);
+  const structure = [
+    ["Стержней использовано",fmt(totals.bars)],["Заготовки",mm(totals.length)+" мм"],
+    ["К закупке",fmt(totals.purchased/1e6)+" м · "+fmt(totals.purchasedMass)+" кг"],["Масса заготовок",fmt(totals.mass)+" кг"],["Готовые детали",fmt(totals.parts/1e6)+" м · "+fmt(totals.partsMass)+" кг"],
+    ["Деловые остатки",fmt(totals.offcuts/1e6)+" м · "+fmt(totals.offcutsMass)+" кг"],["Отходы и потери",fmt((totals.waste+totals.loss)/1e6)+" м · "+fmt(totals.wasteMass)+" кг"],
+    ["Стоимость по введённым ценам",fmt(totals.cost)+" ₽"],
+    ["Выход деталей",totals.length?fmt(100*totals.parts/totals.length)+" %":"0 %"]
+  ];
+  const used=groups.flatMap(g=>g.bins);
+  const unused=stock.filter(row=>!row.unlimited).map(row=>[material(row),row.name,mm(row.len),row.qty-used.filter(bin=>bin.source.id===row.id).length]).filter(row=>row[3]>0);
+  const leftovers=aggregate(used.filter(bin=>bin.free>0),bin=>JSON.stringify([material(bin.source),bin.free,bin.free>=rules.offcut]));
+  const missing=groups.flatMap(group=>aggregate(group.missing,row=>row.id));
+  const groupTable=groups.map(group=>{
+    const t=summarize([group],rules);
+    const mass=t.mass;
+    return [group.key,t.bars,mm(t.purchased),fmt(mass),mm(t.parts),mm(t.offcuts),mm(t.waste),mm(t.loss),t.missing];
+  });
+  $("result").innerHTML=`<section class="panel"><h2>Результаты раскроя</h2>
+    <p>${escapeHTML($("job").value)}</p>
+    <p class="${totals.missing?"bad":"ok"}">${totals.missing?"Не раскроено деталей: "+fmt(totals.missing)+(rules.strict?". Полный раскрой с заданными порогами не получен.":"."):"Все позиции раскроены."} ${groups.every(g=>g.exact)?"Оптимум по заданной цели подтверждён для введённых данных.":"Показан лучший найденный вариант. Оптимум не подтверждён."}</p>
+    <div class="cards">${structure.map(([label,value])=>`<div class="metric"><small>${label}</small><b>${value}</b></div>`).join("")}</div>
+    ${table(["Материал","Стержней","Закупка, мм","Масса, кг","Детали, мм","Деловой остаток, мм","Отход, мм","Потери, мм","Дефицит, шт."],groupTable)}
+    <p class="muted">Масса теоретическая, по номинальному диаметру и плотности стали 7 850 кг/м³.</p>
+    <div class="toolbar no-print"><button data-output="print">Печать / PDF</button><button data-output="labels">Этикетки</button><button data-output="csv">CSV</button><button data-output="xlsx">Excel</button><button data-output="html">Отчёт HTML</button><button data-output="json">Карта JSON</button><button data-output="reuse" ${!totals.offcuts?"disabled":""}>Перенести остатки и обновить склад</button><button data-output="missing" ${!totals.missing?"disabled":""}>Невыполненные позиции в детали</button></div></section>
+    <details class="no-print"><summary>Разделы отчёта</summary><div class="toolbar">${Object.entries(reportBlocks).map(([key,label])=>`<label><input type="checkbox" data-block-toggle="${key}" ${visibleBlocks.has(key)?"checked":""}> ${label}</label>`).join("")}</div></details>
+    ${groups.map(group=>`<section class="panel" data-report-block="maps"><h2>${escapeHTML(group.key)} · карты реза</h2>
+      ${mapGroups(group).map(({row:bin,count},i)=>{
+        const segments=cuts(bin,rules);
+        const cutSegments=segments.filter(s=>s.kind==="kerf");
+        const notes=[...(rules.trim?[`Торцовка ${mm(rules.trim)} мм`]:[]),...(cutSegments.length?[`Пропил ${mm(rules.kerf)} мм × ${cutSegments.length}`]:[]),...(bin.free?[`${bin.free>=rules.offcut?"Деловой остаток":"Отход"} ${mm(bin.free)} мм`]:[])];
+        return `<article class="map"><h3>Карта ${i+1} · ${fmt(count)} шт. × ${mm(bin.source.len)} мм</h3><small>${escapeHTML(bin.source.name)}</small>
+        <div class="bar" aria-hidden="true">${segments.map(s=>`<span class="segment" title="${escapeHTML(s.label)} · ${mm(s.len)} мм" style="flex:0 0 ${100*s.len/bin.source.len}%;background:${s.color}"><span class="segment-label" data-short="${escapeHTML(s.label)}"></span></span>`).join("")}</div>
+        <div data-report-block="dimensions">${renderCutScale(segments,bin.source.len)}
+        <small>Отметки от начала заготовки, мм. У реза указана граница детали перед пропилом.</small></div>
+        <div class="cut-sequence">${bin.pieces.map(part=>`<span>${escapeHTML(part.name)} · ${mm(part.len)} мм</span>`).join("")}</div>
+        ${notes.length?`<div class="cut-notes">${notes.map(note=>`<span>${note}</span>`).join("")}</div>`:""}</article>`;
+      }).join("") || "<p>Доступных карт нет.</p>"}</section>`).join("")}
+    ${leftovers.length?`<section class="panel" data-report-block="leftovers"><h2>Остатки</h2>${table(["Материал","Длина, мм","Количество","Назначение"],leftovers.map(({row,count})=>[material(row.source),mm(row.free),count,row.free>=rules.offcut?"Деловой остаток":"Отход"]))}</section>`:""}
+    ${missing.length?`<section class="panel" data-report-block="missing"><h2>Невыполненные позиции</h2>${table(["Материал","Позиция","Длина, мм","Количество"],missing.map(({row,count})=>[material(row),row.name,mm(row.len),count]))}</section>`:""}
+    ${unused.length?`<section class="panel" data-report-block="unused"><h2>Неиспользованные заготовки со склада</h2>${table(["Материал","Марка","Длина, мм","Количество"],unused)}</section>`:""}
+    <section class="panel"><h2>К закупке по мерным длинам</h2>
+      ${audit.purchases.length?table(auditHeaders.purchases,audit.purchases):"<p>Закупка по найденному раскрою не требуется.</p>"}
+      <h3>Баланс длины заготовок</h3>${table(auditHeaders.balance,[audit.balance])}
+    </section>
+    <section class="panel" data-report-block="inputs">
+      <h2>Исходные данные</h2>
+      <p>Версия калькулятора ${calculatorVersion} · ${escapeHTML(state.result.calculatedAt.toLocaleString("ru-RU"))}</p>
+      <p>Пропил ${mm(rules.kerf)} мм · Торцовка ${mm(rules.trim)} мм · Допустимый отход ${mm(rules.waste)} мм · Деловой остаток от ${mm(rules.offcut)} мм. Строгий режим ${rules.strict?"включён":"выключен"}.</p>
+      <p>Режим поиска — ${escapeHTML($("mode").selectedOptions[0].text)}. Цель — ${escapeHTML($("goal").selectedOptions[0].text)}.</p>
+      <h3>Заготовки и склад</h3>
+      ${table(auditHeaders.stock,audit.stock)}
+      <h3>Ведомость КЖ</h3>
+      ${table(auditHeaders.parts,audit.parts)}
+    </section>`;
+  applyReportSettings();
+  $("result").hidden=false;
+  fitSegmentLabels($("result"));
+}
+function fitSegmentLabels(root) {
+  const labels=[...root.querySelectorAll(".segment-label")];
+  const widths=labels.map(label=>label.parentElement.clientWidth-8);
+  labels.forEach(label=>{label.textContent=label.parentElement.title;});
+  const short=labels.filter((label,i)=>label.offsetWidth>widths[i]);
+  short.forEach(label=>{label.textContent=label.dataset.short;});
+  const available=new Map(labels.map((label,i)=>[label,widths[i]]));
+  const hidden=short.filter(label=>label.offsetWidth>available.get(label));
+  hidden.forEach(label=>{label.textContent="";});
+}
+new ResizeObserver(()=>fitSegmentLabels($("result"))).observe($("result"));
+window.addEventListener("beforeprint",()=>fitSegmentLabels($("result")));
+function csv(rows) {
+  return "\uFEFF"+rows.map(row=>row.map(cell=>'"'+String(typeof cell==="string"&&/^[=+@\-\t\r]/.test(cell)?"'"+cell:cell??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
+}
+function datedFilename(filename,date=new Date()) {
+  const pad=value=>String(value).padStart(2,"0");
+  const day=[pad(date.getDate()),pad(date.getMonth()+1),date.getFullYear()].join(".");
+  const time=[date.getHours(),date.getMinutes(),date.getSeconds()].map(pad).join("-");
+  const extension=filename.lastIndexOf(".");
+  return extension<0?`${filename} ${day} ${time}`:
+    `${filename.slice(0,extension)} ${day} ${time}${filename.slice(extension)}`;
+}
+function download(filename,content,type="application/json") {
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const link=document.createElement("a");
+  link.href=url;link.download=datedFilename(filename);link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+function filePicker(accept) {
+  return new Promise(resolve=>{
+    const input=document.createElement("input");
+    input.type="file";input.accept=accept;
+    input.onchange=()=>resolve(input.files[0]);
+    input.oncancel=()=>resolve(null);
+    input.click();
+  });
+}
+function delimited(text) {
+  text=text.replace(/^\uFEFF/,"");
+  const first=text.split(/\r?\n/,1)[0];
+  const separator=first.includes("\t")?"\t":first.includes(";")?";":",";
+  const rows=[];let row=[],cell="",quoted=false;
+  for(let i=0;i<text.length;i++) {
+    const char=text[i];
+    if (char==='"' && (quoted || !cell)) {
+      if (quoted && text[i+1]==='"') {cell+='"';i++;} else quoted=!quoted;
+    } else if (!quoted && char===separator) {row.push(cell);cell="";}
+    else if (!quoted && (char==="\n"||char==="\r")) {
+      if (char==="\r"&&text[i+1]==="\n") i++;
+      rows.push([...row,cell]);row=[];cell="";
+    } else cell+=char;
+  }
+  if (quoted) throw Error("Проверьте кавычки в таблице.");
+  rows.push([...row,cell]);
+  return rows.filter(row=>row.some(cell=>String(cell).trim()));
+}
+const aliases = {
+ name:["марка","позкж","позиция","название","позициякж","name"],
+ grade:["класс","классарматуры","grade"],
+ diameter:["мм","øмм","ø","диаметр","диаметрмм","diameter"],
+ length:["длинамм","длина","длинареза","длинарезамм","длинаотрезка","длиназаготовки","length"],
+ qty:["наскладе","колво","количество","шт","qty"],
+ price:["шт","цена","стоимость","price"],
+ priority:["приоритет","очередность","priority"],
+ supply:["источник","типзаготовки","supply"]
+};
+function normalizeSupply(value) {
+  const key=String(value??"").trim().toLowerCase();
+  if(["склад","stock"].includes(key)) return "stock";
+  if(["закупка","закупка без лимита","purchase","∞"].includes(key)) return "purchase";
+  return "";
+}
+const normalizeHeader = value => String(value??"").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
+let pendingImport;
+function configureImport(kind,data,refresh=false) {
+  if(!Array.isArray(data)||!data.length) throw Error("В файле нет строк.");
+  if(!Array.isArray(data[0])) {importRows(kind,data);return;}
+  const fields=columns[kind];
+  const width=Math.min(400,data.reduce((max,row)=>Math.max(max,row.length),0));
+  pendingImport={kind,data,fields,width,selection:{}};
+  const first=data[0].map(normalizeHeader);
+  const hasHeader=fields.some(([key,label])=>first.some(value=>value===normalizeHeader(label)||aliases[key].includes(value)));
+  $("importHeader").value=hasHeader?1:0;
+  $("importHeader").max=data.length;
+  updateImportMapping();
+  if(!refresh) $("importDialog").showModal();
+}
+function updateImportMapping() {
+  if(!pendingImport) return;
+  const {data,fields,width}=pendingImport;
+  const headerIndex=Math.max(0,Math.min(data.length,Math.floor(number($("importHeader").value)||0)));
+  pendingImport.headerIndex=headerIndex;
+  const header=headerIndex?data[headerIndex-1]:[];
+  const names=Array.from({length:width},(_,i)=>normalizeHeader(header[i]));
+  pendingImport.selection=Object.fromEntries(fields.map(([key,label],i)=>{
+    let match=headerIndex?names.indexOf(normalizeHeader(label)):i;
+    if(headerIndex&&match<0) match=names.findIndex(value=>aliases[key].includes(value));
+    return [key,match<width?match:-1];
+  }));
+  $("importMapping").innerHTML=fields.map(([key,label])=>`<label>${label}<select data-import-key="${key}">
+    <option value="-1">Пропустить</option>${names.map((_,i)=>
+      `<option value="${i}" ${pendingImport.selection[key]===i?"selected":""}>${i+1} · ${escapeHTML(header[i]||"Столбец "+(i+1))}</option>`).join("")}</select></label>`).join("");
+  renderImportPreview();
+}
+function renderImportPreview() {
+  const {kind,data,fields,selection,headerIndex}=pendingImport;
+  const required=kind==="stock"?["grade","diameter","length","supply"]:["grade","diameter","length","qty"];
+  const selected=Object.values(selection).filter(index=>index>=0);
+  const missing=required.filter(key=>selection[key]<0);
+  const duplicate=new Set(selected).size!==selected.length;
+  const records=[],preview=[],errors=[];
+  let rejected=0;
+  for(let index=headerIndex;index<data.length;index++) {
+    const row=data[index];
+    if(!row.some(value=>String(value??"").trim())) continue;
+    const record=Object.fromEntries(fields.map(([key])=>[key,row[selection[key]]??""]));
+    const values=fields.map(([key])=>record[key]);
+    let message="Готова";
+    try {
+      if(!readRows(kind,[record]).length) throw Error();
+      records.push(record);
+    } catch(error) {
+      rejected++;
+      message=(error.message||"Нет данных для выбранных полей.").replace(/^(Заготовки|Детали), строка \d+\. /,"");
+      errors.push([index+1,message]);
+    }
+    if(preview.length<12) preview.push([index+1,...values,message]);
+  }
+  pendingImport.records=records;
+  const message=duplicate?"Один исходный столбец назначен нескольким полям.":missing.length?
+    "Сопоставьте обязательные поля: "+fields.filter(([key])=>missing.includes(key)).map(([,label])=>label).join(", ")+".":"";
+  $("importStatus").textContent=message||`Готово к импорту: ${records.length}. Ошибочных строк: ${rejected}. Предпросмотр: до 12 строк.`;
+  $("importPreview").innerHTML=table(["Строка",...fields.map(([,label])=>label),"Проверка"],preview)+
+    (errors.length?`<details><summary>Все отклонённые строки (${errors.length})</summary>${table(["Строка","Причина"],errors)}</details>`:"");
+  $("acceptImport").disabled=Boolean(message)||records.length===0;
+}
+$("importHeader").addEventListener("change",updateImportMapping);
+$("importMapping").addEventListener("change",event=>{
+  pendingImport.selection[event.target.dataset.importKey]=Number(event.target.value);
+  renderImportPreview();
+});
+$("cancelImport").onclick=()=>$("importDialog").close();
+$("acceptImport").onclick=()=>{
+  const {kind,records}=pendingImport;
+  importRows(kind,records);
+  $("importDialog").close();
+};
+function importRows(kind,data) {
+  if (!Array.isArray(data)||!data.length) throw Error("В файле нет строк.");
+  const fields=columns[kind];
+  let skipped=0;
+  const add = (row,keys) => Object.fromEntries(keys.flatMap((key,i)=>key?[[key,row[i]??""]]:[]));
+  let records;
+  if (Array.isArray(data[0])) {
+    const header=data[0].map(normalizeHeader);
+    const mapped=header.map(value=>(fields.find(([,label])=>normalizeHeader(label)===value)||fields.find(([key])=>aliases[key].includes(value)))?.[0]);
+    if (mapped.includes("length")) {
+      if (!mapped.includes("grade")||!mapped.includes("diameter")) throw Error("В заголовках нужны колонки «Класс», «Диаметр» и «Длина».");
+      records=data.slice(1).map(row=>add(row,mapped));
+    } else records=data.map(row=>add(row,fields.map(([key])=>key)));
+  } else records=data.filter(row=>row&&typeof row==="object").map(row=>Object.fromEntries(fields.map(([key])=>[key,row[key]??""])));
+  records=records.filter(row=>{
+    if (String(row.grade??"").trim()&&number(row.diameter)>0&&number(row.length)>0&&(kind==="stock"||number(row.qty)>0)) return true;
+    skipped++;return false;
+  });
+  if (!records.length) throw Error("Подходящих строк нет. Проверьте класс, диаметр, длину и количество деталей.");
+  if(kind==="stock") records.forEach(row=>{row.supply=normalizeSupply(row.supply);});
+  state[kind]=state[kind].filter(row=>Object.values(row).some(value=>String(value??"").trim())).concat(records);
+  invalidate();renderEntries();setNotice(`Добавлено строк: ${records.length}.${skipped?" Пропущено строк с неполными данными: "+skipped+".":""}`);
+}
+</script>
+<script>
+const encoder=new TextEncoder(), decoder=new TextDecoder();
+const xmlEscape=value=>escapeHTML(String(value??"").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,""));
+function crc32(bytes) {
+  let crc=-1;
+  for(const byte of bytes) {
+    crc ^= byte;
+    for(let i=0;i<8;i++) crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+  }
+  return (crc^-1)>>>0;
+}
+function zipFiles(files) {
+  const local=[], central=[];
+  let offset=0, size=0;
+  for (const [path,content] of Object.entries(files)) {
+    const name=encoder.encode(path), bytes=encoder.encode(content), crc=crc32(bytes);
+    const start=new Uint8Array(30), index=new Uint8Array(46);
+    const l=new DataView(start.buffer), c=new DataView(index.buffer);
+    l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint32(14,crc,true);
+    l.setUint32(18,bytes.length,true);l.setUint32(22,bytes.length,true);l.setUint16(26,name.length,true);
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint32(16,crc,true);
+    c.setUint32(20,bytes.length,true);c.setUint32(24,bytes.length,true);c.setUint16(28,name.length,true);c.setUint32(42,offset,true);
+    local.push(start,name,bytes);central.push(index,name);
+    offset+=start.length+name.length+bytes.length;size+=index.length+name.length;
+  }
+  const end=new Uint8Array(22), v=new DataView(end.buffer), count=Object.keys(files).length;
+  v.setUint32(0,0x06054b50,true);v.setUint16(8,count,true);v.setUint16(10,count,true);
+  v.setUint32(12,size,true);v.setUint32(16,offset,true);
+  return new Blob([...local,...central,end]);
+}
+function workbook(sheets) {
+  const entries=Object.entries(sheets);
+  const worksheet=rows=>rows.map((row,i)=>`<row r="${i+1}">${row.map((v,j)=>{
+    const letter=String.fromCharCode(65+j);
+    return typeof v==="number"?`<c r="${letter}${i+1}"><v>${v}</v></c>`:
+      `<c r="${letter}${i+1}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(v)}</t></is></c>`;
+  }).join("")}</row>`).join("");
+  const names=entries.map(([name],i)=>`<sheet name="${xmlEscape(name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("");
+  const relationships=entries.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("");
+  const overrides=entries.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("");
+  return zipFiles({
+    "[Content_Types].xml":`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${overrides}</Types>`,
+    "_rels/.rels":'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    "xl/workbook.xml":`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names}</sheets></workbook>`,
+    "xl/_rels/workbook.xml.rels":`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${relationships}</Relationships>`,
+    ...Object.fromEntries(entries.map(([,rows],i)=>[`xl/worksheets/sheet${i+1}.xml`,
+      `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${worksheet(rows)}</sheetData></worksheet>`]))
+  });
+}
+async function readWorkbook(file) {
+  const buffer=await file.arrayBuffer(), bytes=new Uint8Array(buffer), view=new DataView(buffer);
+  let end=bytes.length-22;
+  while(end>=Math.max(0,bytes.length-65557)&&view.getUint32(end,true)!==0x06054b50) end--;
+  if(end<Math.max(0,bytes.length-65557)) throw Error("Не удалось прочитать архив XLSX.");
+  const files=new Map(), count=view.getUint16(end+10,true);
+  let pos=view.getUint32(end+16,true);
+  for(let i=0;i<count;i++) {
+    if (view.getUint32(pos,true)!==0x02014b50) throw Error("Повреждён каталог XLSX.");
+    const nameLength=view.getUint16(pos+28,true);
+    const name=decoder.decode(bytes.subarray(pos+46,pos+46+nameLength));
+    files.set(name,{method:view.getUint16(pos+10,true),length:view.getUint32(pos+20,true),expanded:view.getUint32(pos+24,true),offset:view.getUint32(pos+42,true)});
+    pos+=46+nameLength+view.getUint16(pos+30,true)+view.getUint16(pos+32,true);
+  }
+  async function xml(path) {
+    const item=files.get(path);
+    if (!item) return null;
+    if (item.expanded>20e6) throw Error("Лист XLSX превышает 20 МБ.");
+    const start=item.offset+30+view.getUint16(item.offset+26,true)+view.getUint16(item.offset+28,true);
+    let data=bytes.subarray(start,start+item.length);
+    if (item.method===8) {
+      const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      const reader=stream.getReader(), chunks=[];
+      let length=0;
+      while(true) {
+        const piece=await reader.read();
+        if (piece.done) break;
+        length+=piece.value.length;
+        if (length>20e6) {await reader.cancel();throw Error("Лист XLSX превышает 20 МБ.");}
+        chunks.push(piece.value);
+      }
+      data=new Uint8Array(await new Blob(chunks).arrayBuffer());
+    } else if(item.method!==0) throw Error("Этот способ сжатия XLSX не поддерживается.");
+    const doc=new DOMParser().parseFromString(decoder.decode(data),"application/xml");
+    if (doc.querySelector("parsererror")) throw Error("В XLSX повреждена XML-разметка.");
+    return doc;
+  }
+  const elements=(doc,tag)=>doc?[...doc.getElementsByTagNameNS("*",tag)]:[];
+  const text=(node,tag)=>elements(node,tag).map(el=>el.textContent).join("");
+  const book=await xml("xl/workbook.xml"), relations=await xml("xl/_rels/workbook.xml.rels");
+  const sheets=elements(book,"sheet");
+  if(!sheets.length) throw Error("В книге Excel нет листов.");
+  return {names:sheets.map(sheet=>sheet.getAttribute("name")),async read(index) {
+  const relId=sheets[index]?.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");
+  const target=elements(relations,"Relationship").find(el=>el.getAttribute("Id")===relId)?.getAttribute("Target");
+  const path=target?(target.startsWith("/")?target.slice(1):"xl/"+target.replace(/^\.\//,"")):"xl/worksheets/sheet1.xml";
+  const sheet=await xml(path), shared=elements(await xml("xl/sharedStrings.xml"),"si").map(el=>text(el,"t"));
+  if(!sheet) throw Error("Первый лист XLSX не найден.");
+  return elements(sheet,"row").map(row=>{
+    const values=[];
+    for(const cell of elements(row,"c")) {
+      const letters=cell.getAttribute("r")?.match(/^[A-Z]+/i)?.[0];
+      const index=letters?[...letters.toUpperCase()].reduce((sum,ch)=>sum*26+ch.charCodeAt(0)-64,0)-1:values.length;
+      if(index>399) continue;
+      const type=cell.getAttribute("t"), value=text(cell,"v");
+      values[index]=type==="s"?shared[Number(value)]??"":type==="inlineStr"?text(cell,"t"):value;
+    }
+    return values;
+  }).filter(row=>row.some(value=>String(value).trim()));
+  }};
+}
+function rawRows(kind) {
+  return [columns[kind].map(([,label])=>label),...state[kind].map(row=>columns[kind].map(([key])=>row[key]??""))];
+}
+async function openInput(kind) {
+  const file=await filePicker(".xlsx,.csv,.txt,.tsv,.json");
+  if (!file) return;
+  if (file.size>20e6) throw Error("Файл превышает 20 МБ.");
+  if (/\.xlsx$/i.test(file.name)) {
+    const book=await readWorkbook(file);
+    const picker=$("importSheet");
+    picker.innerHTML=book.names.map((name,i)=>`<option value="${i}">${escapeHTML(name)}</option>`).join("");
+    $("importSheetField").hidden=book.names.length<2;
+    async function readSheet(refresh) {
+      picker.disabled=true;
+      $("acceptImport").disabled=true;
+      try {
+        const rows=await book.read(Number(picker.value));
+        if(!rows.length) {
+          pendingImport=null;
+          $("importMapping").innerHTML="";
+          $("importPreview").innerHTML="";
+          $("importStatus").textContent="На этом листе нет данных.";
+          if(!refresh) $("importDialog").showModal();
+        } else configureImport(kind,rows,refresh);
+      } catch(error) {
+        if(!refresh) throw error;
+        $("importStatus").textContent=error.message;
+      } finally {picker.disabled=false;}
+    }
+    picker.onchange=()=>readSheet(true);
+    await readSheet(false);
+  }
+  else if (/\.json$/i.test(file.name)) {
+    const parsed=JSON.parse(await file.text());
+    importRows(kind,Array.isArray(parsed)?parsed:parsed?.[kind]);
+  } else {
+    const bytes=await file.arrayBuffer();
+    let text;
+    try {text=new TextDecoder("utf-8",{fatal:true}).decode(bytes);}
+    catch {text=new TextDecoder("windows-1251").decode(bytes);}
+    $("importSheetField").hidden=true;
+    configureImport(kind,delimited(text));
+  }
+}
+function project() {
+  return {version:1,name:$("job").value,parameters:{...Object.fromEntries(parameterIds.map(id=>[id,$(id).value])),strict:$("strict").checked},stock:state.stock,parts:state.parts};
+}
+function openProject(record) {
+  if(record?.version!==1 || !Array.isArray(record.stock) || !Array.isArray(record.parts)) throw Error("Это не файл проекта МЕТА.");
+  for(const kind of Object.keys(columns)) {
+    state[kind]=record[kind].map(row=>Object.fromEntries(columns[kind].map(([key])=>[key,String(row?.[key]??"")])));
+    if(!state[kind].length) state[kind]=[{}];
+    if(kind==="stock") state.stock.forEach(row=>{
+      if(!row.supply&&String(row.qty).trim()) row.supply="stock";
+    });
+  }
+  for (const id of parameterIds) if (record.parameters?.[id]!=null) $(id).value=record.parameters[id];
+  $("strict").checked=record.parameters?.strict===true;
+  $("job").value=record.name??"";
+  invalidate();renderEntries();
+}
+const historyKey="meta-rebar-project-history";
+function historyItems() {
+  try {return JSON.parse(localStorage.getItem(historyKey)||"[]");} catch {return [];}
+}
+function renderHistory() {
+  const items=historyItems();
+  $("history").innerHTML=items.length?`<label>История <select id="saved" aria-label="История раскроев">${items.map((item,i)=>`<option value="${i}">${escapeHTML(item.name||"Без названия")} · ${escapeHTML(new Date(item.saved).toLocaleString("ru-RU"))}</option>`).join("")}</select></label><button id="restore">Восстановить</button><button id="deleteHistory">Удалить запись</button>`:"";
+}
+function storeHistory(items) {
+  try {localStorage.setItem(historyKey,JSON.stringify(items));}
+  catch {throw Error("Хранилище браузера недоступно. Сохраните проект в JSON.");}
+  renderHistory();
+}
+function resultRows() {
+  const {groups,rules}=state.result;
+  const rows=[["Материал","Карта","Повторов","Заготовка","Длина стержня, мм","Тип строки","Позиция","Длина, мм","Начало, мм","Конец, мм"]];
+  for(const group of groups) {
+    mapGroups(group).forEach(({row,count},i)=>{
+      cuts(row,rules).forEach(segment=>rows.push([group.key,i+1,count,row.source.name,row.source.len/1000,"Карта",segment.label,segment.len/1000,segment.start/1000,segment.end/1000]));
+    });
+    for(const {row,count} of aggregate(group.missing,item=>item.id)) rows.push([group.key,"",count,"","","Дефицит",row.name,row.len/1000,"",""]);
+  }
+  return rows;
+}
+function excelReport() {
+  const {groups,stock,demand,rules,calculatedAt}=state.result;
+  const audit=auditTables(groups,stock,demand,rules);
+  return {
+    "Параметры":[["Параметр","Значение"],["Расчёт",$("job").value],
+      ["Версия",calculatorVersion],["Дата и время",calculatedAt.toLocaleString("ru-RU")],
+      ["Пропил, мм",rules.kerf/1000],["Торцовка, мм",rules.trim/1000],
+      ["Допустимый отход, мм",rules.waste/1000],["Деловой остаток от, мм",rules.offcut/1000],
+      ["Строгий режим",rules.strict?"Да":"Нет"],["Режим поиска",$("mode").selectedOptions[0].text],
+      ["Цель",$("goal").selectedOptions[0].text],["Оптимум подтверждён",groups.every(g=>g.exact)?"Да":"Нет"]],
+    "Заготовки":[auditHeaders.stock,...audit.stock],
+    "Ведомость КЖ":[auditHeaders.parts,...audit.parts],
+    "Карты реза":resultRows(),
+    "К закупке":[auditHeaders.purchases,...audit.purchases],
+    "Баланс длины":[auditHeaders.balance,audit.balance]
+  };
+}
+function convertRow(row,len,count) {
+  return {name:row.name,grade:row.grade,diameter:row.diameter,length:len/1000,qty:count,priority:row.priority};
+}
+function printWithFilename(name) {
+  const title=document.title;
+  document.title=datedFilename(name);
+  try {window.print();} finally {document.title=title;}
+}
+function output(action) {
+  const {groups,rules}=state.result;
+  if(action==="print") printWithFilename("Раскрой арматуры");
+  if(action==="labels") {
+    $("labels").innerHTML=groups.flatMap(group=>aggregate(group.bins.flatMap(bin=>bin.pieces),part=>part.id)).map(({row,count})=>
+      `<div><b>${escapeHTML(row.name)}</b><br>${escapeHTML(material(row))}<br>${mm(row.len)} мм × ${count} шт.</div>`).join("");
+    if(!$("labels").innerHTML) throw Error("Нет раскроенных деталей для печати этикеток.");
+    document.body.classList.add("print-labels");
+    try {printWithFilename("Этикетки раскроя");} finally {document.body.classList.remove("print-labels");}
+  }
+  if(action==="csv") download("meta-rebar-map.csv",csv(Object.entries(excelReport()).flatMap(([section,rows])=>[[section],...rows,[]])),"text/csv;charset=utf-8");
+  if(action==="xlsx") download("meta-rebar-map.xlsx",workbook(excelReport()),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+  if(action==="html") {
+    const clone=$("result").cloneNode(true);
+    clone.querySelectorAll(".no-print,[data-report-hidden]").forEach(node=>node.remove());
+    const script=`${fitSegmentLabels.toString()}
+      const report=document.querySelector("main");
+      new ResizeObserver(()=>fitSegmentLabels(report)).observe(report);
+      window.addEventListener("beforeprint",()=>fitSegmentLabels(report));`;
+    download("meta-rebar-report.html",`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Карта раскроя МЕТА</title><style>${document.querySelector("style").textContent}</style><main>${clone.outerHTML}</main><script>${script}<\/script>`,"text/html;charset=utf-8");
+  }
+  if(action==="json") {
+    const maps=groups.map(group=>({material:group.key,optimal:group.exact,maps:mapGroups(group).map(({row,count})=>({
+      count,source:row.source.name,length_mm:row.source.len/1000,segments:cuts(row,rules).map(s=>({
+        name:s.label,length_mm:s.len/1000,start_mm:s.start/1000,end_mm:s.end/1000
+      }))
+    })),missing:aggregate(group.missing,row=>row.id).map(({row,count})=>convertRow(row,row.len,count))}));
+    download("meta-rebar-map.json",JSON.stringify({name:$("job").value,groups:maps},null,2));
+  }
+  if(action==="reuse") {
+    const rows=groups.flatMap(g=>g.bins).filter(b=>b.free>0&&b.free>=rules.offcut);
+    const offcuts=aggregate(rows,b=>JSON.stringify([material(b.source),b.free])).map(({row,count})=>
+      ({...convertRow(row.source,row.free,count),name:"Остаток "+mm(row.free),priority:0,supply:"stock"}));
+    const used=new Map();
+    for(const group of groups) for(const bin of group.bins) used.set(bin.source.id,(used.get(bin.source.id)||0)+1);
+    for(const row of state.result.stock) if(!row.unlimited&&used.has(row.id)) state.stock[row.id].qty=row.qty-used.get(row.id);
+    state.stock.push(...offcuts);
+    state.parts=groups.flatMap(g=>aggregate(g.missing,row=>row.id)).map(({row,count})=>convertRow(row,row.len,count));
+    if(!state.parts.length) state.parts=[{}];
+    invalidate();renderEntries();setNotice("Склад обновлён: расход списан, деловые остатки добавлены. В таблице деталей оставлены невыполненные позиции.");
+  }
+  if(action==="missing") {
+    state.parts=groups.flatMap(g=>aggregate(g.missing,row=>row.id)).map(({row,count})=>convertRow(row,row.len,count));
+    invalidate();renderEntries();setNotice("Таблица деталей заменена невыполненными позициями. Перед следующим расчётом обновите склад.");
+  }
+}
+function attempt(fn) {
+  return async event=>{try{await fn(event);}catch(error){setNotice(error.message,true);$("notice").scrollIntoView({block:"nearest"});}};
+}
+$("entries").addEventListener("input",event=>{
+  const key=event.target.dataset.k;
+  if(!key) return;
+  const kind=event.target.closest("[data-kind]").dataset.kind;
+  state[kind][Number(event.target.closest("tr").dataset.i)][key]=event.target.value;
+  if(key==="supply"&&event.target.value==="purchase") {
+    state.stock[Number(event.target.closest("tr").dataset.i)].qty="";
+    event.target.closest("tr").querySelector("[data-k=qty]").value="";
+  }
+  invalidate();
+});
+$("entries").addEventListener("click",attempt(async event=>{
+  const action=event.target.closest("button")?.dataset.action;
+  if(!action) return;
+  const panel=event.target.closest("[data-kind]"),kind=panel.dataset.kind;
+  if(action==="import") await openInput(kind);
+  if(action==="paste") panel.querySelector("[data-paste]").hidden=!panel.querySelector("[data-paste]").hidden;
+  if(action==="apply") {
+    $("importSheetField").hidden=true;
+    configureImport(kind,delimited(panel.querySelector("[data-paste] textarea").value));
+  }
+  if(action==="export") download(`meta-${kind}.csv`,csv(rawRows(kind)),"text/csv;charset=utf-8");
+  if(action==="add"||action==="remove") {
+    if(action==="add") state[kind].push({});
+    else state[kind].splice(Number(event.target.closest("tr").dataset.i),1);
+    if(!state[kind].length) state[kind].push({});
+    invalidate();renderEntries();
+  }
+}));
+$("result").addEventListener("change",event=>{
+  const key=event.target.dataset.blockToggle;
+  if(!key) return;
+  if(event.target.checked) visibleBlocks.add(key);
+  else visibleBlocks.delete(key);
+  applyReportSettings();
+});
+$("result").addEventListener("click",attempt(event=>{
+  const action=event.target.closest("button")?.dataset.output;
+  if(action&&state.result) output(action);
+}));
+$("job").addEventListener("input",()=>{if(state.result) renderResult();});
+parameterIds.forEach(id=>$(id).addEventListener("input",invalidate));
+$("strict").addEventListener("change",invalidate);
+$("example").onclick=()=>{
+  $("job").value="Пример · ведомость КЖ";
+  state.stock=[
+    {name:"Остаток склада",grade:"А500С",diameter:12,length:6000,qty:2,priority:0,supply:"stock"},
+    {name:"Мерный стержень",grade:"А500С",diameter:12,length:11700,price:620,priority:1,supply:"purchase"},
+    {name:"Мерный стержень",grade:"А500С",diameter:16,length:11700,price:1100,priority:1,supply:"purchase"}
+  ];
+  state.parts=[
+    {name:"П1",grade:"А500С",diameter:12,length:2920,qty:7},
+    {name:"П2",grade:"А500С",diameter:12,length:1900,qty:5},
+    {name:"П3",grade:"А500С",diameter:12,length:1180,qty:10},
+    {name:"П4",grade:"А500С",diameter:16,length:3850,qty:4}
+  ];
+  $("kerf").value=3;$("trim").value=10;
+  invalidate();renderEntries();setNotice("");
+};
+$("clear").onclick=()=>{
+  if(!confirm("Очистить обе таблицы?")) return;
+  state.stock=[{}];state.parts=[{}];invalidate();renderEntries();setNotice("");
+};
+$("saveProject").onclick=()=>download("meta-rebar-project.json",JSON.stringify(project(),null,2));
+$("loadProject").onclick=attempt(async()=>{
+  const file=await filePicker(".json");
+  if(file){openProject(JSON.parse(await file.text()));setNotice("Проект открыт. Выполните расчёт.");}
+});
+$("saveHistory").onclick=attempt(()=>{
+  const items=historyItems();
+  storeHistory([{...project(),saved:Date.now()},...items].slice(0,30));
+  setNotice("Исходные данные сохранены в истории браузера.");
+});
+$("history").onclick=attempt(event=>{
+  if(event.target.id==="restore") {openProject(historyItems()[Number($("saved").value)]);setNotice("Исходные данные восстановлены.");}
+  if(event.target.id==="deleteHistory" && confirm("Удалить выбранную запись истории?")) {
+    const items=historyItems();items.splice(Number($("saved").value),1);storeHistory(items);
+  }
+});
+$("calculate").onclick=attempt(async()=>{
+  const button=$("calculate");
+  button.disabled=true;invalidate();setNotice("");$("progress").textContent="Расчёт…";
+  try {
+    await new Promise(resolve=>setTimeout(resolve,30));
+    const stock=readRows("stock"), demand=readRows("parts"), rules=settings();
+    if(!stock.length||!demand.length) throw Error("Добавьте хотя бы одну заготовку и одну позицию КЖ.");
+    if(demand.reduce((sum,p)=>sum+p.qty,0)>10000) throw Error("В одном локальном расчёте допускается до 10 000 деталей. Разделите ведомость по группам.");
+    const groups=solve(stock,demand,rules);
+    state.result={groups,rules,stock,demand,calculatedAt:new Date()};renderResult();
+    $("result").scrollIntoView({block:"start"});
+  } finally {button.disabled=false;$("progress").textContent="";}
+});
+renderEntries();
+renderHistory();
+</script>
+</html>
+
+
+
+
+
