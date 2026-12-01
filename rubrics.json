@@ -131,6 +131,14 @@
           "primary": false,
           "status": "",
           "archived": false
+        },
+        {
+          "id": "rebar-cutting",
+          "name": "12 · Калькулятор раскроя арматуры",
+          "url": "/tools/rebar-cutting/",
+          "primary": false,
+          "status": "",
+          "archived": false
         }
       ]
     },
