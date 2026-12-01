@@ -1423,6 +1423,8 @@ body{background:#f3f0e9}
 #results-section .combo-table-fit th.load-column-heading{width:auto;min-width:0;max-width:none;padding-inline:12px;text-align:center;letter-spacing:normal}
 #results-section .combo-table-fit :is(.results-bearing-value,.combo-mark){white-space:normal;max-width:100%;overflow-wrap:anywhere}
 #results-section .combo-table-fit .row-select{max-width:100%;padding-inline:6px;white-space:normal}
+#results-section .combo-height{display:block;font-size:1.15em;font-weight:700;line-height:1.3}
+#results-section .combo-size{display:block;font-size:.95em;line-height:1.35;color:var(--c-text-muted)}
 @media(max-width:940px){
   #results-section .combo-table-fit,#results-section .combo-table-fit tbody{display:block}
   #results-section .combo-table-fit colgroup{display:none}
@@ -4622,6 +4624,8 @@ window.LINTEL_DB = {
         const tag = m.type === 'ПБ' ? '' : (m.type === 'ПП' ? 't-pp' : 't-prg');
         return `<span class="combo-mark"><span class="type-tag ${tag}">${m.type}</span> ${m.mark}</span>`;
       }).join('<span class="combo-plus">+</span>');
+      const sizes = [...new Map(c.marks.map(item => [item.mark, item])).values()]
+        .map(item => `<span class="combo-size" title="${item.mark}">${item.L} × ${item.b}</span>`).join('');
 
       return `
         <tr class="${isOptimal ? 'optimal' : ''}">
@@ -4631,7 +4635,7 @@ window.LINTEL_DB = {
             
           </td>
           <td data-label="Рядов" class="num">${c.n}</td>
-          <td data-label="h, мм" class="num">${c.h}</td>
+          <td data-label="Габариты, мм" class="num"><strong class="combo-height">h = ${c.h}</strong>${sizes}</td>
           <td data-label="Σb, мм" class="num">${c.total_b}${c.undershoot ? ` <span class="undershoot">(−${c.undershoot})</span>` : ''}${c.overshoot ? ` <span class="overshoot">(+${c.overshoot})</span>` : ''}</td>
           <td data-label="q внешняя, ${loadLabel()}" class="num">${loadMarkup(c.q_per_item)}</td>
           <td data-label="q допустимая, ${loadLabel()}" class="num">${renderRowValues(c.marks, item => loadMarkup(item.q_design_kN_m))}</td>
@@ -4658,13 +4662,13 @@ window.LINTEL_DB = {
       <p class="results-ranking-note"><strong>Предварительный подбор по рабочим сериям.</strong> Для каждого места в ряду выбирается самая короткая подходящая перемычка. Ряды сортируются по соответствию толщине стены, затем по массе, количеству элементов и высоте сечения.</p>
       <div class="results-table-wrap">
         <table class="results-table combo-table combo-table-fit">
-          <colgroup><col style="width:4%"><col style="width:16%"><col style="width:5%"><col style="width:5%"><col style="width:5%"><col style="width:12%"><col style="width:12%"><col style="width:6%"><col style="width:10%"><col style="width:9%"><col style="width:7%"><col style="width:9%"></colgroup>
+          <colgroup><col style="width:4%"><col style="width:16%"><col style="width:5%"><col style="width:10%"><col style="width:5%"><col style="width:11%"><col style="width:11%"><col style="width:5%"><col style="width:9%"><col style="width:8%"><col style="width:7%"><col style="width:9%"></colgroup>
           <thead>
             <tr>
               <th>№</th>
               <th>Состав ряда</th>
               <th>Рядов</th>
-              <th>h, мм</th>
+              <th>Габариты, мм</th>
               <th>Σb, мм</th>
               <th scope="col" class="load-column-heading">q — внешняя<br>нагрузка на элемент<br>${loadLabelMarkup()}</th>
               <th scope="col" class="load-column-heading">q<sub>допустимая</sub> — допустимая<br>нагрузка на элемент<br>${loadLabelMarkup()}</th>
@@ -4771,7 +4775,7 @@ window.LINTEL_DB = {
         <td data-label="Марка"><strong>${mark}</strong></td>
         <td data-label="Тип">${typeLabel(item.type)}</td>
         <td data-label="Количество" class="num">${count}</td>
-        <td data-label="Габариты, мм" class="num">${item.L} × ${item.b} × ${item.h}</td>
+        <td data-label="Габариты, мм" class="num">${item.L} × ${item.b} × <strong>${item.h}</strong></td>
         <td data-label="L₀, мм" class="num">${item.L0}</td>
         <td data-label="Допустимая нагрузка, ${loadLabel()}" class="num">${loadMarkup(item.q_design_kN_m)}</td>
         <td data-label="Опирание при симметричной укладке, мм" class="num">${formatSupportPerSide(item, input.openingWidth)}</td>
@@ -4915,7 +4919,7 @@ window.LINTEL_DB = {
         <td><strong>${mark}</strong></td>
         <td>${typeLabel(item.type)}</td>
         <td class="num">${count}</td>
-        <td class="num">${item.L} × ${item.b} × ${item.h}</td>
+        <td class="num">${item.L} × ${item.b} × <strong>${item.h}</strong></td>
         <td class="num">${item.L0}</td>
         <td class="num">${formatLoad(item.q_design_kN_m)}</td>
         <td class="num">${formatSupportPerSide(item, input.openingWidth)}</td>
