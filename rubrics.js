@@ -27,6 +27,8 @@ let published=empty();
 let localEditingSession=false;
 let drafts=empty();
 let removed=Object.fromEntries(IDS.map(id=>[id,{subsections:[],materials:{}}]));
+// Loading the published catalog must not reactivate historical deletions on first edit.
+const sessionRemoved={subsections:new Set(),materials:new Set()};
 let chosen=Object.fromEntries(IDS.map(id=>[id,null]));
 let editorType='',editorRubric='',editorSubId='',editorMaterialId='';
 function esc(x){
@@ -101,10 +103,16 @@ function ensureRemoved(rubric){
   return removed[rubric];
 }
 function materialRemoved(rubric,subId,matId){
+  if(published[rubric]?.some(s=>s.id===subId&&s.materials.some(m=>m.id===matId))){
+    return sessionRemoved.materials.has(JSON.stringify([rubric,subId,matId]));
+  }
   const deleted=ensureRemoved(rubric);
   return (deleted.materials[subId]||[]).includes(matId);
 }
 function subsectionRemoved(rubric,subId){
+  if(published[rubric]?.some(s=>s.id===subId)){
+    return sessionRemoved.subsections.has(JSON.stringify([rubric,subId]));
+  }
   return ensureRemoved(rubric).subsections.includes(subId);
 }
 function validUrl(raw){
@@ -643,6 +651,7 @@ function removeSubsection(rubric,subId){
   drafts[rubric]=drafts[rubric].filter(s=>s.id!==subId);
   const d=ensureRemoved(rubric);
   if(!d.subsections.includes(subId))d.subsections.push(subId);
+  sessionRemoved.subsections.add(JSON.stringify([rubric,subId]));
   if(chosen[rubric]===subId)chosen[rubric]=null;
   persist();render();playSound('navigate');
 }
@@ -657,6 +666,7 @@ function removeMaterial(rubric,subId,matId){
   const d=ensureRemoved(rubric);
   if(!Array.isArray(d.materials[subId]))d.materials[subId]=[];
   if(!d.materials[subId].includes(matId))d.materials[subId].push(matId);
+  sessionRemoved.materials.add(JSON.stringify([rubric,subId,matId]));
   persist();render();playSound('navigate');
 }
 function setPrimaryMaterial(rubric,subId,matId){
