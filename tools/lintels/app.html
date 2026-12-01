@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ru"><head><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Калькулятор подбора перемычек · Калькулятор</title>
+<title>Подбор перемычек</title>
 <meta name="description" content="Онлайн-калькулятор подбора железобетонных перемычек (брусковых ПБ, плитных ПП и прогонов ПРГ) по типовым сериям 1.038.1-1 и 1.225-2. Введите ширину проёма и нагрузку — получите марки и спецификацию.">
 
 
@@ -421,7 +421,7 @@
 }
 </style>
 <style>/* ============================================
-   Калькулятор Калькулятор подбора перемычек
+   Калькулятор Подбор перемычек
    Стиль ============================================ */
 
 :root {
@@ -1157,7 +1157,7 @@ a:hover { text-decoration: underline; }
 .lintel-intro .lintel-intro-refs{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0;padding:0;list-style:none;font-size:.875rem}
 .lintel-intro-refs button{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #d9d5cb;border-radius:5px;background:#fcfaf6;color:var(--c-text);white-space:nowrap;font:inherit;cursor:pointer}
 .lintel-intro-refs button:hover{background:#e5f2ee;border-color:#0f766e}
-.lintel-catalog{width:min(1180px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);padding:18px;border:1px solid #d9d5cb;border-radius:12px;background:#fcfaf6;color:var(--c-text)}
+.lintel-catalog{box-sizing:border-box;width:min(1560px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);margin:auto;padding:18px;border:1px solid #d9d5cb;border-radius:12px;background:#fcfaf6;color:var(--c-text)}
 .lintel-catalog[open]{display:flex;flex-direction:column;gap:12px}
 .lintel-catalog::backdrop{background:#25333166}
 .lintel-catalog-head,.lintel-catalog-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -1167,7 +1167,12 @@ a:hover { text-decoration: underline; }
 .lintel-catalog-table{overflow:auto;min-height:0;border:1px solid #d9d5cb;border-radius:6px;background:white}
 .lintel-catalog-table .results-table th{position:sticky;top:0;background:#f5f0e8;text-transform:none}
 .lintel-catalog-table .results-table td,.lintel-catalog-table .results-table th{padding:8px 10px;white-space:nowrap}
+.lintel-catalog-table .results-table th{white-space:normal}
+.lintel-catalog-table .results-table td{vertical-align:top}
 .lintel-catalog-table td:first-child{font-weight:600}
+.lintel-catalog-table td details{font-size:12px;white-space:normal}
+.lintel-catalog-table td summary{cursor:pointer;color:#0f766e}
+.lintel-catalog-table td details[open]{max-width:210px}
 .lintel-catalog-note{font-size:13px;color:var(--c-text-muted)}
 @media(max-width:500px){.lintel-catalog{padding:12px}}
 .lintel-modes{margin:0 0 18px}.lintel-modes label{display:block;font-weight:700;margin-bottom:7px}.lintel-form-layout .lintel-form-group,.lintel-form-layout .lintel-form-types{margin:14px 0;padding-top:12px;border-top:1px solid #d9d5cb}
@@ -1247,6 +1252,8 @@ a:hover { text-decoration: underline; }
 .lintel-stepper-controls button:hover{background:#d7c2ac;color:#2c1b12}
 .lintel-stepper-controls button:active{background:#c6a78a}
 .lintel-stepper:focus-within{outline:2px solid #a84a24;outline-offset:2px}
+.lintel-stepper:has(#masonry-design-span[aria-invalid="true"]){border-color:#b42318;box-shadow:0 0 0 1px #b42318}
+.lintel-stepper:has(#masonry-design-span[aria-invalid="true"]):focus-within{outline-color:#b42318}
 .lintel-stepper-controls button:focus-visible{outline:2px solid #a84a24;outline-offset:-3px}
 
 /* Compact section and larger dimension labels. */
@@ -1343,7 +1350,34 @@ a:hover { text-decoration: underline; }
 #details-panel-host .plan-schema{padding:6px 10px;margin:8px 0 12px;overflow:hidden}
 #details-panel-host .plan-schema svg{width:100%!important;height:clamp(220px,40vh,340px)!important;max-height:340px}
 #details-panel-host .spec-table-wrap{margin-bottom:12px}
+@media screen and (max-width:940px){
+ #details-panel-host .row-spec-table,#details-panel-host .row-spec-table tbody{display:block;min-width:0}
+ #details-panel-host .row-spec-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #details-panel-host .row-spec-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px;border-bottom:1px solid var(--c-border)}
+ #details-panel-host .row-spec-table tbody td{padding:0;border:0;text-align:left;overflow-wrap:anywhere;min-width:0}
+ #details-panel-host .row-spec-table td[data-label]::before{content:attr(data-label);display:block;color:var(--c-text-muted);font-size:11px;margin-bottom:2px}
+}
 #details-panel-host .spec-table th,#details-panel-host .spec-table td{padding:8px 10px}
+#details-panel-host .row-spec-table :is(th,td):is(:nth-child(6),:nth-child(7)){text-align:center;white-space:normal}
+#details-panel-host .row-spec-table th{vertical-align:middle}
+#details-panel-host .row-spec-table tbody td{vertical-align:top}
+.spec-source-details summary{color:#0f766e;cursor:pointer}
+@media screen{.spec-source-print{display:none}}
+@media print{.spec-source-details{display:none}}
+  @media(min-width:941px){
+    #details-panel-host .row-spec-table{table-layout:fixed}
+    #details-panel-host .row-spec-table :is(th,td){white-space:normal;overflow-wrap:anywhere}
+    #details-panel-host .row-spec-table th:nth-child(1){width:7%}
+    #details-panel-host .row-spec-table th:nth-child(2){width:10%}
+    #details-panel-host .row-spec-table th:nth-child(3){width:5%}
+    #details-panel-host .row-spec-table th:nth-child(4){width:10%}
+    #details-panel-host .row-spec-table th:nth-child(5){width:6%}
+    #details-panel-host .row-spec-table th:nth-child(6){width:16%}
+    #details-panel-host .row-spec-table th:nth-child(7){width:16%}
+    #details-panel-host .row-spec-table th:nth-child(8){width:13%}
+    #details-panel-host .row-spec-table th:nth-child(9){width:9%}
+    #details-panel-host .row-spec-table th:nth-child(10){width:8%}
+  }
 #details-panel-host .det-actions{padding-top:12px}
 #details-panel-host .lintel-back-to-results{margin-bottom:10px;min-height:36px}
 @media(max-width:600px){#details-panel-host .details-panel{padding:14px 10px}#details-panel-host .plan-schema svg{height:250px!important}}
@@ -1381,7 +1415,25 @@ body{background:#f3f0e9}
 
 /* Result summary matches table lettering while retaining semantic emphasis. */
 #results-section>div:not(.results-table-wrap):not(#details-panel-host),#results-section>div:not(.results-table-wrap):not(#details-panel-host) *{font-family:var(--font-sans)!important;font-style:normal}
-#results-section .results-table th.load-column-heading{text-transform:none}
+#results-section .results-table th.load-column-heading,.spec-table th.load-column-heading{white-space:normal;text-transform:none}
+#results-section .results-table-wrap{overflow:hidden}
+#results-section .combo-table-fit :is(th,td):first-child{text-align:center;vertical-align:middle}
+#results-section .combo-table-fit{table-layout:fixed;width:100%;min-width:0}
+#results-section .combo-table-fit :is(th,td){padding-inline:5px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+#results-section .combo-table-fit th.load-column-heading{width:auto;min-width:0;max-width:none;padding-inline:12px;text-align:center;letter-spacing:normal}
+#results-section .combo-table-fit :is(.results-bearing-value,.combo-mark){white-space:normal;max-width:100%;overflow-wrap:anywhere}
+#results-section .combo-table-fit .row-select{max-width:100%;padding-inline:6px;white-space:normal}
+@media(max-width:940px){
+  #results-section .combo-table-fit,#results-section .combo-table-fit tbody{display:block}
+  #results-section .combo-table-fit colgroup{display:none}
+  #results-section .combo-table-fit thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #results-section .combo-table-fit tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px;border-bottom:1px solid var(--c-border)}
+  #results-section .combo-table-fit td{padding:0;border:0;text-align:left}
+  #results-section .combo-table-fit td:first-child{text-align:left;align-self:center}
+  #results-section .combo-table-fit td:nth-child(2){grid-column:span 2;grid-row:2}
+  #results-section .combo-table-fit td:last-child{grid-column:2;grid-row:1;justify-self:end}
+  #results-section .combo-table-fit td[data-label]::before{content:attr(data-label);display:block;font-size:11px;color:var(--c-text-muted);margin-bottom:2px}
+}
 
 #results-section .results-ranking-note{margin:0 0 12px;font-family:var(--font-sans);font-size:13.5px;line-height:1.55;color:var(--c-text-muted)}
 
@@ -1397,6 +1449,10 @@ body{background:#f3f0e9}
 
 /* Teal accents for result actions and methodology step numbers. */
 #results-section .row-select,.methodology .method-step>.num{background:#0f766e;border-color:#0f766e;color:#fff}
+.lintel-length-comparison { margin: 14px 0; }
+.lintel-length-comparison h5 { font-size: 14px; margin: 0 0 8px; }
+.lintel-length-comparison .spec-table :is(th, td) { white-space: normal; }
+@media print { .lintel-length-comparison { display: none; } }
 #results-section .row-select:hover{background:#0c625c;border-color:#0c625c}
 #results-section .row-select:active{background:#094f4a;border-color:#094f4a}
 #results-section .row-select:focus-visible{outline:2px solid #0f766e;outline-offset:3px}
@@ -1471,10 +1527,10 @@ body{background:#f3f0e9}
 
     
     <section class="lintel-intro" aria-labelledby="lintel-intro-title">
-      <h2 id="lintel-intro-title">Калькулятор подбора перемычек на всю толщину стены</h2>
+      <h2 id="lintel-intro-title">Подбор перемычек на всю толщину стены</h2>
       <p class="lintel-intro-description">Введите ширину проёма, толщину стены и высоту кладки над проёмом. Калькулятор рассчитает нагрузку от кладки и подберёт варианты перемычек в один элемент или в ряд.</p>
       <ul class="lintel-intro-refs" aria-label="ГОСТ и серии изделий">
-        <li><button type="button" data-lintel-catalog="gost" aria-haspopup="dialog" aria-controls="lintel-catalog"><strong>ГОСТ 948-84</strong></button></li>
+        <li><button type="button" data-lintel-catalog="gost" aria-haspopup="dialog" aria-controls="lintel-catalog"><strong>ГОСТ 948-2016</strong></button></li>
         <li><button type="button" data-lintel-catalog="lintels" aria-haspopup="dialog" aria-controls="lintel-catalog">Серия 1.038.1-1 · <span class="type-tag">ПБ</span> <span class="type-tag t-pp">ПП</span></button></li>
         <li><button type="button" data-lintel-catalog="girders" aria-haspopup="dialog" aria-controls="lintel-catalog">Серия 1.225-2 · <span class="type-tag t-prg">ПРГ</span></button></li>
       </ul>
@@ -1484,13 +1540,13 @@ body{background:#f3f0e9}
           <form method="dialog"><button type="submit" class="btn btn-secondary">Закрыть</button></form>
         </div>
         <div class="lintel-catalog-tools">
-          <label>Поиск по марке <input type="search" id="lintel-catalog-search" autofocus></label>
+          <label>Поиск по марке серии или ГОСТ <input type="search" id="lintel-catalog-search" autofocus></label>
           <label id="lintel-catalog-type-field" hidden>Тип <select id="lintel-catalog-type"><option value="">Все</option><option>ПБ</option><option>ПП</option></select></label>
           <span id="lintel-catalog-count" role="status"></span>
         </div>
         <div class="lintel-catalog-table" tabindex="0" role="region" aria-label="Таблица изделий">
           <table class="results-table">
-            <thead><tr><th scope="col">Марка</th><th scope="col">Тип</th><th scope="col">L × b × h, мм</th><th scope="col">L₀, мм</th><th scope="col" id="lintel-catalog-load">q допустимая</th><th scope="col">Lоп мин., мм</th><th scope="col">Масса, кг</th><th scope="col">Бетон</th><th scope="col">Арматура</th><th scope="col">Каркас</th><th scope="col">Серия, выпуск</th></tr></thead>
+            <thead><tr><th scope="col">Марка по серии</th><th scope="col" id="lintel-catalog-gost-mark">Обозначение по ГОСТ</th><th scope="col">Тип</th><th scope="col">L × b × h, мм</th><th scope="col">L₀, мм</th><th scope="col" id="lintel-catalog-load">Расчётная нагрузка по серии</th><th scope="col">Lоп мин., мм</th><th scope="col">Масса, кг</th><th scope="col">Бетон</th><th scope="col">Арматура</th><th scope="col">Каркас</th><th scope="col">Серия, выпуск</th></tr></thead>
             <tbody id="lintel-catalog-rows"></tbody>
           </table>
         </div>
@@ -1504,7 +1560,7 @@ body{background:#f3f0e9}
       <div class="card">
         <div class="card-header">
           <div class="card-title">Исходные данные</div>
-          <div class="card-meta">ГОСТ 948-84</div>
+          <div class="card-meta">ГОСТ 948-2016</div>
         </div>
 
         <div class="field-row">
@@ -1522,7 +1578,7 @@ body{background:#f3f0e9}
               <input id="load" type="number" min="0.1" max="100" step="0.1" value="7.85" inputmode="decimal">
               <span class="unit">кН/м</span>
             </div>
-            <div class="field-hint">С учётом собственного веса перемычки</div>
+            <div class="field-hint">Без собственного веса перемычки</div>
           </div>
         </div>
 
@@ -1656,12 +1712,12 @@ body{background:#f3f0e9}
         <div class="results-count">Найдено: 11 комбинаций</div>
       </div>
       <div style="margin-bottom: 14px; font-size: 13.5px; color: var(--c-text-muted);">
-        Расчётный пролёт L₀ = <strong style="color:var(--c-text);font-family:var(--font-mono);">1100 мм</strong>,
+        Минимальный каталожный пролёт L₀ = <strong style="color:var(--c-text);font-family:var(--font-mono);">1100 мм</strong>,
         стена <strong style="color:var(--c-text);font-family:var(--font-mono);">250 мм</strong>,
         зазор между перемычками <strong style="color:var(--c-text);font-family:var(--font-mono);">10 мм</strong>,
-        нагрузка делится поровну
+        внешняя нагрузка делится поровну
       </div>
-      <p class="results-ranking-note">Варианты расположены от наиболее рациональных к менее предпочтительным: сначала учитывается соответствие толщине стены, затем — масса, количество и высота перемычек.</p>
+      <p class="results-ranking-note"><strong>Предварительный подбор по рабочим сериям.</strong> Для каждого места в ряду выбирается самая короткая подходящая перемычка. Ряды сортируются по соответствию толщине стены, затем по массе, количеству элементов и высоте сечения.</p>
       <div class="results-table-wrap">
         <table class="results-table combo-table">
           <thead>
@@ -1671,7 +1727,8 @@ body{background:#f3f0e9}
               <th>Рядов</th>
               <th>h, мм</th>
               <th>Σb, мм</th>
-              <th class="load-column-heading">q на эл., кН/м</th>
+              <th scope="col" class="load-column-heading">q — внешняя<br>нагрузка на элемент<br>кН/м</th>
+              <th scope="col" class="load-column-heading">q<sub>допустимая</sub> — допустимая<br>нагрузка на элемент<br>кН/м</th>
               <th>Масса всего</th>
               <th></th>
             </tr>
@@ -1687,6 +1744,7 @@ body{background:#f3f0e9}
           <td class="num">90</td>
           <td class="num">250</td>
           <td class="num">0.50</td>
+          <td class="num">1,47</td>
           <td class="num">70 кг</td>
           <td><button class="row-select" data-idx="0">Подробнее</button></td>
         </tr>
@@ -1700,6 +1758,7 @@ body{background:#f3f0e9}
           <td class="num">190</td>
           <td class="num">250</td>
           <td class="num">1.00</td>
+          <td class="num">27,5</td>
           <td class="num">214 кг</td>
           <td><button class="row-select" data-idx="1">Подробнее</button></td>
         </tr>
@@ -1713,6 +1772,7 @@ body{background:#f3f0e9}
           <td class="num">190</td>
           <td class="num">250</td>
           <td class="num">0.50</td>
+          <td class="num">3,43</td>
           <td class="num">250 кг</td>
           <td><button class="row-select" data-idx="2">Подробнее</button></td>
         </tr>
@@ -1726,6 +1786,7 @@ body{background:#f3f0e9}
           <td class="num">300</td>
           <td class="num">250</td>
           <td class="num">0.50</td>
+          <td class="num">39,2</td>
           <td class="num">500 кг</td>
           <td><button class="row-select" data-idx="3">Подробнее</button></td>
         </tr>
@@ -1739,6 +1800,7 @@ body{background:#f3f0e9}
           <td class="num">400</td>
           <td class="num">250</td>
           <td class="num">0.50</td>
+          <td class="num">39,2</td>
           <td class="num">760 кг</td>
           <td><button class="row-select" data-idx="4">Подробнее</button></td>
         </tr>
@@ -1817,6 +1879,7 @@ body{background:#f3f0e9}
           <td class="num">500</td>
           <td class="num">200 <span class="undershoot">(−50)</span></td>
           <td class="num">1.00</td>
+          <td class="num">39,2</td>
           <td class="num">1500 кг</td>
           <td><button class="row-select" data-idx="10">Подробнее</button></td>
         </tr></tbody>
@@ -1902,7 +1965,7 @@ body{background:#f3f0e9}
       <div class="plan-caption">Поперечный разрез стены по ряду перемычек. Все размеры в мм.  Жёлтым — конструктивный зазор 10 мм между перемычками.</div></div>
 
         <div class="spec-table-wrap">
-          <table class="spec-table">
+          <table class="spec-table row-spec-table">
             <thead>
               <tr>
                 <th>Марка</th>
@@ -1910,8 +1973,8 @@ body{background:#f3f0e9}
                 <th>Шт.</th>
                 <th>L × b × h, мм</th>
                 <th>L₀, мм</th>
-                <th>q допустимая, кН/м</th>
-                <th scope="col" style="white-space:normal">Опирание на сторону (факт.), мм</th><th scope="col" style="white-space:normal">Мин. опирание по серии, мм</th>
+                <th scope="col" class="load-column-heading">q<sub>допустимая</sub> — допустимая<br>нагрузка на элемент<br>кН/м</th>
+                <th scope="col" style="white-space:normal">Опирание на сторону при симметричной укладке, мм</th><th scope="col" style="white-space:normal">Мин. опирание по серии, мм</th>
                 <th>Масса итого</th>
                 <th>Серия</th>
               </tr>
@@ -1951,31 +2014,33 @@ body{background:#f3f0e9}
 <p><code>Lоп = (длина перемычки − ширина проёма в свету) / 2</code><br><code>Lоп ≥ минимальное опирание по серии</code></p>
 </div></div>
 <div class="method-step"><div class="num">2</div><div class="body"><strong>Расчётная нагрузка</strong>
-<p>Для перегородки или ненесущей стены высоту кладки Нкл вводят напрямую или определяют по формуле.</p>
-<p><code>Нкл = высота этажа в свету − высота от пола до верха проёма</code></p>
+<p>Для перегородки или ненесущей стены задают Нкл — высоту от верха проёма до верха кладки. При подборе из неё вычитают высоту каждого проверяемого ряда.</p>
+<p><code>Нкл = высота этажа в свету − высота от пола до верха проёма</code><br><code>Ннад = Нкл − высота ряда</code></p>
 <ul>
-<li>Вся кладка над проёмом · по умолчанию <code>Hучт.кл = Нкл</code></li>
-<li>Зимняя кладка, стадия оттаивания <code>Hучт.кл = min(Нкл, L₀)</code></li>
-<li>Летняя кладка <code>Hучт.кл = min(Нкл, L₀ / 3)</code></li>
+<li>Вся кладка над проёмом · по умолчанию <code>Hучт.кл = Ннад</code></li>
+<li>Зимняя кладка, стадия оттаивания <code>Hучт.кл = min(Ннад, L₀)</code></li>
+<li>Летняя кладка <code>Hучт.кл = min(Ннад, L₀ / 3)</code></li>
 </ul>
 <p>Зимний и летний варианты учитывают пояс кладки по п. 9.53 СП 15.13330.2020. Для пояса L₀ условно равен ширине проёма в свету плюс 100 мм. Его можно задать вручную по проектной схеме.</p>
 <p><code>qкл = плотность × толщина стены × Hучт.кл × 1,1</code></p>
-<p>Плотность задаётся в кг/м³, толщина и высота — в метрах. Нагрузка получается в кгс/м и отображается в выбранных единицах. Для несущей перемычки полную расчётную погонную нагрузку вводят вручную с учётом собственного веса изделия.</p>
+<p>Плотность задаётся в кг/м³, толщина и высота — в метрах. Нагрузка получается в кгс/м и отображается в выбранных единицах. Для несущей перемычки внешнюю расчётную погонную нагрузку вводят вручную без собственного веса изделия.</p>
 </div></div>
 <div class="method-step"><div class="num">3</div><div class="body"><strong>Состав ряда</strong>
 <p>Калькулятор перебирает ряды из 1–5 элементов одинаковой высоты. Между соседними элементами учитывается зазор 10 мм.</p>
 <p><code>Σb = сумма ширин элементов + 10 мм × (n − 1)</code><br><code>толщина стены − 50 мм ≤ Σb ≤ толщина стены + 30 мм</code></p>
+<p>В несущем режиме при нагрузке от перекрытия применимость марки проверяется по серии. Без подтверждения равного распределения доступны ряды из одного изделия. При неуточнённой передаче нагрузки подбор предварительный.</p>
 <p>Здесь Σb — ширина ряда с зазорами, n — число элементов. Заполнение зазоров и допустимость свесов определяют по проектному узлу.</p>
 </div></div>
 <div class="method-step"><div class="num">4</div><div class="body"><strong>Нагрузка на элемент</strong>
-<p>Общая нагрузка делится поровну между элементами ряда.</p>
-<p><code>qэл = общая нагрузка / n</code><br><code>qэл ≤ q допустимая по каталогу</code></p>
+<p>Внешняя нагрузка делится поровну между элементами ряда. Расчётные пороги нагрузки взяты из рабочих чертежей серий 1.038.1‑1 и 1.225‑2. Табличные нагрузки ГОСТ имеют справочное назначение.</p>
+<p><code>qвнеш = внешняя нагрузка ряда / n</code><br><code>qсоб = 1,1 × вес перемычки / полная длина перемычки</code><br>Вес берётся в выбранной единице силы, длина — в метрах.<br><code>ПБ и ПП: qвнеш + qсоб ≤ q по серии</code><br><code>ПРГ, вып. 11 и 12: qвнеш ≤ q по серии</code></p>
+<p>Коэффициент 1,1 для собственного веса принят по табл. 7.1 СП 20.13330.2016. В спецификации приведены внешняя погонная нагрузка и расчётный собственный вес и значение для проверки.</p>
 </div></div>
 <div class="method-step"><div class="num">5</div><div class="body"><strong>Результаты и спецификация</strong>
 <p>Калькулятор показывает до 20 вариантов. Сначала идут ряды, наиболее близкие по ширине к толщине стены. Далее учитываются меньшая масса, меньшее число элементов и меньшая высота сечения.</p>
 <p>Кнопка «Подробнее» открывает эскиз и спецификацию. В спецификации и PDF показаны опирание на одну сторону при симметричной укладке и минимум по серии. Для нагрузки от кладки приводится краткий расчёт.</p>
 </div></div>
-<p><strong>Ограничения подбора</strong><br>В автоматическом расчёте в пределах объёма перемычки учитывается вес кирпича. Собственный вес изделия автоматически не добавляется. Фактическое опирание с каждой стороны, смятие кладки под опорами, прогиб и трещиностойкость следует проверять отдельно.</p>
+<p><strong>Ограничения подбора</strong><br>До подбора на схеме показана предварительная нагрузка. Применимость равного распределения и возможность опирания перекрытия на конкретную марку проверяют по проектной схеме и рабочей серии. Фактическое опирание с каждой стороны, смятие кладки под опорами, прогиб и трещиностойкость следует проверять отдельно.</p>
 </div>
 
   </div>
@@ -1995,6 +2060,7 @@ window.LINTEL_DB = {
   "items": [
     {
       "mark": "1ПБ 10-1",
+      "gost_mark": "ПРБ 1.10-1",
       "type": "ПБ",
       "L0": 930,
       "L": 1030,
@@ -2006,10 +2072,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "8ПБ10-1",
+      "gost_mark": "ПРБ 8.10-1",
       "type": "ПБ",
       "L0": 930,
       "L": 1030,
@@ -2021,10 +2090,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР1",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "2ПБ 10-1",
+      "gost_mark": "ПРБ 2.10-1",
       "type": "ПБ",
       "L0": 930,
       "L": 1030,
@@ -2036,10 +2108,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "9ПБ13-37",
+      "gost_mark": "ПРБ 9.13-37",
       "type": "ПБ",
       "L0": 1120,
       "L": 1290,
@@ -2051,10 +2126,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР11",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "9ПБ13-37-п",
+      "gost_mark": "ПРБ 9.13-37-п",
       "type": "ПБ",
       "L0": 1120,
       "L": 1290,
@@ -2066,10 +2145,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР11",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "3ПБ 13-37",
+      "gost_mark": "ПРБ 3.13-37",
       "type": "ПБ",
       "L0": 1120,
       "L": 1290,
@@ -2081,10 +2164,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР12",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "1ПБ 13-1",
+      "gost_mark": "ПРБ 1.13-1",
       "type": "ПБ",
       "L0": 1190,
       "L": 1290,
@@ -2092,14 +2179,18 @@ window.LINTEL_DB = {
       "h": 65,
       "min_support": 100,
       "q_design_kN_m": 1.47,
+      "load_source": "табл. 1, л. 5",
       "mass_kg": 25,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР2",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "8ПБ13-1",
+      "gost_mark": "ПРБ 8.13-1",
       "type": "ПБ",
       "L0": 1190,
       "L": 1290,
@@ -2107,14 +2198,18 @@ window.LINTEL_DB = {
       "h": 90,
       "min_support": 100,
       "q_design_kN_m": 1.47,
+      "load_source": "табл. 1, л. 6",
       "mass_kg": 35,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР2",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "2ПБ 13-1",
+      "gost_mark": "ПРБ 2.13-1",
       "type": "ПБ",
       "L0": 1190,
       "L": 1290,
@@ -2122,14 +2217,18 @@ window.LINTEL_DB = {
       "h": 140,
       "min_support": 100,
       "q_design_kN_m": 1.47,
+      "load_source": "табл. 1, л. 5",
       "mass_kg": 54,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР2",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "9ПБ16-37",
+      "gost_mark": "ПРБ 9.16-37",
       "type": "ПБ",
       "L0": 1380,
       "L": 1550,
@@ -2141,10 +2240,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР12",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "9ПБ16-37-п",
+      "gost_mark": "ПРБ 9.16-37-п",
       "type": "ПБ",
       "L0": 1380,
       "L": 1550,
@@ -2156,10 +2259,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР12",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "3ПБ 16-37",
+      "gost_mark": "ПРБ 3.16-37",
       "type": "ПБ",
       "L0": 1380,
       "L": 1550,
@@ -2171,10 +2278,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР13",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "1ПБ 16-1",
+      "gost_mark": "ПРБ 1.16-1",
       "type": "ПБ",
       "L0": 1450,
       "L": 1550,
@@ -2182,14 +2293,18 @@ window.LINTEL_DB = {
       "h": 65,
       "min_support": 100,
       "q_design_kN_m": 1.47,
+      "load_source": "табл. 1, л. 7",
       "mass_kg": 30,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР3",
+      "design_source": "табл. 1, л. 7",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "8ПБ16-1",
+      "gost_mark": "ПРБ 8.16-1",
       "type": "ПБ",
       "L0": 1450,
       "L": 1550,
@@ -2197,14 +2312,18 @@ window.LINTEL_DB = {
       "h": 90,
       "min_support": 100,
       "q_design_kN_m": 1.47,
+      "load_source": "табл. 1, л. 6",
       "mass_kg": 42,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР3",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "2ПБ 16-2",
+      "gost_mark": "ПРБ 2.16-2",
       "type": "ПБ",
       "L0": 1450,
       "L": 1550,
@@ -2212,14 +2331,18 @@ window.LINTEL_DB = {
       "h": 140,
       "min_support": 100,
       "q_design_kN_m": 2.45,
+      "load_source": "табл. 1, л. 5",
       "mass_kg": 65,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР4",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "8ПБ17-2",
+      "gost_mark": "ПРБ 8.17-2",
       "type": "ПБ",
       "L0": 1580,
       "L": 1680,
@@ -2227,14 +2350,18 @@ window.LINTEL_DB = {
       "h": 90,
       "min_support": 100,
       "q_design_kN_m": 2.45,
+      "load_source": "табл. 1, л. 6",
       "mass_kg": 45,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР4",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "2ПБ 17-2",
+      "gost_mark": "ПРБ 2.17-2",
       "type": "ПБ",
       "L0": 1580,
       "L": 1680,
@@ -2242,14 +2369,18 @@ window.LINTEL_DB = {
       "h": 140,
       "min_support": 100,
       "q_design_kN_m": 2.45,
+      "load_source": "табл. 1, л. 5",
       "mass_kg": 71,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР5",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "9ПБ18-37",
+      "gost_mark": "ПРБ 9.18-37",
       "type": "ПБ",
       "L0": 1610,
       "L": 1810,
@@ -2261,10 +2392,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР13",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "9ПБ18-37-п",
+      "gost_mark": "ПРБ 9.18-37-п",
       "type": "ПБ",
       "L0": 1610,
       "L": 1810,
@@ -2276,10 +2411,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР13",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "3ПБ 18-37",
+      "gost_mark": "ПРБ 3.18-37",
       "type": "ПБ",
       "L0": 1610,
       "L": 1810,
@@ -2291,10 +2430,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР14",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "9ПБ18-8",
+      "gost_mark": "ПРБ 9.18-8",
       "type": "ПБ",
       "L0": 1640,
       "L": 1810,
@@ -2306,10 +2449,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР14",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "9ПБ18-8-п",
+      "gost_mark": "ПРБ 9.18-8-п",
       "type": "ПБ",
       "L0": 1640,
       "L": 1810,
@@ -2321,25 +2468,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР14",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "10ПБ18-27",
-      "type": "ПБ",
-      "L0": 1640,
-      "L": 1810,
-      "b": 250,
-      "h": 190,
-      "min_support": 170,
-      "q_design_kN_m": 27.5,
-      "mass_kg": 214,
-      "concrete": "",
-      "armor_class": "",
-      "armor_frame": "КП1",
-      "series_id": "1.038.1-1 вып.4"
-    },
-    {
-      "mark": "10ПБ18-27-п",
+      "gost_mark": "ПРБ 10.18-27",
       "type": "ПБ",
       "L0": 1640,
       "L": 1810,
@@ -2351,10 +2487,33 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП1",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
+      "series_id": "1.038.1-1 вып.4"
+    },
+    {
+      "mark": "10ПБ18-27-п",
+      "gost_mark": "ПРБ 10.18-27-п",
+      "type": "ПБ",
+      "L0": 1640,
+      "L": 1810,
+      "b": 250,
+      "h": 190,
+      "min_support": 170,
+      "q_design_kN_m": 27.5,
+      "mass_kg": 215,
+      "concrete": "",
+      "armor_class": "",
+      "armor_frame": "КП1",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "3ПБ 18-8",
+      "gost_mark": "ПРБ 3.18-8",
       "type": "ПБ",
       "L0": 1640,
       "L": 1810,
@@ -2366,10 +2525,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР15",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "5ПБ 18-27",
+      "gost_mark": "ПРБ 5.18-27",
       "type": "ПБ",
       "L0": 1640,
       "L": 1810,
@@ -2381,10 +2544,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР26",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "8ПБ19-3",
+      "gost_mark": "ПРБ 8.19-3",
       "type": "ПБ",
       "L0": 1840,
       "L": 1940,
@@ -2396,10 +2563,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР5",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "2ПБ 19-3",
+      "gost_mark": "ПРБ 2.19-3",
       "type": "ПБ",
       "L0": 1840,
       "L": 1940,
@@ -2411,10 +2581,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР6",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 5",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "9ПБ21-8",
+      "gost_mark": "ПРБ 9.21-8",
       "type": "ПБ",
       "L0": 1900,
       "L": 2070,
@@ -2426,10 +2599,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР15",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "9ПБ21-8-п",
+      "gost_mark": "ПРБ 9.21-8-п",
       "type": "ПБ",
       "L0": 1900,
       "L": 2070,
@@ -2441,10 +2618,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР15",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "10ПБ21-27",
+      "gost_mark": "ПРБ 10.21-27",
       "type": "ПБ",
       "L0": 1900,
       "L": 2070,
@@ -2452,14 +2633,18 @@ window.LINTEL_DB = {
       "h": 190,
       "min_support": 170,
       "q_design_kN_m": 27.5,
-      "mass_kg": 245,
+      "mass_kg": 246,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП2",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "10ПБ21-27-п",
+      "gost_mark": "ПРБ 10.21-27-п",
       "type": "ПБ",
       "L0": 1900,
       "L": 2070,
@@ -2471,25 +2656,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП2",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "10ПБ21-27-а",
-      "type": "ПБ",
-      "L0": 1900,
-      "L": 2070,
-      "b": 250,
-      "h": 190,
-      "min_support": 170,
-      "q_design_kN_m": 27.5,
-      "mass_kg": 245,
-      "concrete": "",
-      "armor_class": "",
-      "armor_frame": "КП2",
-      "series_id": "1.038.1-1 вып.4"
-    },
-    {
-      "mark": "10ПБ21-27-аn",
+      "gost_mark": "ПРБ 10.21-27-а",
       "type": "ПБ",
       "L0": 1900,
       "L": 2070,
@@ -2501,10 +2675,33 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП2",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
+      "series_id": "1.038.1-1 вып.4"
+    },
+    {
+      "mark": "10ПБ21-27-ап",
+      "gost_mark": "ПРБ 10.21-27-ап",
+      "type": "ПБ",
+      "L0": 1900,
+      "L": 2070,
+      "b": 250,
+      "h": 190,
+      "min_support": 170,
+      "q_design_kN_m": 27.5,
+      "mass_kg": 246,
+      "concrete": "",
+      "armor_class": "",
+      "armor_frame": "КП2",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "3ПБ 21-8",
+      "gost_mark": "ПРБ 3.21-8",
       "type": "ПБ",
       "L0": 1900,
       "L": 2070,
@@ -2516,10 +2713,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР16",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "5ПБ 21-27",
+      "gost_mark": "ПРБ 5.21-27",
       "type": "ПБ",
       "L0": 1900,
       "L": 2070,
@@ -2531,10 +2732,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР27",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "2ПБ 22-3",
+      "gost_mark": "ПРБ 2.22-3",
       "type": "ПБ",
       "L0": 2100,
       "L": 2200,
@@ -2542,14 +2747,18 @@ window.LINTEL_DB = {
       "h": 140,
       "min_support": 100,
       "q_design_kN_m": 3.43,
+      "load_source": "табл. 1, л. 5",
       "mass_kg": 92,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР7",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 5",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "9ПБ22-3",
+      "gost_mark": "ПРБ 9.22-3",
       "type": "ПБ",
       "L0": 2100,
       "L": 2200,
@@ -2557,14 +2766,18 @@ window.LINTEL_DB = {
       "h": 190,
       "min_support": 100,
       "q_design_kN_m": 3.43,
+      "load_source": "табл. 1, л. 6",
       "mass_kg": 125,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР6",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "9ПБ22-3-п",
+      "gost_mark": "ПРБ 9.22-3-п",
       "type": "ПБ",
       "L0": 2100,
       "L": 2200,
@@ -2572,14 +2785,18 @@ window.LINTEL_DB = {
       "h": 190,
       "min_support": 100,
       "q_design_kN_m": 3.43,
+      "load_source": "табл. 1, л. 6",
       "mass_kg": 125,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР6",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "10ПБ25-37",
+      "gost_mark": "ПРБ 10.25-37",
       "type": "ПБ",
       "L0": 2230,
       "L": 2460,
@@ -2587,14 +2804,18 @@ window.LINTEL_DB = {
       "h": 190,
       "min_support": 230,
       "q_design_kN_m": 37.3,
-      "mass_kg": 291,
+      "mass_kg": 292,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП3",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "10ПБ25-37-п",
+      "gost_mark": "ПРБ 10.25-37-п",
       "type": "ПБ",
       "L0": 2230,
       "L": 2460,
@@ -2606,10 +2827,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП3",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "10ПБ25-27",
+      "gost_mark": "ПРБ 10.25-27",
       "type": "ПБ",
       "L0": 2230,
       "L": 2460,
@@ -2617,14 +2842,18 @@ window.LINTEL_DB = {
       "h": 190,
       "min_support": 230,
       "q_design_kN_m": 27.5,
-      "mass_kg": 291,
+      "mass_kg": 292,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП4",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "10ПБ25-27-п",
+      "gost_mark": "ПРБ 10.25-27-п",
       "type": "ПБ",
       "L0": 2230,
       "L": 2460,
@@ -2636,25 +2865,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП4",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "10ПБ25-27-а",
-      "type": "ПБ",
-      "L0": 2230,
-      "L": 2460,
-      "b": 250,
-      "h": 190,
-      "min_support": 230,
-      "q_design_kN_m": 27.5,
-      "mass_kg": 291,
-      "concrete": "",
-      "armor_class": "",
-      "armor_frame": "КП4",
-      "series_id": "1.038.1-1 вып.4"
-    },
-    {
-      "mark": "10ПБ25-27-аn",
+      "gost_mark": "ПРБ 10.25-27-а",
       "type": "ПБ",
       "L0": 2230,
       "L": 2460,
@@ -2666,10 +2884,33 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП4",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
+      "series_id": "1.038.1-1 вып.4"
+    },
+    {
+      "mark": "10ПБ25-27-ап",
+      "gost_mark": "ПРБ 10.25-27-ап",
+      "type": "ПБ",
+      "L0": 2230,
+      "L": 2460,
+      "b": 250,
+      "h": 190,
+      "min_support": 230,
+      "q_design_kN_m": 27.5,
+      "mass_kg": 292,
+      "concrete": "",
+      "armor_class": "",
+      "armor_frame": "КП4",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "5ПБ 25-37",
+      "gost_mark": "ПРБ 5.25-37",
       "type": "ПБ",
       "L0": 2230,
       "L": 2460,
@@ -2681,10 +2922,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР28",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "5ПБ 25-27",
+      "gost_mark": "ПРБ 5.25-27",
       "type": "ПБ",
       "L0": 2230,
       "L": 2460,
@@ -2696,10 +2941,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР29",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "9ПБ25-8",
+      "gost_mark": "ПРБ 9.25-8",
       "type": "ПБ",
       "L0": 2290,
       "L": 2460,
@@ -2711,10 +2960,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР16",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "9ПБ25-8-п",
+      "gost_mark": "ПРБ 9.25-8-п",
       "type": "ПБ",
       "L0": 2290,
       "L": 2460,
@@ -2726,10 +2979,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР16",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "3ПБ 25-8",
+      "gost_mark": "ПРБ 3.25-8",
       "type": "ПБ",
       "L0": 2290,
       "L": 2460,
@@ -2741,10 +2998,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР16",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "2ПБ 25-3",
+      "gost_mark": "ПРБ 2.25-3",
       "type": "ПБ",
       "L0": 2360,
       "L": 2460,
@@ -2752,14 +3013,18 @@ window.LINTEL_DB = {
       "h": 140,
       "min_support": 100,
       "q_design_kN_m": 3.43,
+      "load_source": "табл. 1, л. 5",
       "mass_kg": 103,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР8",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 5",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "9ПБ25-3",
+      "gost_mark": "ПРБ 9.25-3",
       "type": "ПБ",
       "L0": 2360,
       "L": 2460,
@@ -2767,14 +3032,18 @@ window.LINTEL_DB = {
       "h": 190,
       "min_support": 100,
       "q_design_kN_m": 3.43,
+      "load_source": "табл. 1, л. 6",
       "mass_kg": 140,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР7",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "9ПБ25-3-п",
+      "gost_mark": "ПРБ 9.25-3-п",
       "type": "ПБ",
       "L0": 2360,
       "L": 2460,
@@ -2782,14 +3051,18 @@ window.LINTEL_DB = {
       "h": 190,
       "min_support": 100,
       "q_design_kN_m": 3.43,
+      "load_source": "табл. 1, л. 6",
       "mass_kg": 140,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР7",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "2ПБ 26-4",
+      "gost_mark": "ПРБ 2.26-4",
       "type": "ПБ",
       "L0": 2490,
       "L": 2590,
@@ -2801,10 +3074,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР9",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "9ПБ26-4",
+      "gost_mark": "ПРБ 9.26-4",
       "type": "ПБ",
       "L0": 2490,
       "L": 2590,
@@ -2816,10 +3092,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР8",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "9ПБ26-4-п",
+      "gost_mark": "ПРБ 9.26-4-п",
       "type": "ПБ",
       "L0": 2490,
       "L": 2590,
@@ -2831,10 +3110,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР8",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "10ПБ27-37",
+      "gost_mark": "ПРБ 10.27-37",
       "type": "ПБ",
       "L0": 2490,
       "L": 2720,
@@ -2842,14 +3124,18 @@ window.LINTEL_DB = {
       "h": 190,
       "min_support": 230,
       "q_design_kN_m": 37.3,
-      "mass_kg": 322,
+      "mass_kg": 323,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП5",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "10ПБ27-37-п",
+      "gost_mark": "ПРБ 10.27-37-п",
       "type": "ПБ",
       "L0": 2490,
       "L": 2720,
@@ -2861,10 +3147,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП5",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "10ПБ27-27",
+      "gost_mark": "ПРБ 10.27-27",
       "type": "ПБ",
       "L0": 2490,
       "L": 2720,
@@ -2872,14 +3162,18 @@ window.LINTEL_DB = {
       "h": 190,
       "min_support": 230,
       "q_design_kN_m": 27.5,
-      "mass_kg": 322,
+      "mass_kg": 323,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП6",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "10ПБ27-27-п",
+      "gost_mark": "ПРБ 10.27-27-п",
       "type": "ПБ",
       "L0": 2490,
       "L": 2720,
@@ -2891,25 +3185,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП6",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "10ПБ27-27-а",
-      "type": "ПБ",
-      "L0": 2490,
-      "L": 2720,
-      "b": 250,
-      "h": 190,
-      "min_support": 230,
-      "q_design_kN_m": 27.5,
-      "mass_kg": 322,
-      "concrete": "",
-      "armor_class": "",
-      "armor_frame": "КП6",
-      "series_id": "1.038.1-1 вып.4"
-    },
-    {
-      "mark": "10ПБ27-27-аn",
+      "gost_mark": "ПРБ 10.27-27-а",
       "type": "ПБ",
       "L0": 2490,
       "L": 2720,
@@ -2921,10 +3204,33 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП6",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
+      "series_id": "1.038.1-1 вып.4"
+    },
+    {
+      "mark": "10ПБ27-27-ап",
+      "gost_mark": "ПРБ 10.27-27-ап",
+      "type": "ПБ",
+      "L0": 2490,
+      "L": 2720,
+      "b": 250,
+      "h": 190,
+      "min_support": 230,
+      "q_design_kN_m": 27.5,
+      "mass_kg": 323,
+      "concrete": "",
+      "armor_class": "",
+      "armor_frame": "КП6",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "табл. 5, л. 14",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "5ПБ 27-37",
+      "gost_mark": "ПРБ 5.27-37",
       "type": "ПБ",
       "L0": 2490,
       "L": 2720,
@@ -2936,10 +3242,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР30",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "5ПБ 27-27",
+      "gost_mark": "ПРБ 5.27-27",
       "type": "ПБ",
       "L0": 2490,
       "L": 2720,
@@ -2951,10 +3261,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР31",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "9ПБ27-8",
+      "gost_mark": "ПРБ 9.27-8",
       "type": "ПБ",
       "L0": 2550,
       "L": 2720,
@@ -2966,10 +3280,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР17",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "9ПБ27-8-п",
+      "gost_mark": "ПРБ 9.27-8-п",
       "type": "ПБ",
       "L0": 2550,
       "L": 2720,
@@ -2981,10 +3299,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР17",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "3ПБ 27-8",
+      "gost_mark": "ПРБ 3.27-8",
       "type": "ПБ",
       "L0": 2550,
       "L": 2720,
@@ -2996,10 +3318,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР17",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "2ПБ 29-4",
+      "gost_mark": "ПРБ 2.29-4",
       "type": "ПБ",
       "L0": 2750,
       "L": 2850,
@@ -3011,10 +3337,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР10",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "9ПБ29-4",
+      "gost_mark": "ПРБ 9.29-4",
       "type": "ПБ",
       "L0": 2750,
       "L": 2850,
@@ -3026,10 +3355,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР9",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "9ПБ29-4-п",
+      "gost_mark": "ПРБ 9.29-4-п",
       "type": "ПБ",
       "L0": 2750,
       "L": 2850,
@@ -3041,10 +3373,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР9",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "5ПБ 30-37",
+      "gost_mark": "ПРБ 5.30-37",
       "type": "ПБ",
       "L0": 2750,
       "L": 2980,
@@ -3056,10 +3391,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР32",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "5ПБ 30-27",
+      "gost_mark": "ПРБ 5.30-27",
       "type": "ПБ",
       "L0": 2750,
       "L": 2980,
@@ -3071,10 +3410,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР33",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 6",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "3ПБ 30-8",
+      "gost_mark": "ПРБ 3.30-8",
       "type": "ПБ",
       "L0": 2770,
       "L": 2980,
@@ -3086,10 +3429,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР18",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 7",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "9ПБ30-4",
+      "gost_mark": "ПРБ 9.30-4",
       "type": "ПБ",
       "L0": 2830,
       "L": 2980,
@@ -3101,10 +3448,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР10",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "9ПБ30-4-п",
+      "gost_mark": "ПРБ 9.30-4-п",
       "type": "ПБ",
       "L0": 2830,
       "L": 2980,
@@ -3116,10 +3466,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР10",
+      "design_source": "табл. 1, л. 6",
+      "mass_source": "ГОСТ 948-2016, табл. 5",
       "series_id": "1.038.1-1 вып.4"
     },
     {
       "mark": "2ПБ 30-4",
+      "gost_mark": "ПРБ 2.30-4",
       "type": "ПБ",
       "L0": 2840,
       "L": 2980,
@@ -3131,10 +3484,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР11",
+      "design_source": "табл. 1, л. 5",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "5ПБ 31-27",
+      "gost_mark": "ПРБ 5.31-27",
       "type": "ПБ",
       "L0": 2880,
       "L": 3110,
@@ -3146,10 +3502,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР34",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 7",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "4ПБ 30-4",
+      "gost_mark": "ПРБ 4.30-4",
       "type": "ПБ",
       "L0": 2880,
       "L": 2980,
@@ -3161,10 +3520,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР22",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 5",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "5ПБ 34-20",
+      "gost_mark": "ПРБ 5.34-20",
       "type": "ПБ",
       "L0": 3140,
       "L": 3370,
@@ -3176,10 +3538,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР35",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 7",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "3ПБ 34-4",
+      "gost_mark": "ПРБ 3.34-4",
       "type": "ПБ",
       "L0": 3270,
       "L": 3370,
@@ -3191,10 +3557,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР19",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 5",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "5ПБ 36-20",
+      "gost_mark": "ПРБ 5.36-20",
       "type": "ПБ",
       "L0": 3400,
       "L": 3630,
@@ -3206,10 +3575,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР36",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 7",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "3ПБ 36-4",
+      "gost_mark": "ПРБ 3.36-4",
       "type": "ПБ",
       "L0": 3530,
       "L": 3630,
@@ -3221,10 +3594,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР20",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 5",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "3ПБ 39-8",
+      "gost_mark": "ПРБ 3.39-8",
       "type": "ПБ",
       "L0": 3680,
       "L": 3890,
@@ -3236,10 +3612,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР21",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 5",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "4ПБ 44-8",
+      "gost_mark": "ПРБ 4.44-8",
       "type": "ПБ",
       "L0": 4200,
       "L": 4410,
@@ -3251,10 +3630,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР23",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 7",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "4ПБ 48-8",
+      "gost_mark": "ПРБ 4.48-8",
       "type": "ПБ",
       "L0": 4590,
       "L": 4800,
@@ -3266,10 +3649,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР24",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 7",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "4ПБ 60-8",
+      "gost_mark": "ПРБ 4.60-8",
       "type": "ПБ",
       "L0": 5710,
       "L": 5960,
@@ -3281,10 +3668,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР25",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "mass_source": "ГОСТ 948-2016, табл. 1",
+      "design_source": "табл. 1, л. 7",
       "series_id": "1.038.1-1 вып.1"
     },
     {
       "mark": "1ПП12-3",
+      "gost_mark": "ПРП 1.12-3",
       "type": "ПП",
       "L0": 1060,
       "L": 1160,
@@ -3296,10 +3687,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР1",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "4ПП12-4",
+      "gost_mark": "ПРП 4.12-4",
       "type": "ПП",
       "L0": 1060,
       "L": 1160,
@@ -3311,10 +3705,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КР2",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "3ПП14-71",
+      "gost_mark": "ПРП 3.14-71",
       "type": "ПП",
       "L0": 1250,
       "L": 1420,
@@ -3326,10 +3723,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП11",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "2ПП14-4",
+      "gost_mark": "ПРП 2.14-4",
       "type": "ПП",
       "L0": 1320,
       "L": 1420,
@@ -3341,10 +3742,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП1",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "5ПП14-5",
+      "gost_mark": "ПРП 5.14-5",
       "type": "ПП",
       "L0": 1320,
       "L": 1420,
@@ -3352,14 +3756,18 @@ window.LINTEL_DB = {
       "h": 140,
       "min_support": 100,
       "q_design_kN_m": 5.4,
+      "load_source": "табл. 1, л. 4",
       "mass_kg": 253,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП7",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "3ПП16-71",
+      "gost_mark": "ПРП 3.16-71",
       "type": "ПП",
       "L0": 1380,
       "L": 1550,
@@ -3371,10 +3779,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП12",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "2ПП17-5",
+      "gost_mark": "ПРП 2.17-5",
       "type": "ПП",
       "L0": 1580,
       "L": 1680,
@@ -3386,10 +3798,13 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП2",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "5ПП17-6",
+      "gost_mark": "ПРП 5.17-6",
       "type": "ПП",
       "L0": 1580,
       "L": 1680,
@@ -3397,14 +3812,18 @@ window.LINTEL_DB = {
       "h": 140,
       "min_support": 100,
       "q_design_kN_m": 6.62,
+      "load_source": "табл. 1, л. 4",
       "mass_kg": 300,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП8",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "3ПП18-71",
+      "gost_mark": "ПРП 3.18-71",
       "type": "ПП",
       "L0": 1640,
       "L": 1810,
@@ -3416,25 +3835,33 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП13",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "2ПП18-5",
+      "gost_mark": "ПРП 2.18-5",
       "type": "ПП",
-      "L0": 1710,
+      "L0": 1720,
+      "design_source": "табл. 1, л. 4",
       "L": 1810,
       "b": 380,
       "h": 140,
       "min_support": 100,
       "q_design_kN_m": 5.4,
+      "load_source": "табл. 1, л. 4",
       "mass_kg": 241,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП3",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "3ПП21-71",
+      "gost_mark": "ПРП 3.21-71",
       "type": "ПП",
       "L0": 1900,
       "L": 2070,
@@ -3446,10 +3873,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП14",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "2ПП21-6",
+      "gost_mark": "ПРП 2.21-6",
       "type": "ПП",
       "L0": 1970,
       "L": 2070,
@@ -3457,14 +3888,18 @@ window.LINTEL_DB = {
       "h": 140,
       "min_support": 100,
       "q_design_kN_m": 6.38,
+      "load_source": "табл. 1, л. 4",
       "mass_kg": 275,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП4",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "2ПП23-7",
+      "gost_mark": "ПРП 2.23-7",
       "type": "ПП",
       "L0": 2230,
       "L": 2330,
@@ -3472,16 +3907,21 @@ window.LINTEL_DB = {
       "h": 140,
       "min_support": 100,
       "q_design_kN_m": 7.36,
+      "load_source": "табл. 1, л. 4",
       "mass_kg": 310,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП5",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "5ПП23-10",
+      "gost_mark": "ПРП 5.23-10",
       "type": "ПП",
-      "L0": 2230,
+      "L0": 1710,
+      "design_source": "табл. 1, л. 4",
       "L": 2330,
       "b": 510,
       "h": 140,
@@ -3491,10 +3931,12 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП9",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "2ПП25-8",
+      "gost_mark": "ПРП 2.25-8",
       "type": "ПП",
       "L0": 2360,
       "L": 2460,
@@ -3502,14 +3944,18 @@ window.LINTEL_DB = {
       "h": 140,
       "min_support": 100,
       "q_design_kN_m": 8.34,
+      "load_source": "табл. 1, л. 4",
       "mass_kg": 327,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП6",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "3ПП27-71",
+      "gost_mark": "ПРП 3.27-71",
       "type": "ПП",
       "L0": 2490,
       "L": 2720,
@@ -3521,10 +3967,14 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП15",
+      "slab_scope": "ТО, л. 1 и табл. 1",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "6ПП30-13",
+      "gost_mark": "ПРП 6.30-13",
       "type": "ПП",
       "L0": 2880,
       "L": 2980,
@@ -3532,14 +3982,18 @@ window.LINTEL_DB = {
       "h": 220,
       "min_support": 100,
       "q_design_kN_m": 13.2,
+      "load_source": "табл. 1, л. 4",
       "mass_kg": 835,
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП10",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
       "mark": "3ПП30-10",
+      "gost_mark": "ПРП 3.30-10",
       "type": "ПП",
       "L0": 2880,
       "L": 2980,
@@ -3551,6 +4005,8 @@ window.LINTEL_DB = {
       "concrete": "",
       "armor_class": "",
       "armor_frame": "КП16",
+      "design_source": "табл. 1, л. 4",
+      "mass_source": "ГОСТ 948-2016, табл. 2",
       "series_id": "1.038.1-1 вып.2"
     },
     {
@@ -3566,6 +4022,10 @@ window.LINTEL_DB = {
       "concrete": "B20",
       "armor_class": "",
       "armor_frame": "КП1 (КП1-КП3)",
+      "support_source": "ТО, л. 5, п. 2.22",
+      "load_source": "ТО, л. 2, п. 2.3",
+      "span_source": "Схема испытаний, л. 7",
+      "mass_source": "ТО, номенклатура, л. 10",
       "series_id": "1.225-2 вып.11"
     },
     {
@@ -3581,6 +4041,10 @@ window.LINTEL_DB = {
       "concrete": "B20",
       "armor_class": "А-III",
       "armor_frame": "КП5",
+      "support_source": "ТО, л. 1, п. 1.5",
+      "load_source": "ТО, л. 1, п. 1.2",
+      "span_source": "Схема испытаний, л. 6",
+      "mass_source": "чертёж 1.225-2.12-5, л. 1",
       "series_id": "1.225-2 вып.12"
     },
     {
@@ -3596,6 +4060,10 @@ window.LINTEL_DB = {
       "concrete": "B20",
       "armor_class": "А-IV",
       "armor_frame": "КП9",
+      "support_source": "ТО, л. 1, п. 1.5",
+      "load_source": "ТО, л. 1, п. 1.2",
+      "span_source": "Схема испытаний, л. 6",
+      "mass_source": "чертёж 1.225-2.12-11, л. 1",
       "series_id": "1.225-2 вып.12"
     },
     {
@@ -3611,6 +4079,10 @@ window.LINTEL_DB = {
       "concrete": "B20",
       "armor_class": "",
       "armor_frame": "КП2 (КП1-КП3)",
+      "support_source": "ТО, л. 5, п. 2.22",
+      "load_source": "ТО, л. 2, п. 2.3",
+      "span_source": "Схема испытаний, л. 7",
+      "mass_source": "ТО, номенклатура, л. 10",
       "series_id": "1.225-2 вып.11"
     },
     {
@@ -3626,6 +4098,10 @@ window.LINTEL_DB = {
       "concrete": "B20",
       "armor_class": "А-III",
       "armor_frame": "КП4",
+      "support_source": "ТО, л. 1, п. 1.5",
+      "load_source": "ТО, л. 1, п. 1.2",
+      "span_source": "Схема испытаний, л. 6",
+      "mass_source": "чертёж 1.225-2.12-3, л. 1",
       "series_id": "1.225-2 вып.12"
     },
     {
@@ -3641,6 +4117,10 @@ window.LINTEL_DB = {
       "concrete": "B20",
       "armor_class": "А-IV",
       "armor_frame": "КП8",
+      "support_source": "ТО, л. 1, п. 1.5",
+      "load_source": "ТО, л. 1, п. 1.2",
+      "span_source": "Схема испытаний, л. 6",
+      "mass_source": "чертёж 1.225-2.12-9, л. 1",
       "series_id": "1.225-2 вып.12"
     },
     {
@@ -3656,6 +4136,10 @@ window.LINTEL_DB = {
       "concrete": "B20",
       "armor_class": "",
       "armor_frame": "КП3 (КП1-КП3)",
+      "support_source": "ТО, л. 5, п. 2.22",
+      "load_source": "ТО, л. 2, п. 2.3",
+      "span_source": "Схема испытаний, л. 7",
+      "mass_source": "ТО, номенклатура, л. 10",
       "series_id": "1.225-2 вып.11"
     },
     {
@@ -3671,6 +4155,10 @@ window.LINTEL_DB = {
       "concrete": "B20",
       "armor_class": "А-III",
       "armor_frame": "КП3",
+      "support_source": "ТО, л. 1, п. 1.5",
+      "load_source": "ТО, л. 1, п. 1.2",
+      "span_source": "Схема испытаний, л. 6",
+      "mass_source": "чертёж 1.225-2.12-3, л. 1",
       "series_id": "1.225-2 вып.12"
     },
     {
@@ -3686,6 +4174,10 @@ window.LINTEL_DB = {
       "concrete": "B20",
       "armor_class": "А-IV",
       "armor_frame": "КП7",
+      "support_source": "ТО, л. 1, п. 1.5",
+      "load_source": "ТО, л. 1, п. 1.2",
+      "span_source": "Схема испытаний, л. 6",
+      "mass_source": "чертёж 1.225-2.12-9, л. 1",
       "series_id": "1.225-2 вып.12"
     },
     {
@@ -3701,6 +4193,10 @@ window.LINTEL_DB = {
       "concrete": "B22.5",
       "armor_class": "",
       "armor_frame": "КП4",
+      "support_source": "ТО, л. 5, п. 2.22",
+      "load_source": "ТО, л. 2, п. 2.3",
+      "span_source": "Схема испытаний, л. 7",
+      "mass_source": "ТО, номенклатура, л. 10",
       "series_id": "1.225-2 вып.11"
     },
     {
@@ -3716,6 +4212,10 @@ window.LINTEL_DB = {
       "concrete": "B27.5",
       "armor_class": "",
       "armor_frame": "КП5",
+      "support_source": "ТО, л. 5, п. 2.22",
+      "load_source": "ТО, л. 2, п. 2.3",
+      "span_source": "Схема испытаний, л. 7",
+      "mass_source": "ТО, номенклатура, л. 10",
       "series_id": "1.225-2 вып.11"
     },
     {
@@ -3731,6 +4231,10 @@ window.LINTEL_DB = {
       "concrete": "B25",
       "armor_class": "А-III",
       "armor_frame": "КП1",
+      "support_source": "ТО, л. 1, п. 1.5",
+      "load_source": "ТО, л. 1, п. 1.2",
+      "span_source": "Схема испытаний, л. 6",
+      "mass_source": "чертёж 1.225-2.12-1, л. 2",
       "series_id": "1.225-2 вып.12"
     },
     {
@@ -3746,6 +4250,10 @@ window.LINTEL_DB = {
       "concrete": "B25",
       "armor_class": "А-III",
       "armor_frame": "КП2",
+      "support_source": "ТО, л. 1, п. 1.5",
+      "load_source": "ТО, л. 1, п. 1.2",
+      "span_source": "Схема испытаний, л. 6",
+      "mass_source": "чертёж 1.225-2.12-1, л. 2",
       "series_id": "1.225-2 вып.12"
     },
     {
@@ -3761,6 +4269,10 @@ window.LINTEL_DB = {
       "concrete": "B25",
       "armor_class": "Ат-V",
       "armor_frame": "КП6",
+      "support_source": "ТО, л. 1, п. 1.5",
+      "load_source": "ТО, л. 1, п. 1.2",
+      "span_source": "Схема испытаний, л. 6",
+      "mass_source": "чертёж 1.225-2.12-7, л. 2",
       "series_id": "1.225-2 вып.12"
     }
   ],
@@ -3817,7 +4329,7 @@ window.LINTEL_DB = {
 
 
 <script>/* ============================================================
-   Калькулятор. Калькулятор подбора перемычек
+   Калькулятор. Подбор перемычек
    Многорядный подбор: набор перемычек на всю толщину стены
    ============================================================ */
 
@@ -3828,8 +4340,8 @@ window.LINTEL_DB = {
   const CONFIG = {
     avg_support_offset: 100,    // мм — добавка к ширине проёма для L₀
     gap_between_rows: 10,       // мм — конструктивный зазор между перемычками в ряду
-    max_undershoot: 50,         // мм — допустимый недобор по толщине (компенсируется раствором/штукатуркой)
-    max_overshoot: 30,          // мм — допустимый перебор по толщине (свес наружу/внутрь, штукатурится)
+    max_undershoot: 50,         // мм — предел недобора ширины при предварительном подборе
+    max_overshoot: 30,          // мм — предел превышения ширины при предварительном подборе
     max_rows: 5,                // максимум перемычек в одном ряду
     max_results: 20,            // максимум комбинаций в выдаче
   };
@@ -3857,15 +4369,58 @@ window.LINTEL_DB = {
     Number.isFinite(item.min_support) && item.min_support > 0 &&
     supportPerSide(item, openingWidth) >= item.min_support;
 
+  const CALCULATOR_VERSION = '2026-12-01.1';
+  const CATALOG_VERSION = '2026-12-01.4';
+  const slabCandidate = (item, input) => input.slab?.mode !== 'yes' || Boolean(item.slab_scope);
+  const rowLimit = input => input.slab?.mode === 'yes' && !input.slab.uniform ? 1 : CONFIG.max_rows;
+  const KG_FORCE_KN = 0.00980665;
+  const PERMANENT_LOAD_FACTOR = 1.1;
+
+  function rowLoad(input, rowHeight) {
+    const masonry = input.masonryLoad;
+    if (!masonry) return { external: input.load };
+
+    const brickHeight = masonry.height - rowHeight;
+    if (brickHeight < 0) return null;
+    // The preselection height already contains the seasonal span limit.
+    const counted = Math.min(brickHeight, masonry.counted);
+    const external = masonry.density * (input.wallThickness / 1000) *
+      (counted / 1000) * PERMANENT_LOAD_FACTOR * KG_FORCE_KN;
+    return { external, brickHeight, counted };
+  }
+
+  function elementLoad(item, external) {
+    const series = item.series_id || '';
+    const includesSelfWeight = ['1.038.1-1 вып.1', '1.038.1-1 вып.2', '1.038.1-1 вып.4'].includes(series);
+    const excludesSelfWeight = ['1.225-2 вып.11', '1.225-2 вып.12'].includes(series);
+    if ((!includesSelfWeight && !excludesSelfWeight) || !(item.mass_kg > 0 && item.L > 0)) return null;
+
+    const selfWeight = item.mass_kg / (item.L / 1000) * PERMANENT_LOAD_FACTOR * KG_FORCE_KN;
+    return { selfWeight, includesSelfWeight, checked: external + (includesSelfWeight ? selfWeight : 0) };
+  }
+
+  function loadUtilization(item, external) {
+    return elementLoad(item, external).checked / item.q_design_kN_m;
+  }
+
+  const formatUtilization = value => value.toLocaleString('ru-RU', {
+    minimumFractionDigits: 2, maximumFractionDigits: 2
+  });
+
+  function passesLoad(item, external) {
+    const load = elementLoad(item, external);
+    return load !== null && load.checked <= item.q_design_kN_m;
+  }
+
   function pickCombinations(opts) {
-    const { openingWidth, load, wallThickness, allowedTypes } = opts;
+    const { openingWidth, wallThickness, allowedTypes } = opts;
     const L0_required = openingWidth + CONFIG.avg_support_offset;
     const gap = CONFIG.gap_between_rows;
 
     // Проверяем тип, расчётный пролёт, ширину и минимальное опирание каждого изделия.
     const pool = DB.items.filter(m =>
       allowedTypes.includes(m.type) && m.L0 >= L0_required && m.b <= wallThickness &&
-      meetsMinimumSupport(m, openingWidth)
+      meetsMinimumSupport(m, openingWidth) && slabCandidate(m, opts)
     );
 
     if (pool.length === 0) return { L0_required, combos: [] };
@@ -3884,13 +4439,12 @@ window.LINTEL_DB = {
     Object.keys(byH).forEach(hStr => {
       const h = parseInt(hStr, 10);
       const marks = byH[h];
-      // уникальные ширины в этой группе
-      const widthSet = Array.from(new Set(marks.map(m => m.b))).sort((a, b) => a - b);
+      const load = rowLoad(opts, h);
+      if (!load) return;
 
-      for (let n = 1; n <= CONFIG.max_rows; n++) {
-        const q_per_item = load / n;
-        // Марки этой высоты, способные нести q_per_item — иначе вся комбинация не пройдёт
-        const okMarks = marks.filter(m => m.q_design_kN_m >= q_per_item);
+      for (let n = 1; n <= rowLimit(opts); n++) {
+        const q_per_item = load.external / n;
+        const okMarks = marks.filter(m => passesLoad(m, q_per_item));
         if (okMarks.length === 0) continue;
         // Уникальные ширины с такой несущей способностью
         const okWidths = Array.from(new Set(okMarks.map(m => m.b))).sort((a, b) => a - b);
@@ -3904,34 +4458,34 @@ window.LINTEL_DB = {
           if (totalB > wallThickness + CONFIG.max_overshoot) return;
           if (totalB < wallThickness && wallThickness - totalB > CONFIG.max_undershoot) return;
 
-          // Для каждой ширины подбираем оптимальную марку из okMarks
-          // (минимальная подходящая несущая способность, минимальная длина).
+          const mass = item => item.mass_kg > 0 ? item.mass_kg : Infinity;
+          const byLength = (a, b) => (a.L - b.L) || (mass(a) - mass(b)) ||
+            (a.q_design_kN_m - b.q_design_kN_m);
           const bestMarks = [];
+          const lightMarks = [];
           for (const w of widths) {
-            const cands = okMarks
-              .filter(m => m.b === w)
-              .sort((a, b) =>
-                (a.q_design_kN_m - b.q_design_kN_m) ||
-                (a.L0 - b.L0) ||
-                ((a.mass_kg || 9e9) - (b.mass_kg || 9e9))
-              );
-            if (cands.length === 0) return;
-            bestMarks.push(cands[0]);
+            const candidates = okMarks.filter(m => m.b === w).sort(byLength);
+            bestMarks.push(candidates[0]);
+            lightMarks.push(candidates.reduce((best, item) => mass(item) < mass(best) ? item : best));
           }
-
-          const totalMass = bestMarks.every(m => m.mass_kg)
-            ? bestMarks.reduce((s, m) => s + m.mass_kg, 0)
-            : null;
+          const sumMass = items => items.every(item => Number.isFinite(mass(item)))
+            ? items.reduce((sum, item) => sum + mass(item), 0) : null;
+          const totalMass = sumMass(bestMarks);
+          const lightMass = sumMass(lightMarks);
+          const lighterAlternative = totalMass !== null && lightMass !== null && lightMass < totalMass
+            ? { marks: lightMarks, totalMass: lightMass } : null;
 
           const key = `${h}|${n}|${widths.join(',')}`;
           const entry = {
             n, h, widths,
             marks: bestMarks,
+            lighterAlternative,
             total_b: totalB,
             undershoot: Math.max(0, wallThickness - totalB),
             overshoot: Math.max(0, totalB - wallThickness),
             total_mass: totalMass,
             q_per_item,
+            load,
             L0_required,
           };
           if (!seen.has(key) || ((totalMass || 9e9) < (seen.get(key).total_mass || 9e9))) {
@@ -3959,9 +4513,8 @@ window.LINTEL_DB = {
   // Диагностика причин, по которым ничего не подобралось.
   // Возвращает объект с разбивкой по типам и общим выводом.
   function diagnose(opts) {
-    const { openingWidth, load, wallThickness, allowedTypes } = opts;
+    const { openingWidth, wallThickness, allowedTypes } = opts;
     const L0_required = openingWidth + CONFIG.avg_support_offset;
-    const minQ = load / CONFIG.max_rows;
 
     const byType = {};
     allowedTypes.forEach(t => {
@@ -3970,18 +4523,19 @@ window.LINTEL_DB = {
       const okB = all.filter(m => m.b <= wallThickness);
       const okLB = all.filter(m => m.L0 >= L0_required && m.b <= wallThickness);
       const okSupport = okLB.filter(m => meetsMinimumSupport(m, openingWidth));
-      const okLBQ = okSupport.filter(m => m.q_design_kN_m >= minQ);
+      const okSlab = okSupport.filter(m => slabCandidate(m, opts));
+      const okHeight = okSlab.filter(m => rowLoad(opts, m.h) !== null);
+      const okLBQ = okHeight.filter(m => passesLoad(m, rowLoad(opts, m.h).external / rowLimit(opts)));
       const maxL0 = all.length ? Math.max(...all.map(m => m.L0)) : 0;
       const minB = all.length ? Math.min(...all.map(m => m.b)) : 0;
-      const maxQ = okSupport.length ? Math.max(...okSupport.map(m => m.q_design_kN_m)) : 0;
       byType[t] = {
         total: all.length,
-        okL: okL.length, okB: okB.length, okLB: okLB.length, okSupport: okSupport.length, okLBQ: okLBQ.length,
-        maxL0, minB, maxQ
+        okL: okL.length, okB: okB.length, okLB: okLB.length, okSupport: okSupport.length, okSlab: okSlab.length, okHeight: okHeight.length, okLBQ: okLBQ.length,
+        maxL0, minB
       };
     });
 
-    return { L0_required, minQ, byType };
+    return { L0_required, byType };
   }
 
   // Все мультимножества размера k из массива arr
@@ -4011,7 +4565,7 @@ window.LINTEL_DB = {
   const loadMarkup = (value, withUnit = false) =>
     '<span data-lintel-load="' + value + '"' + (withUnit ? ' data-lintel-with-unit' : '') + '>' + loadText(value, withUnit) + '</span>';
 
-  function renderRowBearing(marks, getValue) {
+  function renderRowValues(marks, getValue) {
     const distinct = [...new Map(marks.map(item => [item.mark, item])).values()];
     if (distinct.length === 1) return getValue(distinct[0]);
     return distinct.map(item => `<div class="results-bearing-value">${item.mark} — ${getValue(item)}</div>`).join('');
@@ -4027,7 +4581,9 @@ window.LINTEL_DB = {
         if (d.okL === 0) problems.push(`длина не хватает (макс L₀ = ${d.maxL0} мм при требуемом ${diag.L0_required} мм)`);
         else if (d.okLB === 0) problems.push(`ширина не подходит (мин b = ${d.minB} мм > стены ${input.wallThickness} мм)`);
         else if (d.okSupport === 0) problems.push('изделия, подходящие по пролёту и ширине, не обеспечивают минимальное опирание с обеих сторон');
-        else if (d.okLBQ === 0) problems.push(`нагрузка велика (макс q = ${loadMarkup(d.maxQ, true)} при ${loadMarkup(diag.minQ, true)} на элемент в 5 рядов)`);
+        else if (d.okSlab === 0) problems.push('применимость при нагрузке от перекрытия по серии не подтверждена');
+        else if (d.okHeight === 0) problems.push('сечение перемычек выше доступного пространства над проёмом');
+        else if (d.okLBQ === 0) problems.push('марки не проходят проверку нагрузки или для проверки недостаточно данных по серии и массе');
         else problems.push(`по отдельности марки есть (${d.okLBQ} шт), но ни одна комбинация не укладывается в толщину стены ±${CONFIG.max_overshoot}/−${CONFIG.max_undershoot} мм`);
         return `<li><strong>${t}</strong>: ${problems.join('; ')}</li>`;
       }).join('');
@@ -4035,9 +4591,9 @@ window.LINTEL_DB = {
       const suggestions = [];
       const hasAnyOK = Object.values(diag.byType).some(d => d.okLBQ > 0);
       const allLengthFail = Object.values(diag.byType).every(d => d.okL === 0);
-      const allLoadFail = Object.values(diag.byType).every(d => d.okLBQ === 0 && d.okSupport > 0);
+      const allLoadFail = Object.values(diag.byType).every(d => d.okLBQ === 0 && d.okHeight > 0);
       if (allLengthFail) suggestions.push('пролёт слишком велик для заводских изделий — нужен индивидуальный расчёт ж/б балки или металлопрокат');
-      if (allLoadFail) suggestions.push('нагрузка превышает несущую способность даже при 5 рядах — увеличьте сечение или используйте металлические балки');
+      if (allLoadFail) suggestions.push('проверьте расчётную нагрузку и данные изделий по серии');
       if (hasAnyOK) suggestions.push('подходящие марки есть, но не складываются в толщину стены — попробуйте другую толщину или включите больше типов');
       if (suggestions.length === 0) suggestions.push('измените исходные данные либо рассмотрите индивидуальный расчёт балки');
 
@@ -4045,7 +4601,8 @@ window.LINTEL_DB = {
         <div class="results-header"><h3>Результаты подбора</h3></div>
         <div class="no-results">
           <strong>Подходящих комбинаций не найдено.</strong><br>
-          Проём <strong>${input.openingWidth} мм</strong>, нагрузка <strong>${loadMarkup(input.load, true)}</strong>,
+          ${input.slab?.mode === 'unknown' ? 'Предварительный подбор: передача нагрузки от перекрытия не определена.<br>' : ''}
+          Проём <strong>${input.openingWidth} мм</strong>, ${input.masonryLoad ? "" : "внешняя нагрузка <strong>" + loadMarkup(input.load, true) + "</strong>,"}
           стена <strong>${input.wallThickness} мм</strong>, требуемый L₀ = <strong>${diag.L0_required} мм</strong>.
           <br><br>
           <strong>Диагностика по выбранным типам:</strong>
@@ -4069,13 +4626,15 @@ window.LINTEL_DB = {
             <div class="combo-cell">${compositionHtml}</div>
             
           </td>
-          <td class="num">${c.n}</td>
-          <td class="num">${c.h}</td>
-          <td class="num">${c.total_b}${c.undershoot ? ` <span class="undershoot">(−${c.undershoot})</span>` : ''}${c.overshoot ? ` <span class="overshoot">(+${c.overshoot})</span>` : ''}</td>
-          <td class="num">${loadMarkup(c.q_per_item)}</td>
-          <td class="num">${renderRowBearing(c.marks, item => formatSupportPerSide(item, input.openingWidth))}</td>
-          <td class="num">${renderRowBearing(c.marks, item => item.min_support)}</td>
-          <td class="num">${c.total_mass ? c.total_mass + ' кг' : '—'}</td>
+          <td data-label="Рядов" class="num">${c.n}</td>
+          <td data-label="h, мм" class="num">${c.h}</td>
+          <td data-label="Σb, мм" class="num">${c.total_b}${c.undershoot ? ` <span class="undershoot">(−${c.undershoot})</span>` : ''}${c.overshoot ? ` <span class="overshoot">(+${c.overshoot})</span>` : ''}</td>
+          <td data-label="q внешняя, ${loadLabel()}" class="num">${loadMarkup(c.q_per_item)}</td>
+          <td data-label="q допустимая, ${loadLabel()}" class="num">${renderRowValues(c.marks, item => loadMarkup(item.q_design_kN_m))}</td>
+          <td data-label="Кисп · максимум по ряду" class="num">${formatUtilization(Math.max(...c.marks.map(item => loadUtilization(item, c.q_per_item))))}</td>
+          <td data-label="Опирание при симметричной укладке, мм" class="num">${renderRowValues(c.marks, item => formatSupportPerSide(item, input.openingWidth))}</td>
+          <td data-label="Мин. опирание по серии, мм" class="num">${renderRowValues(c.marks, item => item.min_support)}</td>
+          <td data-label="Масса всего" class="num">${c.total_mass ? c.total_mass + ' кг' : '—'}</td>
           <td><button class="row-select" data-idx="${i}">Подробнее</button></td>
         </tr>`;
     }).join('');
@@ -4086,14 +4645,16 @@ window.LINTEL_DB = {
         <div class="results-count">Найдено: ${combos.length} ${plural(combos.length, 'комбинация', 'комбинации', 'комбинаций')}</div>
       </div>
       <div style="margin-bottom: 14px; font-size: 13.5px; color: var(--c-text-muted);">
-        Расчётный пролёт L₀ = <strong style="color:var(--c-text);font-family:var(--font-mono);">${L0_required} мм</strong>,
+        Минимальный каталожный пролёт L₀ = <strong style="color:var(--c-text);font-family:var(--font-mono);">${L0_required} мм</strong>,
         стена <strong style="color:var(--c-text);font-family:var(--font-mono);">${input.wallThickness} мм</strong>,
         зазор между перемычками <strong style="color:var(--c-text);font-family:var(--font-mono);">${CONFIG.gap_between_rows} мм</strong>,
-        нагрузка делится поровну
+        внешняя нагрузка делится поровну
       </div>
-      <p class="results-ranking-note">Варианты расположены от наиболее рациональных к менее предпочтительным: сначала учитывается соответствие толщине стены, затем — масса, количество и высота перемычек.</p>
+      ${input.slab?.mode === 'unknown' ? '<p class="lintel-height-error">Предварительный подбор. Передача нагрузки от перекрытия не определена.</p>' : input.slab?.mode === 'yes' ? '<p>Нагрузка от перекрытия учтена. Опирание проверяется по проектной схеме.</p>' : ''}
+      <p class="results-ranking-note"><strong>Предварительный подбор по рабочим сериям.</strong> Для каждого места в ряду выбирается самая короткая подходящая перемычка. Ряды сортируются по соответствию толщине стены, затем по массе, количеству элементов и высоте сечения.</p>
       <div class="results-table-wrap">
-        <table class="results-table combo-table">
+        <table class="results-table combo-table combo-table-fit">
+          <colgroup><col style="width:4%"><col style="width:16%"><col style="width:5%"><col style="width:5%"><col style="width:5%"><col style="width:12%"><col style="width:12%"><col style="width:6%"><col style="width:10%"><col style="width:9%"><col style="width:7%"><col style="width:9%"></colgroup>
           <thead>
             <tr>
               <th>№</th>
@@ -4101,8 +4662,10 @@ window.LINTEL_DB = {
               <th>Рядов</th>
               <th>h, мм</th>
               <th>Σb, мм</th>
-              <th class="load-column-heading">q на эл., ${loadLabelMarkup()}</th>
-              <th scope="col" class="bearing-column-heading">Опирание на сторону (факт.), мм</th>
+              <th scope="col" class="load-column-heading">q — внешняя<br>нагрузка на элемент<br>${loadLabelMarkup()}</th>
+              <th scope="col" class="load-column-heading">q<sub>допустимая</sub> — допустимая<br>нагрузка на элемент<br>${loadLabelMarkup()}</th>
+              <th scope="col" class="load-column-heading" title="Коэффициент использования. Наибольшее значение среди элементов ряда">Кисп</th>
+              <th scope="col" class="bearing-column-heading">Опирание на сторону при симметричной укладке, мм</th>
               <th scope="col" class="bearing-column-heading">Мин. опирание по серии, мм</th>
               <th>Масса всего</th>
               <th></th>
@@ -4111,7 +4674,7 @@ window.LINTEL_DB = {
           <tbody>${rows}</tbody>
         </table>
       </div>
-      <p class="results-bearing-note">Фактическое опирание в таблице рассчитано для симметричной укладки.</p>
+      <p class="results-bearing-note">Кисп — отношение нагрузки для проверки к допустимой нагрузке по серии. Для ряда показано наибольшее значение. Собственный вес ПБ и ПП включён в нагрузку для проверки, у ПРГ с порогом серии сравнивается внешняя нагрузка.<br>Внешняя нагрузка делится поровну. Распределение нагрузки и опирание проверяют по проектной схеме. В таблице опирание рассчитано на одну сторону при симметричной укладке.${combos.some(row => [...row.marks, ...(row.lighterAlternative?.marks || [])].some(item => item.type === 'ПРГ')) ? '<br>Для ПРГ в подборе использован пролёт по схеме испытаний. Применимость этого пролёта проверьте по проектной схеме.' : ''}</p>
       <div id="details-panel-host"></div>
     `;
 
@@ -4126,26 +4689,67 @@ window.LINTEL_DB = {
   }
 
   // ============ ДЕТАЛИ КОМБИНАЦИИ ============
-  function renderMasonryLoad(input, print = false) {
+  function renderMasonryLoad(input, combo, print = false) {
+    const showLoad = print ? loadText : loadMarkup;
     const masonry = input.masonryLoad;
-    if (!masonry) return '';
-    const {method, methodLabel, height, counted, density, span, manualSpan, storey, openingTop} = masonry;
-    const mm = value => value.toLocaleString('ru-RU', {maximumFractionDigits: 0});
-    const heightSource = storey === null ? 'задана напрямую' : 'этаж ' + mm(storey) + ' − верх проёма ' + mm(openingTop);
-    const spanSource = manualSpan ? 'введён вручную' : 'условно, проём + 100 мм';
-    const rule = method === 'full' ? 'Учтена вся высота Нкл.' :
-      'L₀ = ' + mm(span) + ' мм (' + spanSource + '), Нкл, учт. = min(Нкл, ' +
-      (method === 'summer' ? 'L₀ / 3' : 'L₀') + ') по п. 9.53 СП 15.13330.2020.';
-    const total = print ? loadText(input.load, true) : loadMarkup(input.load, true);
+    const mm = value => value.toLocaleString('ru-RU', {maximumFractionDigits: 1});
+    const seriesRule = masonry?.method === 'summer' ? 'L₀ / 3' : 'L₀';
+    const belt = masonry && masonry.method !== 'full'
+      ? ' · пояс ограничен ' + seriesRule + ', L₀ = ' + mm(masonry.span) + ' мм (' +
+        (masonry.manualSpan ? 'введён вручную' : 'проём + 100 мм') + '), СП 15.13330.2020, п. 9.53'
+      : '';
+    const distinct = [...new Map(combo.marks.map(item => [item.mark, item])).values()];
     return `<div class="spec-load-calc">
-      <div><strong>Расчёт нагрузки от кладки</strong> · ${methodLabel}</div>
-      <div>Нкл = ${mm(height)} мм (${heightSource}), учтено ${mm(counted)} мм. ${rule}</div>
-      <div>q = ${mm(density)} кг/м³ × (${mm(input.wallThickness)} / 1000) м × (Нкл, учт. / 1000) м × 1,1 → <strong>${total}</strong></div>
+      ${masonry ? `<div><strong>Расчёт нагрузки от кладки</strong> · ${masonry.methodLabel}</div>
+        <div>От верха проёма ${mm(masonry.height)} мм − высота ряда ${mm(combo.h)} мм = ${mm(combo.load.brickHeight)} мм кладки.
+        Учтено ${mm(combo.load.counted)} мм${belt}.</div>
+        <div><strong>От кладки на весь ряд</strong> · qкл = ${mm(masonry.density)} кг/м³ × (${mm(input.wallThickness)} / 1000) м × (${mm(combo.load.counted)} / 1000) м × 1,1 → <strong>${showLoad(combo.load.external, true)}</strong></div>` : ''}
+      ${masonry ? '' : `<div><strong>Внешняя нагрузка на весь ряд</strong> · ${showLoad(combo.load.external, true)}</div>`}
+      <div><strong>${masonry ? 'От кладки на один элемент' : 'Внешняя нагрузка на один элемент'}</strong> · ${showLoad(combo.load.external)} ÷ ${combo.n} ≈ <strong>${showLoad(combo.q_per_item, true)}</strong></div>
+      ${distinct.map(item => {
+        const load = elementLoad(item, combo.q_per_item);
+        const external = showLoad(combo.q_per_item);
+        const check = load.includesSelfWeight
+          ? external + ' (внешняя) + ' + showLoad(load.selfWeight) + ' (собственный вес) ≈ '
+          : '';
+        const note = load.includesSelfWeight ? '' : ' · порог серии без собственного веса';
+        return `<div><strong>Проверка ${item.mark} по серии</strong> · ${check}<strong>${showLoad(load.checked, true)}</strong> ≤ ${showLoad(item.q_design_kN_m, true)} · Кисп = <strong>${formatUtilization(loadUtilization(item, combo.q_per_item))}</strong>${note}</div>`;
+      }).join('')}
+      ${distinct.some(item => item.type === 'ПРГ') ? '<div>Для ПРГ в подборе использован пролёт по схеме испытаний. Применимость этого пролёта проверьте по проектной схеме.</div>' : ''}
     </div>`;
   }
 
   function formatSupportPerSide(item, openingWidth) {
     return supportPerSide(item, openingWidth).toLocaleString('ru-RU', {maximumFractionDigits: 3});
+  }
+
+  function renderLengthComparison(combo, input) {
+    const alternative = combo.lighterAlternative;
+    if (!alternative) return '';
+    const cell = item => `<td><strong>${item.mark}</strong><br>L = ${item.L} мм · опирание ${formatSupportPerSide(item, input.openingWidth)} мм<br>Минимум по серии ${item.min_support} мм · ${item.mass_kg} кг</td>`;
+    const rows = combo.marks.map((item, index) => `<tr><th scope="row">${index + 1}</th>${cell(item)}${cell(alternative.marks[index])}</tr>`).join('');
+    return `<div class="lintel-length-comparison">
+      <h5>Сравнение с более лёгким рядом</h5>
+      <div class="spec-table-wrap"><table class="spec-table">
+        <thead><tr><th scope="col">Элемент</th><th scope="col">Минимальная длина</th><th scope="col">Минимальная масса</th></tr></thead>
+        <tbody>${rows}</tbody>
+        <tfoot><tr><th scope="row">Масса ряда</th><td>${combo.total_mass} кг</td><td>${alternative.totalMass} кг (на ${combo.total_mass - alternative.totalMass} кг меньше)</td></tr></tfoot>
+      </table></div>
+    </div>`;
+  }
+
+  function renderSpecSources(item, print = false) {
+    const sources = [
+      ['Расчёт', item.design_source],
+      ['Нагрузка', item.design_source ? null : item.load_source],
+      ['Минимальное опирание', item.support_source],
+      ['Пролёт по схеме испытаний', item.span_source],
+      ['Масса', item.mass_source],
+      ['Перекрытие', item.slab_scope],
+    ].filter(([, source]) => source).map(([label, source]) => `<div>${label}: ${source}</div>`).join('');
+    const series = item.series_id || '—';
+    if (print) return series + sources;
+    return sources ? `${series}<details class="spec-source-details"><summary>Источники</summary>${sources}</details><div class="spec-source-print">${sources}</div>` : series;
   }
 
   function renderDetails(combo, input) {
@@ -4160,16 +4764,16 @@ window.LINTEL_DB = {
     });
     const specRows = Object.entries(grouped).map(([mark, { count, item }]) => `
       <tr>
-        <td><strong>${mark}</strong></td>
-        <td>${typeLabel(item.type)}</td>
-        <td class="num">${count}</td>
-        <td class="num">${item.L} × ${item.b} × ${item.h}</td>
-        <td class="num">${item.L0}</td>
-        <td class="num">${loadMarkup(item.q_design_kN_m)}</td>
-        <td class="num">${formatSupportPerSide(item, input.openingWidth)}</td>
-        <td class="num">${item.min_support}</td>
-        <td class="num">${item.mass_kg ? (item.mass_kg * count) + ' кг' : '—'}</td>
-        <td>${item.series_id || '—'}</td>
+        <td data-label="Марка"><strong>${mark}</strong></td>
+        <td data-label="Тип">${typeLabel(item.type)}</td>
+        <td data-label="Количество" class="num">${count}</td>
+        <td data-label="Габариты, мм" class="num">${item.L} × ${item.b} × ${item.h}</td>
+        <td data-label="L₀, мм" class="num">${item.L0}</td>
+        <td data-label="Допустимая нагрузка, ${loadLabel()}" class="num">${loadMarkup(item.q_design_kN_m)}</td>
+        <td data-label="Опирание при симметричной укладке, мм" class="num">${formatSupportPerSide(item, input.openingWidth)}</td>
+        <td data-label="Мин. опирание, мм" class="num">${item.min_support}</td>
+        <td data-label="Масса всего" class="num">${item.mass_kg ? (item.mass_kg * count) + ' кг' : '—'}</td>
+        <td data-label="Серия и источники">${renderSpecSources(item)}</td>
       </tr>`).join('');
 
     // Схема ряда — поперечный разрез стены
@@ -4180,15 +4784,15 @@ window.LINTEL_DB = {
         <h4>Спецификация ряда</h4>
         <div class="det-sub">
           ${combo.n} ${plural(combo.n, 'элемент', 'элемента', 'элементов')} в ряду · высота сечения ${combo.h} мм ·
-          суммарная ширина ${combo.total_b} мм${combo.undershoot ? ` (недобор ${combo.undershoot} мм)` : ''} ·
-          нагрузка на элемент ${loadMarkup(combo.q_per_item, true)}
+          суммарная ширина ${combo.total_b} мм${combo.undershoot ? ` (недобор ${combo.undershoot} мм)` : ''}
         </div>
 
-        ${renderMasonryLoad(input)}
+        ${input.slab?.mode === 'unknown' ? '<p class="lintel-height-error">Предварительный подбор. Передача нагрузки от перекрытия не определена.</p>' : input.slab?.mode === 'yes' ? '<p>Нагрузка от перекрытия учтена. Опирание проверяется по проектной схеме.</p>' : ''}
+      ${renderMasonryLoad(input, combo)}
         <div class="plan-schema">${planSvg}</div>
 
         <div class="spec-table-wrap">
-          <table class="spec-table">
+          <table class="spec-table row-spec-table">
             <thead>
               <tr>
                 <th>Марка</th>
@@ -4196,8 +4800,8 @@ window.LINTEL_DB = {
                 <th>Шт.</th>
                 <th>L × b × h, мм</th>
                 <th>L₀, мм</th>
-                <th>q допустимая, ${loadLabelMarkup()}</th>
-                <th scope="col" style="white-space:normal">Опирание на сторону (факт.), мм</th><th scope="col" style="white-space:normal">Мин. опирание по серии, мм</th>
+                <th scope="col" class="load-column-heading">q<sub>допустимая</sub> — допустимая<br>нагрузка на элемент<br>${loadLabelMarkup()}</th>
+                <th scope="col" style="white-space:normal">Опирание на сторону при симметричной укладке, мм</th><th scope="col" style="white-space:normal">Мин. опирание по серии, мм</th>
                 <th>Масса итого</th>
                 <th>Серия</th>
               </tr>
@@ -4206,7 +4810,8 @@ window.LINTEL_DB = {
           </table>
         </div>
 
-        <div class="plan-caption">Фактическое опирание в таблице рассчитано для симметричной укладки.</div>
+        <div class="plan-caption">Опирание рассчитано на одну сторону при симметричной укладке.</div>
+        ${renderLengthComparison(combo, input)}
         <div class="det-actions">
           <button class="btn btn-primary" id="btn-pdf">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -4314,14 +4919,14 @@ window.LINTEL_DB = {
         <td class="num">${item.mass_kg ? (item.mass_kg * count) + ' кг' : '—'}</td>
         <td>${item.armor_frame || '—'}</td>
         <td>${item.concrete || '—'}</td>
-        <td>${item.series_id || '—'}</td>
+        <td>${renderSpecSources(item, true)}</td>
       </tr>`).join('');
 
     const planSvg = renderPlanSchema(combo, input.wallThickness);
     const totalMass = combo.total_mass ? combo.total_mass + ' кг' : '—';
 
     const html = `<!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8">
+<html lang="ru"><head><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta charset="utf-8">
 <title>Спецификация перемычек — проём ${input.openingWidth} мм</title>
 <style>
   @page { size: A4; margin: 12mm; }
@@ -4344,7 +4949,7 @@ window.LINTEL_DB = {
   .summary .item .label { color: #6B7280; }
   .summary .item .value { font-size: 13pt; font-weight: 700; color: #0F766E; font-family: 'JetBrains Mono', monospace; }
   .plan { background: #fff; border: 1px solid #E5E7EB; padding: 8px; border-radius: 4px; margin: 8px 0; page-break-inside: avoid; }
-  .input-table td:first-child { width: 50%; color: #6B7280; }
+  .input-note { margin: 4px 0; }
   .footer-note { color: #6B7280; font-size: 8pt; margin-top: 14px; padding-top: 8px; border-top: 1px solid #E5E7EB; }
   .spec-load-calc { margin: 5px 0; padding: 5px 7px; border: 1px solid #D5D7DD; background: #f5f1e9; font-size: 8.5pt; break-inside: avoid; }
   @media print {
@@ -4359,10 +4964,13 @@ window.LINTEL_DB = {
     th, td { padding: 3px 4px; font-size: 8pt; }
     tr { break-inside: avoid; }
     .plan { padding: 4px; margin: 4px 0; }
-    .plan .spec-readable-drawing { height: 160px !important; }
+    .plan .spec-readable-drawing { height: 135px !important; }
+    .spec-load-calc { padding: 4px 6px; margin: 3px 0; }
+    .subtitle + .summary { margin-bottom: 3px; }
     .plan-caption { font-size: 8pt; }
     h2 + ul { font-size: 8.5pt !important; line-height: 1.25 !important; }
     .footer-note { margin-top: 6px; padding-top: 4px; }
+    body:has(.spec-load-calc > div:nth-child(3)) { zoom: 0.88; }
   }
   .toolbar { position: fixed; top: 12px; right: 12px; background: #fff; border: 1px solid #D5D7DD; padding: 8px 12px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 100; }
   .toolbar button { background: #0F766E; color: #fff; border: 0; padding: 8px 14px; border-radius: 6px; font-size: 10.5pt; cursor: pointer; margin-right: 6px; }
@@ -4381,34 +4989,28 @@ window.LINTEL_DB = {
     <button class="sec" onclick="window.close()">Закрыть</button>
   </div>
   <div class="header">
-    <div class="brand">Калькулятор подбора перемычек</div>
-    <div class="meta">${now}<br></div>
+    <div class="brand">Подбор перемычек</div>
+    <div class="meta">${now}<br>Версия ${CALCULATOR_VERSION} · база ${CATALOG_VERSION}</div>
   </div>
   <h1>Спецификация перемычек для проёма</h1>
-  <div class="subtitle">Многорядный подбор железобетонных перемычек/прогонов по толщине стены</div>
+  <div class="subtitle">Предварительный подбор по рабочим сериям</div>
 
   <div class="summary">
     <div class="item"><div class="label">Проём в свету</div><div class="value">${input.openingWidth} мм</div></div>
-    <div class="item"><div class="label">Нагрузка</div><div class="value">${loadText(input.load, true)}</div></div>
+    <div class="item"><div class="label">Внешняя нагрузка на ряд</div><div class="value">${loadText(combo.load.external, true)}</div></div>
     <div class="item"><div class="label">Стена</div><div class="value">${input.wallThickness} мм</div></div>
-    <div class="item"><div class="label">Расчётный L₀</div><div class="value">${L0_req} мм</div></div>
+    <div class="item"><div class="label">Мин. каталожный L₀</div><div class="value">${L0_req} мм</div></div>
     <div class="item"><div class="label">Рядов в ряду</div><div class="value">${combo.n} шт</div></div>
     <div class="item"><div class="label">Высота сечения</div><div class="value">${combo.h} мм</div></div>
     <div class="item"><div class="label">Σ ширин + зазоры</div><div class="value">${combo.total_b} мм${combo.undershoot ? ` (−${combo.undershoot})` : ''}${combo.overshoot ? ` (+${combo.overshoot})` : ''}</div></div>
     <div class="item"><div class="label">Общая масса</div><div class="value">${totalMass}</div></div>
   </div>
 
-  <h2>1. Исходные данные</h2>
-  <table class="input-table">
-    <tr><td>Ширина проёма (в свету)</td><td><strong>${input.openingWidth} мм</strong></td></tr>
-    <tr><td>Расчётная погонная нагрузка</td><td><strong>${loadText(input.load, true)}</strong></td></tr>
-    <tr><td>Толщина стены</td><td><strong>${input.wallThickness} мм</strong></td></tr>
-    <tr><td>Расчётный пролёт L₀</td><td><strong>${L0_req} мм</strong></td></tr>
-    <tr><td>Зазор между перемычками</td><td><strong>${CONFIG.gap_between_rows} мм</strong></td></tr>
-    <tr><td>Нагрузка на элемент</td><td><strong>${loadText(combo.q_per_item, true)}</strong> (${formatLoad(input.load)} ÷ ${combo.n})</td></tr>
-  </table>
+  <h2>1. Расчёт нагрузки</h2>
+  <p class="input-note">Внешняя нагрузка на элемент <strong>${loadText(combo.q_per_item, true)}</strong> (${formatLoad(combo.load.external)} ÷ ${combo.n}).${combo.n > 1 ? ` Зазор между элементами ${CONFIG.gap_between_rows} мм.` : ''}</p>
 
-  ${renderMasonryLoad(input, true)}
+  ${input.slab?.mode === 'unknown' ? '<p class="lintel-height-error">Предварительный подбор. Передача нагрузки от перекрытия не определена.</p>' : input.slab?.mode === 'yes' ? '<p>Нагрузка от перекрытия учтена. Опирание проверяется по проектной схеме.</p>' : ''}
+      ${renderMasonryLoad(input, combo, true)}
   <h2 style="page-break-after: avoid;">2. Схема ряда (разрез по перемычкам)</h2>
   <div class="plan">${planSvg}</div>
 
@@ -4417,24 +5019,24 @@ window.LINTEL_DB = {
     <thead>
       <tr>
         <th>Марка</th><th>Тип</th><th>Кол.</th><th>L × b × h, мм</th><th>L₀, мм</th>
-        <th>q допустимая, ${loadLabel()}</th><th scope="col" style="white-space:normal">Опирание на сторону (факт.), мм</th><th scope="col" style="white-space:normal">Мин. опирание по серии, мм</th><th>Масса итого</th><th>Каркас</th><th>Бетон</th><th>Серия</th>
+        <th scope="col" class="load-column-heading" style="white-space:normal;text-transform:none">q<sub>допустимая</sub> — допустимая<br>нагрузка на элемент<br>${loadLabel()}</th><th scope="col" style="white-space:normal">Опирание на сторону при симметричной укладке, мм</th><th scope="col" style="white-space:normal">Мин. опирание по серии, мм</th><th>Масса итого</th><th>Каркас</th><th>Бетон</th><th>Серия</th>
       </tr>
     </thead>
     <tbody>${specRows}</tbody>
   </table>
 
-  <div class="plan-caption">Фактическое опирание в таблице рассчитано для симметричной укладки.</div>
+  <div class="plan-caption">Опирание рассчитано на одну сторону при симметричной укладке.</div>
   <h2>4. Указания по монтажу</h2>
   <ul style="margin:6px 0 0 0; padding-left:20px; font-size:9.5pt; line-height:1.5;">
     <li>Глубина опирания каждой перемычки на стену — не менее значения, указанного в спецификации.</li>
-    <li>Между перемычками в ряду оставлять конструктивный зазор ${CONFIG.gap_between_rows} мм, заполняемый цементно-песчаным раствором.</li>
-    <li>Все элементы в одном ряду должны иметь одинаковую высоту сечения для ровной кладки.</li>
-    <li>Нагрузка распределяется поровну между всеми элементами ряда. Расчёт справедлив при условии жёсткого опирания всех элементов на одинаковую отметку.</li>
-    <li>При недоборе по ширине (Σb &lt; толщина стены) пустоты заполнить раствором или штукатуркой.</li>
+    <li>Внешняя нагрузка разделена поровну. Проверьте распределение по проектной схеме, особенно при опирании перекрытия.</li>
+    ${combo.undershoot ? `<li>Недобор ширины ряда — ${combo.undershoot} мм. Проверьте опирание кладки и передачу нагрузки.</li>` : ''}
+    ${combo.overshoot ? `<li>Ряд шире стены на ${combo.overshoot} мм. Расположение и допустимость свеса проверьте по проектному узлу.</li>` : ''}
+    <li>Способ заполнения зазоров и материал назначают по проектному узлу. Справочно: цементно-песчаный раствор можно рассмотреть для заполнения монтажных швов, если это предусмотрено проектом.</li>
   </ul>
 
   <div class="footer-note">
-    Подбор выполнен по типовым сериям заводского изготовления (1.038.1-1, 1.225-2) на основании ГОСТ 948-84.
+    Подбор выполнен по рабочим сериям 1.038.1-1 и 1.225-2.
     Расчёт носит справочный характер. При проектировании используйте полную документацию серий и СП 63.13330.
   </div>
   \x3cscript\x3esetTimeout(() => window.print(), 400);\x3c/script\x3e
@@ -4477,7 +5079,7 @@ window.LINTEL_DB = {
     }
     if (allowedTypes.length === 0) { alert('Выберите хотя бы один тип перемычек'); return; }
 
-    const input = { openingWidth, load, wallThickness, allowedTypes, masonryLoad: window.getLintelMasonryLoad?.() };
+    const input = { openingWidth, load, wallThickness, allowedTypes, masonryLoad: window.getLintelMasonryLoad?.(), slab: window.getLintelSlabScenario?.() };
     const result = pickCombinations(input);
     renderResults(input, result);
 
@@ -4563,6 +5165,17 @@ window.LINTEL_DB = {
   const levelHeight = () => storeyHeight.valueAsNumber - openingTop.valueAsNumber;
   const levelsValid = () => openingTop.valueAsNumber > 0 && levelHeight() > 0;
   const manualField = load.closest('.field');
+  const slabField = document.createElement('div');
+  slabField.className = 'field';
+  slabField.hidden = true;
+  slabField.innerHTML = '<label for="lintel-slab-load">Передаётся ли нагрузка от перекрытия?</label>' +
+    '<select id="lintel-slab-load"><option value="unknown">Не определено</option><option value="no">Нет</option><option value="yes">Да</option></select>' +
+    '<label class="field-hint" id="lintel-slab-distribution" hidden><input type="checkbox" id="lintel-slab-uniform"> Подтверждаю равное распределение по элементам ряда</label>' +
+    '<div class="field-hint" id="lintel-slab-hint" aria-live="polite"></div>';
+  manualField.after(slabField);
+  const slabMode = $('lintel-slab-load'), slabUniform = $('lintel-slab-uniform');
+  const slabDistribution = $('lintel-slab-distribution'), slabHint = $('lintel-slab-hint');
+  window.getLintelSlabScenario = () => partition() ? {mode:'no'} : {mode:slabMode.value, uniform:slabUniform.checked};
   // Keep the original load input in kN/m for the untouched calculation code.
   load.type = 'hidden';
   const manual = document.createElement('input');
@@ -4609,17 +5222,17 @@ window.LINTEL_DB = {
     <label for="masonry-load-method">Какую высоту кладки учитывать в нагрузке</label>
     <select id="masonry-load-method" aria-describedby="masonry-counted-hint">
       <button><selectedcontent></selectedcontent></button>
-      <option value="full"><span>Вся кладка над проёмом</span> <small>Вся высота Нкл</small></option>
-      <option value="winter"><span>Зимняя кладка, стадия оттаивания</span> <small>Высота Нкл, но не более расчётного пролёта L₀</small></option>
-      <option value="summer"><span>Летняя кладка</span> <small>Высота Нкл, но не более ⅓ расчётного пролёта L₀</small></option>
+      <option value="full"><span>Вся кладка над проёмом</span> <small>Вся кладка над верхом ряда</small></option>
+      <option value="winter"><span>Зимняя кладка, стадия оттаивания</span> <small>Высота над рядом, но не более расчётного пролёта L₀</small></option>
+      <option value="summer"><span>Летняя кладка</span> <small>Высота над рядом, но не более ⅓ расчётного пролёта L₀</small></option>
     </select>
     <div class="field-hint" id="masonry-counted-hint"></div>
   </div>
   <div class="field" id="masonry-span-field" hidden>
-    <label for="masonry-design-span">Расчётный пролёт L₀</label>
+    <label for="masonry-design-span">Расчётный пролёт для нагрузки, L₀</label>
     <label class="lintel-density-label"><input id="masonry-span-manual" type="checkbox"> Ввести пролёт вручную</label>
     <div class="input-with-unit"><input id="masonry-design-span" type="number" min="1" inputmode="decimal" aria-describedby="masonry-span-hint" disabled><span class="unit">мм</span></div>
-    <div class="field-hint" id="masonry-span-hint">Условно: ширина проёма в свету + 100 мм</div>
+    <div class="field-hint" id="masonry-span-hint" aria-live="polite">Условно: ширина проёма в свету + 100 мм</div>
   </div>`;
   types.before(masonryLoadRule, densityAndUnits);
   const masonryMethod = $('masonry-load-method'), masonrySpan = $('masonry-design-span');
@@ -4671,7 +5284,12 @@ window.LINTEL_DB = {
     if (!(designSpan > 0 && Number.isFinite(designSpan))) return NaN;
     return Math.min(actualHeight, method === 'summer' ? designSpan / 3 : designSpan);
   }
-  const countedMasonryHeight = () => masonryBeltHeight(height.valueAsNumber, masonrySpan.valueAsNumber, masonryMethod.value);
+  const masonrySpanValid = () => masonryMethod.value === 'full' ||
+    (width.valueAsNumber > 0 && masonrySpan.valueAsNumber >= width.valueAsNumber &&
+      Number.isFinite(masonrySpan.valueAsNumber));
+  const countedMasonryHeight = () => masonrySpanValid()
+    ? masonryBeltHeight(height.valueAsNumber, masonrySpan.valueAsNumber, masonryMethod.value)
+    : NaN;
   window.getLintelMasonryLoad = () => {
     if (!partition()) return null;
     const method = masonryMethod.value;
@@ -4696,13 +5314,13 @@ window.LINTEL_DB = {
     if (spanHint) {
       const openingWidth = Number(width.value);
       const spanValue = width.value !== '' && Number.isFinite(openingWidth) && openingWidth > 0 ? format(openingWidth + 100) + ' мм' : '—';
-      spanHint.innerHTML = '<span>Пролёт для подбора: <strong>' + spanValue + '</strong></span><code class="lintel-span-formula">L₀ = ширина проёма + 100 мм</code>';
+      spanHint.innerHTML = '<span>Минимальный каталожный пролёт: <strong>' + spanValue + '</strong></span><code class="lintel-span-formula">Порог подбора = ширина проёма + 100 мм</code>';
     }
 
     const description = document.querySelector('.lintel-intro-description');
     if (description) description.textContent = isPartition
       ? 'Введите ширину проёма, толщину стены и высоту кладки над проёмом. Калькулятор рассчитает нагрузку от кладки и подберёт варианты перемычек в один элемент или в ряд.'
-      : 'Введите ширину проёма, толщину стены и расчётную погонную нагрузку с учётом собственного веса перемычек. Калькулятор подберёт варианты по заданной нагрузке.';
+      : 'Введите ширину проёма, толщину стены и расчётную погонную нагрузку без собственного веса перемычек. Калькулятор подберёт варианты по заданной нагрузке.';
 
     masonryLoadRule.hidden = !isPartition;
     masonrySpanField.hidden = !isPartition || masonryMethod.value === 'full';
@@ -4714,7 +5332,14 @@ window.LINTEL_DB = {
       const openingWidth = width.valueAsNumber;
       masonrySpan.value = openingWidth > 0 ? String(openingWidth + 100) : '';
     }
-    masonrySpanHint.textContent = manualSpan ? 'По проектной схеме перемычки' : 'Условно: ширина проёма в свету + 100 мм';
+    masonrySpan.min = String(width.valueAsNumber > 0 ? width.valueAsNumber : 1);
+    const invalidSpan = isPartition && !masonrySpanField.hidden && !masonrySpanValid();
+    masonrySpan.setAttribute('aria-invalid', String(invalidSpan));
+    masonrySpanHint.classList.toggle('lintel-height-error', invalidSpan);
+    masonrySpanHint.textContent = invalidSpan
+      ? 'Расчётный пролёт должен быть не меньше ширины проёма в свету.' +
+        (width.valueAsNumber > 0 ? ' Введите ' + format(width.valueAsNumber) + ' мм или больше.' : '')
+      : manualSpan ? 'По проектной схеме, не меньше ширины проёма в свету' : 'Условно: ширина проёма в свету + 100 мм';
     densityAndUnits.hidden = !isPartition;
     density.disabled = !customDensity.checked;
     densityField.classList.toggle('is-default', !customDensity.checked);
@@ -4722,6 +5347,10 @@ window.LINTEL_DB = {
     if (!customDensity.checked) density.value = '1800';
     heightSection.hidden = !isPartition;
     manualField.hidden = isPartition;
+    slabField.hidden = isPartition;
+    slabDistribution.hidden = slabMode.value !== 'yes';
+    slabHint.textContent = slabMode.value === 'unknown' ? 'Подбор будет предварительным.' :
+      slabMode.value === 'yes' && !slabUniform.checked ? 'Без подтверждения равного распределения доступны варианты из одного изделия.' : '';
     types.hidden = false;
 
     const automatic = isPartition && heightByLevels.checked;
@@ -4742,8 +5371,8 @@ window.LINTEL_DB = {
       if (!wallIsValid) {
         load.value = '';
         note.textContent = wallError.textContent;
-      } else if (masonryMethod.value !== 'full' && !(masonrySpan.valueAsNumber > 0)) {
-        note.textContent = 'Укажите расчётный пролёт L₀ по проектной схеме.';
+      } else if (!masonrySpanValid()) {
+        note.textContent = masonrySpanHint.textContent;
       } else if (!(Number.isFinite(counted) && counted > 0)) {
         note.textContent = 'Укажите высоту кладки над проёмом.';
       } else {
@@ -4751,11 +5380,11 @@ window.LINTEL_DB = {
         const beltFormula = masonryMethod.value === 'full' ? 'Вся кладка над проёмом.' :
           `Нкл, учт. = min(Нкл, ${limit}), L₀ = ${format(masonrySpan.valueAsNumber)} мм (${manualSpan ? 'введён вручную' : 'условно, ширина проёма + 100 мм'}). СП 15.13330.2020, п. 9.53.`;
         const conversion = partitionUnit.value === 'kn' ? ' × 0,00980665' : partitionUnit.value === 'tf' ? ' ÷ 1000' : '';
-        note.innerHTML = `<strong>Нагрузка от кладки: ${loadWithUnit(Number(load.value))}</strong><br>Высота кладки Нкл — ${format(height.valueAsNumber)} мм. В нагрузке учтено — ${format(Math.round(counted))} мм.<br>${beltFormula}<br>q = ${format(rho)} × (Нкл, учт. / 1000) × (${format(Number(wall.value))} / 1000) × 1,1${conversion} ${displayLoad(0).label}.<br>ρ = ${format(rho)} кг/м³, γf = 1,1 по табл. 7.1 СП 20.13330.2016. Собственный вес перемычки в нагрузку от кладки не входит (в пределах объема перемычки учитывается вес кирпича).`;
+        note.innerHTML = `<strong>До подбора · нагрузка от кладки: ${loadWithUnit(Number(load.value))}</strong><br>Высота кладки Нкл — ${format(height.valueAsNumber)} мм. В нагрузке учтено — ${format(Math.round(counted))} мм.<br>${beltFormula}<br>q = ${format(rho)} × (Нкл, учт. / 1000) × (${format(Number(wall.value))} / 1000) × 1,1${conversion} ${displayLoad(0).label}.<br>ρ = ${format(rho)} кг/м³, γf = 1,1 по табл. 7.1 СП 20.13330.2016. Это предварительная нагрузка от верха проёма. При подборе высота кладки отсчитывается от верха ряда, собственный вес проверяется отдельно по серии.`;
       }
     } else {
       load.value = String(canonicalLoad);
-      note.textContent = `Расчётная нагрузка — ${loadWithUnit(canonicalLoad)}. 1 тс/м = 1000 кгс/м = 9,80665 кН/м. Учитывайте нагрузку от перекрытий, если она передаётся на перемычку, с учётом примечания 2 к п. 9.53 СП 15.13330.2020.`;
+      note.textContent = `Внешняя расчётная нагрузка — ${loadWithUnit(canonicalLoad)}. 1 тс/м = 1000 кгс/м = 9,80665 кН/м. Учитывайте нагрузку от перекрытий, если она передаётся на перемычку, с учётом примечания 2 к п. 9.53 СП 15.13330.2020.`;
     }
     button.disabled = !valid();
     draw();
@@ -4999,7 +5628,18 @@ window.LINTEL_DB = {
       window.scrollTo({ top: resultsScrollY, behavior: reduceMotion() ? 'instant' : 'smooth' });
     }
   });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || results.dataset.view !== 'details') return;
+    if (event.target.closest?.('input, select, textarea, [contenteditable], .lintel-density-info') ||
+        document.querySelector('dialog[open]')) return;
+    const back = results.querySelector('.lintel-back-to-results');
+    if (!back) return;
+    event.preventDefault();
+    back.click();
+  });
   const invalidate = () => { results.innerHTML = '<div class="empty-state">Данные изменены. Нажмите «Подобрать перемычки» для обновления результатов.</div>'; };
+  slabMode.addEventListener('change', () => { slabUniform.checked = false; sync(); invalidate(); });
+  slabUniform.addEventListener('change', () => { sync(); invalidate(); });
   height.addEventListener('input', () => { if (!height.disabled) directHeight = height.value; });
   [heightByLevels, heightDirect].forEach(input => input.addEventListener('change', () => {
     if (heightDirect.checked) directHeight = height.value;
@@ -5143,7 +5783,7 @@ window.LINTEL_DB = {
 
   const catalog = $('lintel-catalog');
   const catalogScopes = {
-    'gost': {title: 'Каталог · ГОСТ 948-84', matches: item => ['ПБ', 'ПП'].includes(item.type)},
+    'gost': {title: 'Каталог перемычек · ГОСТ 948-2016', matches: item => Boolean(item.gost_mark)},
     'lintels': {title: 'Каталог · серия 1.038.1-1', matches: item => item.series_id?.startsWith('1.038.1-1 ') && ['ПБ', 'ПП'].includes(item.type)},
     'girders': {title: 'Каталог · серия 1.225-2', matches: item => item.series_id?.startsWith('1.225-2 ') && item.type === 'ПРГ'},
   };
@@ -5151,21 +5791,27 @@ window.LINTEL_DB = {
   const catalogType = $('lintel-catalog-type');
   const catalogTypeField = $('lintel-catalog-type-field');
   const catalogRows = $('lintel-catalog-rows');
-  const normalizeMark = value => value.toLocaleLowerCase('ru-RU').replace(/[\s\p{Pd}−]/gu, '');
+  const normalizeMark = value => value.toLocaleLowerCase('ru-RU').replace(/[\s\p{Pd}−.]/gu, '');
   let catalogScope = 'gost';
   function renderCatalog() {
     const search = normalizeMark(catalogSearch.value);
-    const items = window.LINTEL_DB.items.filter(item =>
+    const showGost = catalogScope !== 'girders';
+    $('lintel-catalog-gost-mark').hidden = !showGost;
+    const matches = window.LINTEL_DB.items.filter(item =>
       catalogScopes[catalogScope].matches(item) &&
       (catalogTypeField.hidden || !catalogType.value || item.type === catalogType.value) &&
-      normalizeMark(item.mark).includes(search)
+      (normalizeMark(item.mark).includes(search) || normalizeMark(item.gost_mark || '').includes(search))
     );
+    const exact = search ? matches.filter(item => normalizeMark(item.mark) === search ||
+      normalizeMark(item.gost_mark || '') === search) : [];
+    const items = exact.length ? exact : matches;
     $('lintel-catalog-count').textContent = 'Найдено: ' + items.length;
-    $('lintel-catalog-load').textContent = 'q допустимая, ' + displayLoad(0).label;
+    $('lintel-catalog-load').textContent = 'Расчётная нагрузка по серии, ' + displayLoad(0).label;
     catalogRows.replaceChildren();
     for (const item of items) {
       const row = catalogRows.insertRow();
       row.insertCell().textContent = item.mark;
+      if (showGost) row.insertCell().textContent = item.gost_mark || '—';
       const tag = document.createElement('span');
       tag.className = 'type-tag' + (item.type === 'ПП' ? ' t-pp' : item.type === 'ПРГ' ? ' t-prg' : '');
       tag.textContent = item.type;
@@ -5174,11 +5820,30 @@ window.LINTEL_DB = {
         [item.L, item.b, item.h].join(' × '), item.L0, displayLoad(item.q_design_kN_m).number,
         item.min_support, item.mass_kg, item.concrete, item.armor_class, item.armor_frame, item.series_id,
       ];
-      for (const value of values) row.insertCell().textContent = value || '—';
+      for (const value of values) row.insertCell().textContent = value ?? '—';
+      const sources = [
+        [item.design_source ? 'Пролёт, опирание и нагрузка' : 'Нагрузка', item.design_source || item.load_source],
+        ['Минимальное опирание', item.support_source],
+        ['Пролёт по схеме испытаний', item.span_source],
+        ['Масса', item.mass_source],
+        ['Применимость при нагрузке от перекрытия', item.slab_scope],
+      ].filter(([, source]) => source);
+      if (sources.length) {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = 'Источники';
+        details.append(summary);
+        for (const [label, source] of sources) {
+          const line = document.createElement('div');
+          line.textContent = label + ': ' + source;
+          details.append(line);
+        }
+        row.lastElementChild.append(details);
+      }
     }
     if (!items.length) {
       const cell = catalogRows.insertRow().insertCell();
-      cell.colSpan = 11;
+      cell.colSpan = showGost ? 12 : 11;
       cell.textContent = 'Марки по этому запросу не найдены.';
     }
   }
@@ -5210,7 +5875,7 @@ window.LINTEL_DB = {
   sourceRow.append(wallField);
   formSection('Проём и стена', sourceRow);
   const heightSection = formSection('Высота кладки', heightBlock);
-  formSection('Нагрузка', masonryLoadRule, densityAndUnits, manualField);
+  formSection('Нагрузка', masonryLoadRule, densityAndUnits, manualField, slabField);
   types.classList.add('lintel-form-types');
   const alignedFields = [
     modeBox, width.closest('.field'), wallField, heightField,
