@@ -1423,7 +1423,7 @@ body{background:#f3f0e9}
 #results-section .combo-table-fit th.load-column-heading{width:auto;min-width:0;max-width:none;padding-inline:12px;text-align:center;letter-spacing:normal}
 #results-section .combo-table-fit :is(.results-bearing-value,.combo-mark){white-space:normal;max-width:100%;overflow-wrap:anywhere}
 #results-section .combo-table-fit .row-select{max-width:100%;padding-inline:6px;white-space:normal}
-#results-section .combo-height{display:block;font-size:1.15em;font-weight:700;line-height:1.3}
+#results-section .combo-height{display:block;font:inherit;line-height:1.35}
 #results-section .combo-size{display:block;font-size:.95em;line-height:1.35;color:var(--c-text-muted)}
 @media(max-width:940px){
   #results-section .combo-table-fit,#results-section .combo-table-fit tbody{display:block}
@@ -4635,7 +4635,7 @@ window.LINTEL_DB = {
             
           </td>
           <td data-label="Рядов" class="num">${c.n}</td>
-          <td data-label="Габариты, мм" class="num"><strong class="combo-height">h = ${c.h}</strong>${sizes}</td>
+          <td data-label="Габариты, мм" class="num"><span class="combo-height">h = ${c.h}</span>${sizes}</td>
           <td data-label="Σb, мм" class="num">${c.total_b}${c.undershoot ? ` <span class="undershoot">(−${c.undershoot})</span>` : ''}${c.overshoot ? ` <span class="overshoot">(+${c.overshoot})</span>` : ''}</td>
           <td data-label="q внешняя, ${loadLabel()}" class="num">${loadMarkup(c.q_per_item)}</td>
           <td data-label="q допустимая, ${loadLabel()}" class="num">${renderRowValues(c.marks, item => loadMarkup(item.q_design_kN_m))}</td>
