@@ -1019,6 +1019,9 @@ function isPlus15Named(apt){return !!(apt&&apt.name&&NAME_PLUS15_RE.test(apt.nam
 // простого false обязательно: false означает "здесь вообще не край здания" (внутренний конец крыла у ЛЛУ,
 // зафиксированный угол Г-типа, стык кармана О-типа с ближней квартирой) — там никакого правила нет.
 var END_C3="c3";
+// Альтернатива узлу 4С: торцевая 3С в одном ряду + обычная 3С во встречном.
+// Отдельный маркер не даёт buildEndUnit случайно подменить её на торцевую 4С.
+var END_TOREC_3C="torec3";
 // END_G_CORNER — крупная каталожная квартира у внутреннего угла Г-коридора.
 var END_G_CORNER="gcorner";
 // Второй свободный торец Г-плеча: в одном встречном ряду обязательна торцевая 3С/4С,
@@ -1312,7 +1315,7 @@ function buildSideRowWithTorec(targetWidth,maxDepth,leftEnd,rightEnd){
   else if(leftEnd===END_G_CORNER){leftUnit=buildGCornerUnit(remaining,maxDepth,false);if(leftUnit)remaining-=leftUnit.w;}
   else if(leftEnd===END_G_TOREC){leftUnit=buildGEndTorecUnit(remaining,maxDepth,false);if(leftUnit)remaining-=leftUnit.w;}
   else if(leftEnd===END_G_MATE){leftUnit=buildGEndMateUnit(remaining,maxDepth,false);if(leftUnit)remaining-=leftUnit.w;}
-  else if(leftEnd){leftUnit=buildEndUnit(remaining,maxDepth,false,leftEnd===END_TOREC_NOSHIFT?COMPO_C_TOREC_TYPES:null);if(leftEnd===END_TOREC_NOSHIFT)noShift(leftUnit);if(leftUnit)remaining-=leftUnit.w;}
+  else if(leftEnd){leftUnit=buildEndUnit(remaining,maxDepth,false,leftEnd===END_TOREC_3C?["3С"]:(leftEnd===END_TOREC_NOSHIFT?COMPO_C_TOREC_TYPES:null));if(leftEnd===END_TOREC_NOSHIFT)noShift(leftUnit);if(leftUnit)remaining-=leftUnit.w;}
   // На правом конце партнёр ставится последним в ряду без back; требуемый нахлёст создаётся
   // сдвигом самого составного узла влево на 2.3 м. Так остальные квартиры ряда не уезжают.
   if(rightEnd===END_COMPO_PAIR){rightUnit=buildCompoPairUnit(remaining,maxDepth,true);if(rightUnit)remaining-=rightUnit.w;}
@@ -1320,7 +1323,7 @@ function buildSideRowWithTorec(targetWidth,maxDepth,leftEnd,rightEnd){
   else if(rightEnd===END_G_CORNER){rightUnit=buildGCornerUnit(remaining,maxDepth,true);if(rightUnit)remaining-=rightUnit.w;}
   else if(rightEnd===END_G_TOREC){rightUnit=buildGEndTorecUnit(remaining,maxDepth,true);if(rightUnit)remaining-=rightUnit.w;}
   else if(rightEnd===END_G_MATE){rightUnit=buildGEndMateUnit(remaining,maxDepth,true);if(rightUnit)remaining-=rightUnit.w;}
-  else if(rightEnd){rightUnit=buildEndUnit(remaining,maxDepth,true,rightEnd===END_TOREC_NOSHIFT?COMPO_C_TOREC_TYPES:null);if(rightEnd===END_TOREC_NOSHIFT)noShift(rightUnit);if(rightUnit)remaining-=rightUnit.w;}
+  else if(rightEnd){rightUnit=buildEndUnit(remaining,maxDepth,true,rightEnd===END_TOREC_3C?["3С"]:(rightEnd===END_TOREC_NOSHIFT?COMPO_C_TOREC_TYPES:null));if(rightEnd===END_TOREC_NOSHIFT)noShift(rightUnit);if(rightUnit)remaining-=rightUnit.w;}
   var seed=[];
   if(leftUnit&&leftUnit.forms)seed=seed.concat(leftUnit.forms);
   if(rightUnit&&rightUnit.forms)seed=seed.concat(rightUnit.forms);
@@ -2101,7 +2104,7 @@ function composeFloor(){
     function endFlag(dir,isLeftEnd,isRealExtreme){
       if(!isRealExtreme)return false;
       if(specialPair&&((specialPair.side==="left"&&isLeftEnd)||(specialPair.side==="right"&&!isLeftEnd)))return false;
-      if(torecEndAllowed(dir,isLeftEnd))return true;
+      if(torecEndAllowed(dir,isLeftEnd))return !specialPair&&universalEndPairMopOk(CURRENT_MOP_TYPE)&&typeAllowed("3С")?END_TOREC_3C:true;
       return END_C3;
     }
     // rowShiftCap — насколько далеко торцевой квартире этого ряда позволено зайти внутрь этажа (см.
