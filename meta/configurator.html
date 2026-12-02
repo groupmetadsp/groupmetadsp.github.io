@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="bingbot" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <meta name="googlebot" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
-<title>Конфигуратор типового этажа v53</title>
+<title>Конфигуратор типового этажа v54</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#f4f4f2;--surface:#fff;--surface-2:#fafaf8;--text:#1a1a18;--text-sec:#666;--text-muted:#999;--border:#e0e0dc;--bs:#c8c8c2;--accent:#2563eb;--c1s:#2196f3;--c1s-bg:rgba(33,150,243,0.12);--c1k:#4caf50;--c1k-bg:rgba(76,175,80,0.12);--c3s:#ff9800;--c3s-bg:rgba(255,152,0,0.12);--c4s:#f44336;--c4s-bg:rgba(244,67,54,0.12);--cmop:#78909c;--cmop-bg:rgba(120,144,156,0.15)}
@@ -191,20 +191,6 @@ html.embedded header .meta-nav{display:none}
 .layout-more:disabled{opacity:.45;cursor:default}
 @media(max-width:750px){.layout-choice{padding:5px}.layout-dialog{height:97vh}.layout-grid{grid-template-columns:1fr}.layout-card img{height:190px}.layout-dialog-head{padding:11px}.layout-list{padding:10px}}
 
-.layout-table-wrap{overflow:auto;max-width:100%;min-height:100%;border:1px solid var(--border,#ddd);border-radius:9px;background:var(--surface,#fff)}
-.layout-grid[hidden]{display:none!important}
-.layout-table-wrap[hidden]{display:none!important}
-.layout-results-table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;font-size:11px;text-align:right;color:var(--text,#222)}
-.layout-results-table th,.layout-results-table td{padding:10px 9px;border-bottom:1px solid var(--border,#ddd);border-right:1px solid var(--border,#ddd);font-variant-numeric:tabular-nums}
-.layout-results-table th{position:sticky;top:0;background:var(--surface-2,#f7f7f7);z-index:2;font-weight:700}
-.layout-results-table th:first-child,.layout-results-table td:first-child{text-align:left;position:sticky;left:0;background:var(--surface,#fff);z-index:1}
-.layout-results-table thead th:first-child{z-index:3;background:var(--surface-2,#f7f7f7)}
-.layout-results-table tbody tr:hover td{background:var(--surface-2,#f7f7f7)}
-.layout-results-table button{border:1px solid var(--accent,#2563eb);color:var(--accent,#2563eb);background:transparent;border-radius:5px;padding:6px 9px;cursor:pointer;font-size:11px}
-.layout-results-table button:hover{background:var(--surface-2,#f7f7f7)}
-.layout-profile-diff{font-weight:700}
-.layout-profile-out{color:#b45309;font-weight:700}
-#layoutTableToggle[aria-pressed="true"]{background:var(--accent,#2563eb);border-color:var(--accent,#2563eb);color:#fff}
 /* PLATFORMA / design 1 — visual layer only. Geometry, calculations, catalog
    selection and data exchange remain in the original application code. */
 @font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url("assets/fonts/manrope-cyrillic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -237,27 +223,11 @@ header h1::before{content:"◆";display:grid;place-items:center;width:36px;heigh
 html.embedded header{min-height:56px;padding:8px 12px;border-color:var(--border)}
 html.embedded header::before{content:"КОНФИГУРАТОР ЭТАЖА";font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-size:18px;font-weight:800;color:#202827;letter-spacing:.025em;white-space:nowrap}
 html.embedded header::after{content:"";order:-1;width:32px;height:32px;border-radius:7px;background:var(--accent);box-shadow:inset 0 0 0 11px var(--accent-soft);flex:0 0 auto}
-
-</style>
-<style id="platforma-theme1-compact-20261117">
-
-/* PLATFORMA Theme 1 LIGHT — approved compact typography/palette, no logic changes. */
-:root{--bg:#f3f0e9;--surface:#fcfaf6;--surface-2:#ece8df;--text:#333b38;--text-sec:#777770;--text-muted:#96958d;--border:#d9d5cb;--bs:#c8c1b5;--accent:#b95228}
-body,button,input,select,textarea{font-family:"Manrope","Segoe UI",Arial,sans-serif}
-h1,h2,h3,.panel-title,.section-title{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif}
-header{background:var(--surface);border-bottom-color:var(--border);box-shadow:none}
-button,input,select{accent-color:var(--accent)}
-html.embedded header{min-height:36px!important;padding:4px 11px!important;gap:8px}
-html.embedded header::before{font-size:15px!important;letter-spacing:.01em!important}
-html.embedded header::after{width:22px!important;height:22px!important;border-radius:4px!important;box-shadow:inset 0 0 0 7px var(--surface)!important;border:2px solid var(--accent)}
-html.embedded header h1{font-size:10px}
-html.embedded .mtab{font-size:10px;padding:4px 9px}
-
 </style>
 </head>
 <body>
 <header>
-  <h1>Конфигуратор типового этажа <span style="color:var(--text-muted);font-weight:500">v53</span></h1>
+  <h1>Конфигуратор типового этажа <span style="color:var(--text-muted);font-weight:500">v54</span></h1>
   <div class="mtabs">
     <button class="mtab active" onclick="setMode('manual')">Ручной</button>
     <button class="mtab" onclick="setMode('auto')">Авто-подбор</button>
@@ -315,15 +285,17 @@ html.embedded .mtab{font-size:10px;padding:4px 9px}
  <div class="layout-dialog">
   <div class="layout-dialog-head">
    <div><h2 id="layoutTitle">Варианты компоновки этажа</h2><div id="layoutCount" class="layout-small">Поиск вариантов…</div></div>
-   <div class="layout-controls"><label class="layout-small" for="layoutSort">Сортировать:</label><select id="layoutSort"><option value="sale">Максимальная площадь квартир на этаже</option><option value="average">Ближе к средней площади квартиры из секции</option><option value="gross">Минимальная строительная площадь этажа</option><option value="profile">Ближе к квартирному профилю (%)</option></select><button id="layoutTableToggle" class="layout-close" type="button" aria-pressed="false">Таблица вариантов</button><button id="layoutClose" class="layout-close" type="button" aria-label="Закрыть">✕</button></div>
+   <div class="layout-controls"><label class="layout-small" for="layoutSort">Сортировать:</label><select id="layoutSort"><option value="sale">Максимальная площадь квартир на этаже</option><option value="average">Ближе к средней площади квартиры из секции</option><option value="gross">Минимальная строительная площадь этажа</option></select><button id="layoutClose" class="layout-close" type="button" aria-label="Закрыть">✕</button></div>
   </div>
-  <div class="layout-list" id="layoutScroll"><div id="layoutTiles" class="layout-grid"></div><div id="layoutTableWrap" class="layout-table-wrap" hidden><table class="layout-results-table"><thead><tr><th>№</th><th>МОП</th><th>Габарит, м</th><th>S квартир, м²</th><th>S стр., м²</th><th>КЭП</th><th>Квартир</th><th>S ср., м²</th><th>1С, %</th><th>1К/2С, %</th><th>3С, %</th><th>4С, %</th><th>Откл., п.п.</th><th>Макс., п.п.</th><th>Вне допуска</th><th>Действие</th></tr></thead><tbody id="layoutTableBody"></tbody></table></div></div>
+  <div class="layout-list" id="layoutScroll"><div id="layoutTiles" class="layout-grid"></div></div>
   <div class="layout-footer"><span id="layoutStatus">Показаны найденные варианты. Поиск не является математическим перебором всех комбинаций.</span><button class="layout-more" id="layoutMore" type="button">Найти ещё варианты</button></div>
  </div>
 </div>
-<script src="catalog/catalog-data.js?v=49"></script>
+<script src="catalog/catalog-data.js?v=50"></script>
 <script>
 var APARTMENTS=[
+{id:"2483828",type:"4С",name:"4С_(7.5+1.5+7.7)-4.2 (+2.7)",area:72,w:6719,d:16700,p27m:0,p27p:1,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,specialEndPair:1,pts:[[6719,16700],[2259,16700],[2259,10700],[559,10700],[559,9000],[0,9000],[0,4825],[2704,4825],[2704,0],[6719,0]]},
+{id:"2505212",type:"1К/2С",name:"1К/2С_7.0х6.5 (-2.7)",area:32,w:5875,d:7700,p27m:1,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,specialEndPair:1,pts:[[0,0],[4120,0],[4120,1710],[5875,1710],[5875,7700],[0,7700]]},
 {id:"1363169",type:"1С",name:"1С_7.0х3.6",area:20,w:3600,d:7000,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,pts:[[3600,0],[0,0],[0,7000],[635,7000],[635,6730],[1530,6730],[1530,7000],[3600,7000]]},
 {id:"1373181",type:"1С",name:"1С_7.0х3.8",area:21,w:3800,d:7000,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,pts:[[3800,0],[0,0],[0,7000],[500,7000],[500,6730],[1490,6730],[1490,7000],[3800,7000]]},
 {id:"1536965",type:"1С",name:"1С_7.5х3.6",area:22,w:3600,d:7500,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,pts:[[3600,0],[0,0],[0,7500],[635,7500],[635,7230],[1530,7230],[1530,7500],[3600,7500]]},
@@ -434,10 +406,10 @@ var APARTMENTS=[
 {id:"2591067",type:"1С",name:"1С_7.7х3.6 (+2.7)",area:29,w:6300,d:7500,p27m:0,p27p:1,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,pts:[[3600,0],[0,0],[0,7500],[3090,7500],[3090,7250],[4120,7250],[4120,7500],[6300,7500],[6300,4755],[3600,4755]]},
 {id:"2616902",type:"1К/2С",name:"1К/2С_7.5х6.0 (-2.3)",area:32,w:6000,d:7500,p27m:0,p27p:0,p23m:1,p23p:0,torec:0,torec15:0,torecN:0,pts:[[6000,7500],[6000,0],[0,0],[0,4755],[2300,4755],[2300,7500],[4605,7500],[4605,7220],[5595,7220],[5595,7500]]},
 {id:"2616958",type:"1К/2С",name:"1К/2С_7.7х6.0 (-2.3)",area:33,w:6000,d:7700,p27m:0,p27p:0,p23m:1,p23p:0,torec:0,torec15:0,torecN:0,pts:[[6000,7700],[6000,0],[0,0],[0,4955],[2300,4955],[2300,7700],[4600,7700],[4600,7420],[5590,7420],[5590,7700]]},
-{id:"2650529",type:"1К/2С",name:"1К/2С_7.5х6.0 (О-т-1)",area:34,w:6880,d:7500,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,otype:1,oax:3700,oay:4240,ocor:"bl",pts:[[0,7500],[405,7500],[405,7220],[1395,7220],[1395,7500],[3700,7500],[3700,4240],[6880,4240],[6880,0],[0,0]]},
-{id:"2650614",type:"1К/2С",name:"1К/2С_7.5х6.0 (О-т-1)",area:34,w:6880,d:7500,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,otype:1,oax:3180,oay:4240,ocor:"br",pts:[[6880,0],[0,0],[0,4240],[3180,4240],[3180,7500],[5485,7500],[5485,7220],[6475,7220],[6475,7500],[6880,7500]]},
-{id:"2650718",type:"1К/2С",name:"1К/2С_7.5х6.0 (О-т-2)",area:34,w:6880,d:7500,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,otype:1,oax:3700,oay:3480,ocor:"tl",pts:[[0,7500],[6880,7500],[6880,3480],[3700,3480],[3700,0],[1395,0],[1395,280],[405,280],[405,0],[0,0]]},
-{id:"2650794",type:"1К/2С",name:"1К/2С_7.5х6.0 (О-т-2)",area:34,w:6880,d:7500,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,otype:1,oax:3180,oay:3480,ocor:"tr",pts:[[6880,0],[6475,0],[6475,280],[5485,280],[5485,0],[3180,0],[3180,3480],[0,3480],[0,7500],[6880,7500]]},
+{id:"2650529",type:"1К/2С",name:"1К/2С_7.5х6.0 (О-т-1)",area:34,w:6880,d:7970,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,otype:1,oax:3700,oay:4710,ocor:"bl",pts:[[0,7970],[0,0],[6880,0],[6880,4710],[3700,4710],[3700,7970]]},
+{id:"2650614",type:"1К/2С",name:"1К/2С_7.5х6.0 (О-т-1)",area:34,w:6880,d:7970,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,otype:1,oax:3180,oay:4710,ocor:"br",pts:[[6880,0],[6880,7970],[3180,7970],[3180,4710],[0,4710],[0,0]]},
+{id:"2650718",type:"1К/2С",name:"1К/2С_7.5х6.0 (О-т-2)",area:34,w:6880,d:6500,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,otype:1,oax:3700,oay:3480,ocor:"tl",pts:[[0,6500],[0,0],[3700,0],[3700,3480],[6880,3480],[6880,6500]]},
+{id:"2650794",type:"1К/2С",name:"1К/2С_7.5х6.0 (О-т-2)",area:34,w:6880,d:6500,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,otype:1,oax:3180,oay:3480,ocor:"tr",pts:[[6880,0],[6880,6500],[0,6500],[0,3480],[3180,3480],[3180,0]]},
 ];
 
 var MOPS=[
@@ -633,8 +605,9 @@ function baseWidthMM(apt){
 }
 var H_TYPE_ONLY_IDS={1812050:1,2227155:1,2161274:1,2190577:1,2390608:1,2391412:1,2125681:1,2151603:1,2154766:1};
 var CURRENT_MOP_TYPE=null;
-// O_TYPE_ONLY_IDS — 4 формы, у которых в Revit стоит параметр [О-тип]=да (снято через MCP, сентябрь 2026:
-// id 2650529/2650614 "1К/2С_7.5х6.0 (О-т-1)" и 2650718/2650794 "(О-т-2)", все 6880x7500, 34 м²). Это НЕ
+// O_TYPE_ONLY_IDS — 4 формы, у которых в Revit стоит параметр [О-тип]=да (актуализировано через MCP:
+// id 2650529/2650614 "1К/2С_7.5х6.0 (О-т-1)" — 6880x7970,
+// id 2650718/2650794 "(О-т-2)" — 6880x6500; площадь каждой формы по ADSK = 34 м²). Это НЕ
 // обычные квартиры: каждая имеет Г-образный ВЫРЕЗ, которым она садится на свой угол ЛЛУ О-типа — по прямому
 // указанию пользователя "эти формы всегда комбинируются с МОП по принципу вырез, смежная плоскость с МОП
 // имеет длины 3.2-3.5". Проверено по фактической геометрии: смежные с ЛЛУ грани равны 3180 и 3260мм у пары
@@ -644,7 +617,58 @@ var CURRENT_MOP_TYPE=null;
 // поэтому из всех обычных пулов подбора исключены через mopTypeOk.
 var O_TYPE_ONLY_IDS={2650529:1,2650614:1,2650718:1,2650794:1};
 function isOType(apt){return !!(apt&&O_TYPE_ONLY_IDS[apt.id]);}
+// UNIVERSAL_END_PAIR — единый торцевой узел для О/Т/Г-типов. 4С id 2483828 (72 м²)
+// стыкуется с двух сторон с формами 1К/2С либо 3С с вырезом −2.7. Каждый ряд получает
+// свою форму нужной глубины; X-положение обоих стыков вычисляется по реальным контурам.
+// Справа используется исходная Revit-компоновка,
+// слева весь узел зеркалится по горизонтали, поэтому наружный торец остаётся прямым.
+var UNIVERSAL_END_PAIR={fourId:"2483828",d:16700,corridor:1500,tol:500};
+function isUniversalEndPairForm(apt){return !!(apt&&apt.specialEndPair);}
+function universalEndPairMopOk(mopType){return mopType==="О"||mopType==="Т"||mopType==="Г";}
+// Положение партнёра определяется по фактическим контурам, а не по числу «−2.7» в имени.
+// Для эталонной пары Revit 2483828+2505212 функция возвращает смещение 3616 мм
+// (фактическое в модели — 3615.6 мм), поэтому формы соприкасаются без пересечения.
+function specialEndPairGeometry(four,cut,depth,cutYOverride){
+  if(!four||!cut||!four.pts||!cut.pts)return null;
+  var cutY=cutYOverride===undefined?depth.top+UNIVERSAL_END_PAIR.corridor:cutYOverride;
+  function mapped(pts,w,d,mx,my){return pts.map(function(p){return[mx?w-p[0]:p[0],my?d-p[1]:p[1]];});}
+  function spanAtY(pts,y){var xs=[];for(var i=0;i<pts.length;i++){var a=pts[i],b=pts[(i+1)%pts.length],y0=a[1],y1=b[1];if(Math.abs(y1-y0)<0.001)continue;if(y>=Math.min(y0,y1)&&y<Math.max(y0,y1))xs.push(a[0]+(b[0]-a[0])*(y-y0)/(y1-y0));}if(xs.length<2)return null;return{min:Math.min.apply(null,xs),max:Math.max.apply(null,xs)};}
+  var best=null;
+  [[false,false],[true,false],[false,true],[true,true]].forEach(function(mm){
+    var cp=mapped(cut.pts,cut.w,cut.d,mm[0],mm[1]),breaks=[cutY,cutY+cut.d];
+    four.pts.forEach(function(p){if(p[1]>cutY&&p[1]<cutY+cut.d)breaks.push(p[1]);});
+    cp.forEach(function(p){var y=p[1]+cutY;if(y>cutY&&y<cutY+cut.d)breaks.push(y);});
+    breaks=breaks.filter(function(v,i,a){return a.indexOf(v)===i;}).sort(function(a,b){return a-b;});
+    var limits=[];for(var bi=0;bi<breaks.length-1;bi++){var len=breaks[bi+1]-breaks[bi];if(len<=1)continue;var y=(breaks[bi]+breaks[bi+1])/2,fs=spanAtY(four.pts,y),cs=spanAtY(cp,y-cutY);if(fs&&cs)limits.push({limit:fs.min-cs.max,fourMin:fs.min,cutMax:cs.max,len:len});}
+    if(!limits.length)return;
+    var cutRel=Math.min.apply(null,limits.map(function(x){return x.limit;})),sum=0,totalLen=0,maxGap=0;
+    limits.forEach(function(x){var g=x.fourMin-(cutRel+x.cutMax);sum+=g*x.len;totalLen+=x.len;if(g>maxGap)maxGap=g;});
+    var score=sum/Math.max(1,totalLen)+(mm[0]?0.01:0)+(mm[1]?0.01:0);
+    if(!best||score<best.score)best={cutRel:cutRel,fourX:-cutRel,w:four.w-cutRel,cutMx:mm[0],cutMy:mm[1],score:score,maxGap:maxGap};
+  });
+  return best;
+}
+function specialEndNodeGeometry(four,topCut,bottomCut,depth){
+  var top=specialEndPairGeometry(four,topCut,depth,0);
+  var bottom=specialEndPairGeometry(four,bottomCut,depth,depth.top+UNIVERSAL_END_PAIR.corridor);
+  if(!top||!bottom)return null;
+  var minX=Math.min(0,top.cutRel,bottom.cutRel);
+  var maxX=Math.max(four.w,top.cutRel+topCut.w,bottom.cutRel+bottomCut.w);
+  return{w:maxX-minX,fourX:-minX,topX:top.cutRel-minX,bottomX:bottom.cutRel-minX,topMx:top.cutMx,topMy:top.cutMy,bottomMx:bottom.cutMx,bottomMy:bottom.cutMy,rowDelta:bottom.cutRel-top.cutRel};
+}
+function universalEndPairDepthChoice(topSet,botSet){
+  var allowed={7500:1,7700:1};
+  var top=(topSet&&topSet.length?topSet:[7500,7700]).map(Number).filter(function(v){return allowed[v];});
+  var bot=(botSet&&botSet.length?botSet:[7500,7700]).map(Number).filter(function(v){return allowed[v];});
+  var best=null;
+  for(var i=0;i<top.length;i++)for(var j=0;j<bot.length;j++){
+    var total=top[i]+1500+bot[j],diff=Math.abs(total-UNIVERSAL_END_PAIR.d);
+    if(diff<=UNIVERSAL_END_PAIR.tol&&(!best||diff<best.diff))best={top:top[i],bot:bot[j],total:total,diff:diff};
+  }
+  return best;
+}
 function mopTypeOk(apt){
+  if(isUniversalEndPairForm(apt))return false; // только в составе атомарного торцевого узла
   if(isOType(apt))return false; // только адресная постановка на угол ЛЛУ, в обычный ряд не попадают никогда
   return !(apt&&H_TYPE_ONLY_IDS[apt.id])||CURRENT_MOP_TYPE==="Н";
 }
@@ -1000,6 +1024,10 @@ function isPlus15Named(apt){return !!(apt&&apt.name&&NAME_PLUS15_RE.test(apt.nam
 var END_C3="c3";
 // END_G_CORNER — крупная каталожная квартира у внутреннего угла Г-коридора.
 var END_G_CORNER="gcorner";
+// Второй свободный торец Г-плеча: в одном встречном ряду обязательна торцевая 3С/4С,
+// в другом — обычная 3С/4С подходящей глубины. Отдельные маркеры не дают общему
+// подбору подменить эту пару маленькой 1С/2С.
+var END_G_TOREC="gtorec",END_G_MATE="gmate";
 // END_TOREC_NOSHIFT — торцевая квартира на конце, который занят СЕРЕДИННЫМ модулем узла (схема C): форма
 // торца ставится как обычно, но БЕЗ сдвига внутрь этажа. Сдвиг существует ровно затем, чтобы закрыть торец
 // коридора; когда там стоит серединный модуль, сдвиг не нужен и вреден — торцевая квартира и модуль лезут в
@@ -1056,46 +1084,41 @@ function build3CEndUnit(remaining,maxDepth){
   var f=tier[Math.floor(Math.random()*tier.length)];
   return{forms:[f],back:[0],mx:[false],ysh:[0],w:f.w};
 }
-// Крупная угловая квартира для Г-типа: только готовые формы каталога, без растяжения.
-// 4С допускается лишь когда она разрешена для текущего МОП; текущие 4С в каталоге помечены как Н-тип.
-function buildGCornerUnit(remaining,maxDepth){
+function buildGEndTorecUnit(remaining,maxDepth,fromRight){
   if(CURRENT_MOP_TYPE!=="Г")return null;
-  var base=APARTMENTS.filter(function(a){
-    return(a.type==="3С"||a.type==="4С")&&!getPairInfo(a)&&!COMPOSITE_PENDING_IDS[a.id]&&mopTypeOk(a);
+  var pool=APARTMENTS.filter(function(a){
+    return(a.type==="3С"||a.type==="4С")&&isTorec(a)&&!getPairInfo(a)&&!COMPOSITE_PENDING_IDS[a.id]
+      &&a.w<=remaining+TOREC_OVERSHOOT_TOL&&(!maxDepth||a.d<=maxDepth)&&torecDepthOk(a)&&mopTypeOk(a)&&typeAllowed(a.type);
   });
-  var pool=base.filter(function(a){
-    return a.area>=55&&!isTorec(a)&&a.w<=remaining&&(!maxDepth||a.d<=maxDepth)&&
-      depthSetAllowed(baseDepthMM(a))&&typeAllowed(a.type);
-  });
-  var relaxed=false;
-  if(!pool.length){
-    // Внешний угол — последнее место, где можно ослабить предпочтения состава/глубины:
-    // сначала пробуем торцевые формы, затем обычные; физическую длину кармана не превышаем.
-    pool=base.filter(function(a){return isTorec(a)&&a.w<=remaining;});
-    if(pool.length)relaxed=true;
-  }
-  if(!pool.length){
-    // Параметры типа/площади/глубины могут оставить угол пустым. Берём каталожную 3С/4С,
-    // игнорируя профиль и ограничения глубины, но не растягиваем форму и не выходим за длину.
-    pool=base.filter(function(a){return a.w<=remaining;});
-    if(pool.length)relaxed=true;
-  }
-  if(!pool.length){
-    // Если в карман физически не помещается 3С/4С, заполняем его меньшей формой из каталога
-    // с дверью к коридору. Это резерв только для внешнего угла; форма не растягивается.
-    pool=APARTMENTS.filter(function(a){return a.w<=remaining&&!getPairInfo(a)&&!COMPOSITE_PENDING_IDS[a.id]&&mopTypeOk(a);});
-    if(pool.length)relaxed=true;
-  }
   if(!pool.length)return null;
-  pool.sort(function(a,b){
-    if(relaxed&&isTorec(a)!==isTorec(b))return isTorec(a)?-1:1;
-    return b.area-a.area||b.w-a.w;
-  });
-  var topArea=pool[0].area,tier=pool.filter(function(a){
-    return (relaxed&&isTorec(pool[0])?isTorec(a):true)&&a.area>=topArea-5;
-  });
+  pool.sort(function(a,b){return Math.abs(remaining-a.w)-Math.abs(remaining-b.w)||b.area-a.area;});
+  var bestDiff=Math.abs(remaining-pool[0].w),tier=pool.filter(function(a){return Math.abs(remaining-a.w)<=bestDiff+1500;});
   var f=tier[Math.floor(Math.random()*tier.length)];
-  return{forms:[f],back:[0],mx:[false],ysh:[isTorec(f)?torecYShift(f):0],w:f.w,relaxedCorner:relaxed};
+  return{forms:[f],back:[0],mx:[!!fromRight],ysh:[torecYShift(f)],w:f.w,gEndRole:"torec"};
+}
+function buildGEndMateUnit(remaining,maxDepth,fromRight){
+  if(CURRENT_MOP_TYPE!=="Г")return null;
+  var pool=APARTMENTS.filter(function(a){
+    return(a.type==="3С"||a.type==="4С")&&!isTorec(a)&&!getPairInfo(a)&&!COMPOSITE_PENDING_IDS[a.id]
+      &&a.w<=remaining+TOREC_OVERSHOOT_TOL&&(!maxDepth||a.d<=maxDepth)&&depthSetAllowed(baseDepthMM(a))&&mopTypeOk(a)&&typeAllowed(a.type);
+  });
+  if(!pool.length)return null;
+  pool.sort(function(a,b){return Math.abs(remaining-a.w)-Math.abs(remaining-b.w)||b.area-a.area;});
+  var bestDiff=Math.abs(remaining-pool[0].w),tier=pool.filter(function(a){return Math.abs(remaining-a.w)<=bestDiff+1500;});
+  var f=tier[Math.floor(Math.random()*tier.length)];
+  return{forms:[f],back:[0],mx:[!!fromRight],ysh:[0],w:f.w,gEndRole:"mate"};
+}
+// Внешний угол Г-типа закрывается только готовой торцевой 3С/4С из каталога.
+// Обычная прямоугольная квартира здесь не подходит: она заполняет ряд, но не заворачивает
+// форму за угол коридора. Поэтому используем тот же строгий торцевой подбор, что и на втором торце.
+function buildGCornerUnit(remaining,maxDepth,fromRight){
+  // Внешний угол обязателен даже на коротком плече. Дополнительный допуск относится
+  // только к этой одной угловой форме; обычные срединные квартиры его не получают.
+  var unit=buildGEndTorecUnit(remaining+5000,maxDepth,fromRight);
+  if(!unit)return null;
+  unit.gEndRole="";
+  unit.gCornerRole=true;
+  return unit;
 }
 // preferPlus15 — если true, кандидаты сперва ограничиваются формами isGenericPlus15. Без этого сортировка
 // buildTorecUnit ("ближе всего заполняет remaining, при близком результате — пара") на настоящих концах ряда
@@ -1289,13 +1312,17 @@ function buildSideRowWithTorec(targetWidth,maxDepth,leftEnd,rightEnd){
   function noShift(u){if(u&&u.ysh)for(var i=0;i<u.ysh.length;i++)u.ysh[i]=0;return u;}
   if(leftEnd===END_COMPO_PAIR){leftUnit=buildCompoPairUnit(remaining,maxDepth,false);if(leftUnit)remaining-=leftUnit.w;}
   else if(leftEnd===END_C3){leftUnit=build3CEndUnit(remaining,maxDepth);if(leftUnit)remaining-=leftUnit.w;}
-  else if(leftEnd===END_G_CORNER){leftUnit=buildGCornerUnit(remaining,maxDepth);if(leftUnit)remaining-=leftUnit.w;}
+  else if(leftEnd===END_G_CORNER){leftUnit=buildGCornerUnit(remaining,maxDepth,false);if(leftUnit)remaining-=leftUnit.w;}
+  else if(leftEnd===END_G_TOREC){leftUnit=buildGEndTorecUnit(remaining,maxDepth,false);if(leftUnit)remaining-=leftUnit.w;}
+  else if(leftEnd===END_G_MATE){leftUnit=buildGEndMateUnit(remaining,maxDepth,false);if(leftUnit)remaining-=leftUnit.w;}
   else if(leftEnd){leftUnit=buildEndUnit(remaining,maxDepth,false,leftEnd===END_TOREC_NOSHIFT?COMPO_C_TOREC_TYPES:null);if(leftEnd===END_TOREC_NOSHIFT)noShift(leftUnit);if(leftUnit)remaining-=leftUnit.w;}
   // На правом конце партнёр ставится последним в ряду без back; требуемый нахлёст создаётся
   // сдвигом самого составного узла влево на 2.3 м. Так остальные квартиры ряда не уезжают.
   if(rightEnd===END_COMPO_PAIR){rightUnit=buildCompoPairUnit(remaining,maxDepth,true);if(rightUnit)remaining-=rightUnit.w;}
   else if(rightEnd===END_C3){rightUnit=build3CEndUnit(remaining,maxDepth);if(rightUnit)remaining-=rightUnit.w;}
-  else if(rightEnd===END_G_CORNER){rightUnit=buildGCornerUnit(remaining,maxDepth);if(rightUnit)remaining-=rightUnit.w;}
+  else if(rightEnd===END_G_CORNER){rightUnit=buildGCornerUnit(remaining,maxDepth,true);if(rightUnit)remaining-=rightUnit.w;}
+  else if(rightEnd===END_G_TOREC){rightUnit=buildGEndTorecUnit(remaining,maxDepth,true);if(rightUnit)remaining-=rightUnit.w;}
+  else if(rightEnd===END_G_MATE){rightUnit=buildGEndMateUnit(remaining,maxDepth,true);if(rightUnit)remaining-=rightUnit.w;}
   else if(rightEnd){rightUnit=buildEndUnit(remaining,maxDepth,true,rightEnd===END_TOREC_NOSHIFT?COMPO_C_TOREC_TYPES:null);if(rightEnd===END_TOREC_NOSHIFT)noShift(rightUnit);if(rightUnit)remaining-=rightUnit.w;}
   var seed=[];
   if(leftUnit&&leftUnit.forms)seed=seed.concat(leftUnit.forms);
@@ -1322,7 +1349,10 @@ function buildSideRowWithTorec(targetWidth,maxDepth,leftEnd,rightEnd){
   if(leftUnit&&leftUnit.relaxedCorner)for(var li=0;li<leftUnit.forms.length;li++)fallbackCornerIndices.push(li);
   var rightOffset=(leftUnit&&leftUnit.forms?leftUnit.forms.length:0)+fr.forms.length;
   if(rightUnit&&rightUnit.relaxedCorner)for(var ri=0;ri<rightUnit.forms.length;ri++)fallbackCornerIndices.push(rightOffset+ri);
-  return{forms:forms,back:back,mx:mx,ysh:ysh,fallbackCornerIndices:fallbackCornerIndices};
+  return{forms:forms,back:back,mx:mx,ysh:ysh,fallbackCornerIndices:fallbackCornerIndices,
+    gEndTorecIndex:leftUnit&&leftUnit.gEndRole==="torec"?0:(rightUnit&&rightUnit.gEndRole==="torec"?forms.length-1:-1),
+    gEndMateIndex:leftUnit&&leftUnit.gEndRole==="mate"?0:(rightUnit&&rightUnit.gEndRole==="mate"?forms.length-1:-1),
+    gCornerIndex:leftUnit&&leftUnit.gCornerRole?0:(rightUnit&&rightUnit.gCornerRole?forms.length-1:-1)};
 }
 
 // --- Геометрия зон МОП: bbox зоны/ЛЛУ, разрешена ли строка квартир у данного края (примыкание к коридору) ---
@@ -1803,13 +1833,79 @@ function composeFloor(){
   // открытых x-рядов, как и раньше в autoFitSection) и, если extendPockets=true, того же расчётного итога
   // (openWidth) для суммарной длины каждого карманного сегмента О-типа (ближняя квартира + продолжение).
   function build(openWidth,extendPockets){
+    var requestedOpenWidth=openWidth;
     var localPlaced=[],uid=0,maxFrontGap=0;
     function nu(){return ++uid;}
     var mop={uid:nu(),fid:mopF.id,kind:"mop",x:0,y:0,rot:0,mx:false,my:false};
     var segs=computeMopRowSegments(mopF);
+    var ySegs=segs.filter(function(s){return s.axis==="y";});
+    // Выбираем один реальный наружный торец, где есть два встречных x-ряда. У Г-типа это
+    // свободный конец горизонтального плеча; у О/Т при наличии двух сторон берём левый.
+    var specialPair=null,specialDepth=universalEndPairDepthChoice(depthTop,depthBot);
+    if(universalEndPairMopOk(CURRENT_MOP_TYPE)&&specialDepth&&typeAllowed("4С")&&(typeAllowed("1К/2С")||typeAllowed("3С"))){
+      var xSegs=segs.filter(function(s){return (s.axis||"x")==="x";});
+      function exteriorRows(side){
+        var arr=xSegs.filter(function(s){return side==="left"?s.sMin===true:s.sMax===true;});
+        var up=arr.some(function(s){return s.dir<0;}),down=arr.some(function(s){return s.dir>0;});
+        return up&&down?arr:null;
+      }
+      var leftRows=exteriorRows("left"),rightRows=exteriorRows("right"),side=leftRows?"left":(rightRows?"right":null);
+      // 4С имеет два стыка: каждому ряду нужна своя допущенная 2С/3С-форма с вырезом −2.7.
+      function pickEndCut(depthValue){
+        var pool=APARTMENTS.filter(function(a){return !!a.p27m&&(a.type==="1К/2С"||a.type==="3С")&&typeAllowed(a.type)&&!isOType(a)&&!H_TYPE_ONLY_IDS[a.id]&&Math.abs(baseDepthMM(a)-depthValue)<=100;});
+        if(!pool.length)return null;
+        var types=[];pool.forEach(function(a){if(types.indexOf(a.type)<0)types.push(a.type);});
+        var wanted=pickTypeByProfile(types,100),typed=pool.filter(function(a){return a.type===wanted;});
+        return typed[Math.floor(Math.random()*typed.length)];
+      }
+      var topPartner=pickEndCut(specialDepth.top),bottomPartner=pickEndCut(specialDepth.bot);
+      if(side&&topPartner&&bottomPartner){
+        var pairFourForm=fA(UNIVERSAL_END_PAIR.fourId),pairGeom=specialEndNodeGeometry(pairFourForm,topPartner,bottomPartner,specialDepth);
+        if(pairGeom)specialPair={side:side,segments:side==="left"?leftRows:rightRows,depth:specialDepth,topPartner:topPartner,bottomPartner:bottomPartner,partner:bottomPartner,geom:pairGeom,w:pairGeom.w,placed:false};
+      }
+    }
+    // В режиме заданной длины сокращаем ряды на фактическую ширину выбранной пары, чтобы
+    // после добавления торца общий габарит остался максимально близок к цели.
+    if(specialPair&&!isGType)openWidth=Math.max(mopF.w,openWidth-specialPair.w);
     var openSegs=segs.filter(function(s){return !s.fixed&&(s.axis||"x")==="x";});
     var fixedSegs=segs.filter(function(s){return s.fixed&&(s.axis||"x")==="x";});
-        var ySegs=segs.filter(function(s){return s.axis==="y";});
+    // Второй торец Г-типа — отдельный атомарный узел, а не две случайные крайние квартиры.
+    // Схема 4C повторяет верхний горизонтальный узел и затем поворачивается на 90°.
+    // Альтернатива — две согласованные торцевые 3С, замыкающие оба ряда на одной фасадной линии.
+    var gVerticalEndNode=null;
+    if(isGType){
+      function gFreeYRows(side){
+        var rows=ySegs.filter(function(s){return side==="bottom"?s.sMax===true:s.sMin===true;});
+        return rows.some(function(s){return s.dir<0;})&&rows.some(function(s){return s.dir>0;})?rows:null;
+      }
+      var gBottomRows=gFreeYRows("bottom"),gTopRows=gFreeYRows("top"),gEndRows=gBottomRows||gTopRows,gEndSide=gBottomRows?"bottom":(gTopRows?"top":null);
+      var gDepth=universalEndPairDepthChoice(depthTop,depthBot)||{top:7500,bot:7500,total:16500,diff:200};
+      function pickGEndCut(depthValue){
+        var pool=APARTMENTS.filter(function(a){return !!a.p27m&&(a.type==="1К/2С"||a.type==="3С")&&typeAllowed(a.type)&&!isOType(a)&&!H_TYPE_ONLY_IDS[a.id]&&Math.abs(baseDepthMM(a)-depthValue)<=100;});
+        if(!pool.length)return null;
+        var types=[];pool.forEach(function(a){if(types.indexOf(a.type)<0)types.push(a.type);});
+        var wanted=pickTypeByProfile(types,100),typed=pool.filter(function(a){return a.type===wanted;});
+        return typed[Math.floor(Math.random()*typed.length)];
+      }
+      function pickGEnd3Pair(leftDepth,rightDepth){
+        function poolFor(depthValue){return APARTMENTS.filter(function(a){return a.type==="3С"&&isTorec(a)&&isPlus15Named(a)&&!getPairInfo(a)&&!H_TYPE_ONLY_IDS[a.id]&&!COMPOSITE_PENDING_IDS[a.id]&&typeAllowed(a.type)&&Math.abs(baseDepthMM(a)-depthValue)<=100;});}
+        var left=poolFor(leftDepth),right=poolFor(rightDepth),pairs=[];
+        for(var li=0;li<left.length;li++)for(var ri=0;ri<right.length;ri++)if(Math.abs(left[li].w-right[ri].w)<=UNIVERSAL_END_PAIR.tol)pairs.push({left:left[li],right:right[ri],diff:Math.abs(left[li].w-right[ri].w),len:Math.max(left[li].w,right[ri].w)});
+        if(!pairs.length)return null;
+        pairs.sort(function(a,b){return a.len-b.len||a.diff-b.diff;});
+        var bestLen=pairs[0].len,tier=pairs.filter(function(p){return p.len<=bestLen+500;});
+        return tier[Math.floor(Math.random()*tier.length)];
+      }
+      if(gEndRows&&gEndSide){
+        var gFour=fA(UNIVERSAL_END_PAIR.fourId),gRightCut=pickGEndCut(gDepth.top),gLeftCut=pickGEndCut(gDepth.bot);
+        var gFourGeom=gFour&&gRightCut&&gLeftCut?specialEndNodeGeometry(gFour,gRightCut,gLeftCut,gDepth):null;
+        var gThreePair=typeAllowed("3С")?pickGEnd3Pair(gDepth.bot,gDepth.top):null;
+        var canFour=!!(typeAllowed("4С")&&gFourGeom),canThree=!!gThreePair;
+        var useThree=canThree&&(!canFour||Math.random()<0.5);
+        if(useThree)gVerticalEndNode={mode:"3C3C",side:gEndSide,segments:gEndRows,left3:gThreePair.left,right3:gThreePair.right,w:gThreePair.len,placed:false};
+        else if(canFour)gVerticalEndNode={mode:"4C",side:gEndSide,segments:gEndRows,depth:gDepth,four:gFour,rightCut:gRightCut,leftCut:gLeftCut,geom:gFourGeom,w:gFourGeom.w,placed:false};
+      }
+    }
     // Для Г-типа группируем обе стороны одного и того же плеча по общему наружному торцу.
     // Внутренние границы (у ЛЛУ) остаются на месте; наружный край ряда ограничивается 30 м от общего корня.
     function makeGArmProfiles(list,axis){
@@ -1876,12 +1972,68 @@ function composeFloor(){
         PAIR_UNITS=null;
       }
       try{
-        var limit=gArmTarget(seg,requested,axis,innerOverride),target=limit,best=null,bestSpan=-1;
-        for(var attempt=0;attempt<16;attempt++){
+        var limit=gArmTarget(seg,requested,axis,innerOverride),best=null,bestSpan=-1;
+        var pairAtThisEnd=specialPair&&axis==="x"&&((specialPair.side==="left"&&seg.sMin)||(specialPair.side==="right"&&seg.sMax));
+        var gNodeAtThisEnd=gVerticalEndNode&&axis==="y"&&gVerticalEndNode.segments.some(function(s){return String(s.segId)===String(seg.segId);});
+        var coordinatedEnd=pairAtThisEnd||gNodeAtThisEnd;
+        // Общий узел 4С + квартира с вырезом сам закрывает наружный торец обоих рядов.
+        // Не добавляем под него ещё один обычный торцевой модуль: это съедало полезную длину
+        // и не позволяло двум рядам Г-плеча выйти на одну прямую линию.
+        if(pairAtThisEnd){
+          if(specialPair.side==="left")leftEnd=false;else rightEnd=false;
+          // У Revit-узла нижняя форма с вырезом примыкает к ряду не на той же X-координате,
+          // что верхняя 4С. Сокращаем нижний ряд на фактический горизонтальный сдвиг стыка.
+          if(seg.dir>0){
+            var rowDelta=specialPair.geom.rowDelta;
+            var topPairSeg=null;
+            for(var ps=0;ps<specialPair.segments.length;ps++)if(specialPair.segments[ps].dir<0){topPairSeg=specialPair.segments[ps];break;}
+            var topProfile=topPairSeg?gArmProfile(topPairSeg,"x"):null,botProfile=gArmProfile(seg,"x");
+            if(topProfile&&botProfile){
+              var topLimit=gArmTarget(topPairSeg,requested,"x");
+              var desiredBottom=specialPair.side==="left"
+                ? topLimit+(botProfile.inner-topProfile.inner)+rowDelta
+                : topLimit+(topProfile.inner-botProfile.inner)+rowDelta;
+              limit=Math.max(0,Math.min(limit,desiredBottom));
+            }else limit=Math.max(0,limit+rowDelta);
+          }
+        }
+        var target=limit;
+        var mandatoryGEnd=leftEnd===END_G_TOREC||rightEnd===END_G_TOREC||leftEnd===END_G_MATE||rightEnd===END_G_MATE||leftEnd===END_G_CORNER||rightEnd===END_G_CORNER;
+        var allowedOver=(leftEnd===END_G_CORNER||rightEnd===END_G_CORNER)?10000:(mandatoryGEnd?TOREC_OVERSHOOT_TOL:1);
+        var attempts=coordinatedEnd?60:16;
+        for(var attempt=0;attempt<attempts;attempt++){
           var row=buildSideRowWithTorec(target,depth,leftEnd,rightEnd),span=gRowSpan(row);
-          if(span<=limit+1&&span>bestSpan){best=row;bestSpan=span;}
-          if(span<=limit+1)break;
+          var wantsGTorec=leftEnd===END_G_TOREC||rightEnd===END_G_TOREC;
+          var wantsGMate=leftEnd===END_G_MATE||rightEnd===END_G_MATE;
+          var wantsGCorner=leftEnd===END_G_CORNER||rightEnd===END_G_CORNER;
+          var mandatoryPlaced=(!wantsGTorec||row.gEndTorecIndex>=0)&&
+            (!wantsGMate||row.gEndMateIndex>=0)&&(!wantsGCorner||row.gCornerIndex>=0);
+          if(mandatoryPlaced&&span<=limit+allowedOver&&span>bestSpan){best=row;bestSpan=span;}
+          if(mandatoryPlaced&&span<=limit+allowedOver&&!coordinatedEnd)break;
           target=Math.max(0,target-(span-limit)-200);
+        }
+        if(best&&coordinatedEnd){
+          // Дискретный случайный набор иногда останавливается за 3–4 м до требуемой точки стыка,
+          // хотя в каталоге есть одиночная квартира ровно на этот остаток. Добираем такой остаток
+          // одной обычной формой, не нарушая глубину и разрешённые типы.
+          var bestGap=limit-gRowSpan(best);
+          if(bestGap>1000){
+            var fillerByWidth={};
+            APARTMENTS.forEach(function(a){
+              var ar=getAreaRange(a.type);
+              if(typeAllowed(a.type)&&!isTorec(a)&&!getPairInfo(a)&&!isOType(a)&&!isUniversalEndPairForm(a)&&(!depth||a.d<=depth)&&depthSetAllowed(baseDepthMM(a))&&a.area>=ar[0]&&a.area<=ar[1]){
+                var old=fillerByWidth[a.w];if(!old||a.area>old.area)fillerByWidth[a.w]=a;
+              }
+            });
+            var fillerPool=Object.keys(fillerByWidth).map(function(k){return fillerByWidth[k];}),bestCombo=[],comboDiff=bestGap;
+            function seekFill(start,depthLeft,sum,combo){
+              var d=Math.abs(bestGap-sum);if(sum>0&&d<comboDiff){comboDiff=d;bestCombo=combo.slice();}
+              if(depthLeft===0||sum>bestGap+UNIVERSAL_END_PAIR.tol||comboDiff<=50)return;
+              for(var fi=start;fi<fillerPool.length;fi++){combo.push(fillerPool[fi]);seekFill(fi,depthLeft-1,sum+fillerPool[fi].w,combo);combo.pop();if(comboDiff<=50)return;}
+            }
+            seekFill(0,3,0,[]);
+            if(comboDiff<=UNIVERSAL_END_PAIR.tol)for(var fc=0;fc<bestCombo.length;fc++){best.forms.push(bestCombo[fc]);best.back.push(0);best.mx.push(false);best.ysh.push(0);}
+          }
         }
         if(best)return best;
         // Каталожная форма не помещается в остаток плеча — оставляем его свободным, не выходим за лимит.
@@ -1890,12 +2042,12 @@ function composeFloor(){
         if(savedApts){APARTMENTS=savedApts;PAIR_UNITS=null;}
       }
     }
-    var gCornerSegId=null;
+    var gCornerYSegId=null;
     if(isGType){
-      var cornerRows=openSegs.filter(function(seg){var p=gArmProfile(seg,"x");return p&&Math.abs(p.inner-p.root)<=100&&gArmIsExterior(seg,"x");});
-      if(!cornerRows.length)cornerRows=openSegs.filter(function(seg){var p=gArmProfile(seg,"x");return p&&Math.abs(p.inner-p.root)<=100;});
+      var cornerRows=ySegs.filter(function(seg){var p=gArmProfile(seg,"y");return p&&Math.abs(p.inner-p.root)<=100&&gArmIsExterior(seg,"y");});
+      if(!cornerRows.length)cornerRows=ySegs.filter(function(seg){var p=gArmProfile(seg,"y");return p&&Math.abs(p.inner-p.root)<=100;});
       cornerRows.sort(function(a,b){return(a.dir<0?0:1)-(b.dir<0?0:1);});
-      if(cornerRows.length)gCornerSegId=cornerRows[0].segId;
+      if(cornerRows.length)gCornerYSegId=cornerRows[0].segId;
     }
     // "Угол": конец x-сегмента, совпадающий с anchorX какого-либо y-сегмента (вертикального плеча,
     // напр. Г-тип) — это НАСТОЯЩИЙ фиксированный стык коридоров, а не торец здания. Такой конец никогда
@@ -1946,6 +2098,7 @@ function composeFloor(){
     // краю ровно одна сторона (верх/низ) получает торец, вторая — 3С (правило пользователя).
     function endFlag(dir,isLeftEnd,isRealExtreme){
       if(!isRealExtreme)return false;
+      if(specialPair&&((specialPair.side==="left"&&isLeftEnd)||(specialPair.side==="right"&&!isLeftEnd)))return false;
       if(torecEndAllowed(dir,isLeftEnd))return true;
       return END_C3;
     }
@@ -2145,27 +2298,40 @@ function composeFloor(){
       }
       var aLeft=endFlagAt(true,true),aRight=endFlagAt(false,true);
       var bLeft=endFlagAt(true,false),bRight=endFlagAt(false,false);
-      setDepthForDir(segA.dir);
-      srs[iA]=buildSideRowWithTorec(openWidth-compW,maxDepth,aLeft,aRight);
-      var tA=0;for(var i=0;i<srs[iA].forms.length;i++)tA+=srs[iA].forms[i].w-(srs[iA].back[i]||0);
-      totals[iA]=tA+compW;
-      setDepthForDir(segB.dir);
-      // Сторона B должна попасть максимально точно в УЖЕ достигнутую длину стороны A (не просто "в пределах
-      // допуска 600мм", как обычное заполнение) — иначе остаточная разница проявляется как невыровненный
-      // правый край торца. buildRowToLength случаен, поэтому пробуем несколько раз и берём ближайший к tA.
-      var tB=0;
-      // 30 попыток / порог 100мм (было 6/200мм) — пользователь показала на примере (красная линия, "так
-      // надо") ожидание практически точного (не просто "в пределах допуска") совпадения края торца с краем
-      // соседней стороны; увеличенное число попыток даёт больше шансов на близкое случайное совпадение
-      // (buildRowToLength случаен), не меняя саму механику подбора.
-      for(var bTry=0,bestDiff=Infinity;bTry<30;bTry++){
-        var candB=buildSideRowWithTorec(tA,maxDepth,bLeft,bRight);
-        var tCand=0;for(var i=0;i<candB.forms.length;i++)tCand+=candB.forms[i].w-(candB.back[i]||0);
-        var diff=Math.abs(tCand-tA);
-        if(diff<bestDiff){bestDiff=diff;srs[iB]=candB;tB=tCand;}
-        if(bestDiff<=100)break; // уже достаточно точно, дальше не пробуем
+      function buildClosestRow(target,seg,leftFlag,rightFlag,attempts){
+        setDepthForDir(seg.dir);
+        var bestRow=null,bestLen=0,bestDelta=Infinity;
+        for(var rowTry=0;rowTry<attempts;rowTry++){
+          var candRow=buildSideRowWithTorec(Math.max(0,target),maxDepth,leftFlag,rightFlag),candLen=0;
+          for(var cr=0;cr<candRow.forms.length;cr++)candLen+=candRow.forms[cr].w-(candRow.back[cr]||0);
+          var delta=Math.abs(candLen-target);
+          if(delta<bestDelta){bestDelta=delta;bestRow=candRow;bestLen=candLen;}
+          if(bestDelta<=100)break;
+        }
+        return{row:bestRow,len:bestLen};
       }
-      totals[iB]=tB+compW;
+      var tA=0,tB=0;
+      if(specialPair){
+        // Верхний ряд приходит к 4С, нижний — к форме с вырезом. Их точки примыкания в Revit
+        // разнесены по X на (ширина партнёра − 2.7 м), поэтому верхний ряд должен быть длиннее.
+        var topIsA=segA.dir<0,rowDelta=specialPair.geom.rowDelta;
+        var topIdx=topIsA?iA:iB,botIdx=topIsA?iB:iA;
+        var topSeg=topIsA?segA:segB,botSeg=topIsA?segB:segA;
+        var topLeft=topIsA?aLeft:bLeft,topRight=topIsA?aRight:bRight;
+        var botLeft=topIsA?bLeft:aLeft,botRight=topIsA?bRight:aRight;
+        var topBuilt=buildClosestRow(openWidth-compW,topSeg,topLeft,topRight,30);
+        var botBuilt=buildClosestRow(Math.max(0,topBuilt.len+rowDelta),botSeg,botLeft,botRight,60);
+        srs[topIdx]=topBuilt.row;srs[botIdx]=botBuilt.row;
+        tA=(iA===topIdx)?topBuilt.len:botBuilt.len;
+        tB=(iB===topIdx)?topBuilt.len:botBuilt.len;
+        totals[iA]=tA+compW;totals[iB]=tB+compW;
+      }else{
+        var builtA=buildClosestRow(openWidth-compW,segA,aLeft,aRight,1);
+        srs[iA]=builtA.row;tA=builtA.len;totals[iA]=tA+compW;
+        // Сторона B должна попасть максимально точно в УЖЕ достигнутую длину стороны A.
+        var builtB=buildClosestRow(tA,segB,bLeft,bRight,30);
+        srs[iB]=builtB.row;tB=builtB.len;totals[iB]=tB+compW;
+      }
     } else {
       // Нетипичный случай (0, 1 или 3+ простых сегментов) — чаще всего это ровно 1 (Т-тип: один ряд простой,
       // другой — с крыльями вокруг ЛЛУ, excl, обрабатывается отдельно ниже). Торцевой донор на каждом конце
@@ -2174,7 +2340,9 @@ function composeFloor(){
       plainIdx.forEach(function(idx){
         var seg=openSegs[idx];
         setDepthForDir(seg.dir);
-        var srb=buildSideRowWithTorec(openWidth,maxDepth,endFlag(seg.dir,true,true),endFlag(seg.dir,false,true));
+        var rowTarget=openWidth;
+        if(specialPair&&seg.dir>0)rowTarget=Math.max(0,rowTarget+specialPair.geom.rowDelta);
+        var srb=buildSideRowWithTorec(rowTarget,maxDepth,endFlag(seg.dir,true,true),endFlag(seg.dir,false,true));
         srs[idx]={forms:srb.forms,back:srb.back,mx:srb.mx,ysh:srb.ysh,splitAt:-1,gapW:0};
         var t=0;for(var i=0;i<srs[idx].forms.length;i++)t+=srs[idx].forms[i].w-(srs[idx].back[i]||0);
         totals[idx]=t;
@@ -2186,6 +2354,7 @@ function composeFloor(){
     var rowStart=mop.x+mopF.w/2-overall/2;
     // Прямое примыкание (без excl), но с углом хотя бы на одном конце: растёт только со свободного конца,
     // угловой конец жёстко закреплён на реальной координате стыка с вертикальным плечом.
+    var gHorizontalRows={};
     openSegs.forEach(function(seg,idx){
       if(seg.excl)return;
       var ci=cornerInfo[idx];
@@ -2197,9 +2366,6 @@ function composeFloor(){
       var leftFlag=ci.start?false:endFlag(seg.dir,true,true);
       var rightFlag=ci.end?false:endFlag(seg.dir,false,true);
       var gProfileX=isGType?gArmProfile(seg,"x"):null;
-      if(isGType&&seg.segId===gCornerSegId&&gProfileX){
-        if(gProfileX.side<0)rightFlag=END_G_CORNER;else leftFlag=END_G_CORNER;
-      }
       setDepthForRow(seg,"x");
       var xTarget=isGType?gArmTarget(seg,openWidth,"x"):openWidth;
       var rb=isGType?buildGArmRow(seg,xTarget,maxDepth,leftFlag,rightFlag,"x"):buildSideRowWithTorec(openWidth,maxDepth,leftFlag,rightFlag);
@@ -2210,10 +2376,13 @@ function composeFloor(){
       for(var i=0;i<rb.forms.length;i++){
         var f=rb.forms[i],bk=rb.back[i]||0;
         x-=bk;
-        var np={uid:nu(),fid:f.id,kind:"apt",x:x,y:mop.y+torecShiftedY(seg.anchorY,seg.dir,f,(rb.ysh&&rb.ysh[i])||0,rowShiftCap(seg)),rot:0,mx:!!(rb.mx&&rb.mx[i]),my:seg.dir>0,segId:seg.segId,rowAxis:"x",cornerFallback:!!(rb.fallbackCornerIndices&&rb.fallbackCornerIndices.indexOf(i)>=0)};
+        var np={uid:nu(),fid:f.id,kind:"apt",x:x,y:mop.y+torecShiftedY(seg.anchorY,seg.dir,f,(rb.ysh&&rb.ysh[i])||0,rowShiftCap(seg)),rot:0,mx:!!(rb.mx&&rb.mx[i]),my:seg.dir>0,segId:seg.segId,rowAxis:"x",cornerFallback:!!(rb.fallbackCornerIndices&&rb.fallbackCornerIndices.indexOf(i)>=0),gOuterCorner:false};
         if(bk>0)np.pairedWithPrev=true;
         localPlaced.push(np);
         x+=f.w;
+      }
+      if(specialPair&&specialPair.segments.some(function(s){return String(s.segId)===String(seg.segId);})){
+        gHorizontalRows[String(seg.segId)]={seg:seg,min:rowTotal?startAbs:(mop.x+gProfileX.inner),max:rowTotal?(startAbs+rowTotal):(mop.x+gProfileX.inner)};
       }
       totals[idx]=rowTotal;
     });
@@ -2227,6 +2396,11 @@ function composeFloor(){
       var seg2Target=rightCornerAbs!==null?Math.max(0,rightCornerAbs-lluAbsMax):Math.max(0,(rowStart+overall)-lluAbsMax);
       setDepthForDir(dir);
       var leftStartAbs=leftCornerAbs!==null?leftCornerAbs:rowStart;
+      if(specialPair&&dir>0){
+        var rowDelta=specialPair.geom.rowDelta;
+        if(specialPair.side==="left"){leftStartAbs-=rowDelta;seg1Target=Math.max(0,lluAbsMin-leftStartAbs);}
+        else if(specialPair.side==="right")seg2Target=Math.max(0,seg2Target+rowDelta);
+      }
       // Крыло-1 (левое, обход ЛЛУ) — как и координированная пара plainIdx (см. выше), одноразовая случайная
       // сборка buildSideRowWithTorec может недобрать/перебрать цель на её собственный допуск (до 600мм),
       // а перебор дополнительно молча обрезается защитой "не заходить на ЛЛУ" (округление ЕЩЁ хуже, не
@@ -2295,7 +2469,11 @@ function composeFloor(){
       if(seg.excl)return;
       var ci=cornerInfo[idx];
       if(ci.start||ci.end)return;
-      var sr=srs[idx],x0=(pairSharedX0!==null&&(idx===iA||idx===iB))?pairSharedX0:0;
+      var sr=srs[idx],coordinated=pairSharedX0!==null&&(idx===iA||idx===iB),x0=coordinated?pairSharedX0:0;
+      // Если специальный узел стоит слева, противоположные правые края рядов остаются на одной линии,
+      // а разница длин проявляется только в двух корректных точках примыкания к узлу.
+      if(coordinated&&specialPair&&specialPair.side==="left")x0=pairSharedX0+Math.max(0,(overall-compW)-(totals[idx]-compW));
+      if(!coordinated&&specialPair&&specialPair.side==="left"&&seg.dir>0)x0-=specialPair.geom.rowDelta;
       var pr=placeSideRow(sr,x0,seg.anchorY,seg.dir,rowShiftCap(seg));
       var rowSpan=(pairSharedX0!==null&&(idx===iA||idx===iB))?Math.max(0,overall-compW):overall;
       var gapMM=Math.max(0,Math.round(rowSpan-pr.total));
@@ -2419,6 +2597,8 @@ function composeFloor(){
         // формы О-типа часть ширины заходит ПОД ЛЛУ (вырезом) и рукав не расходует.
         var armUsed=isO?(outward<0?f.oax:(f.w-f.oax)):f.w;
         var extTarget=Math.max(0,sideTargetShared-armUsed);
+        var pairOnThisSide=specialPair&&((outward<0&&specialPair.side==="left")||(outward>0&&specialPair.side==="right"));
+        if(pairOnThisSide&&seg.dir>0)extTarget=Math.max(0,extTarget+specialPair.geom.rowDelta);
         if(extTarget>0){
           // Продолжение — обычный растяжимый ряд с торцом на дальнем (наружном) конце; ближний (к уже
           // поставленной квартире) конец без торца — он просто продолжает ряд встык, без зазора. В отличие
@@ -2430,7 +2610,19 @@ function composeFloor(){
           // прав.) краю здания — иначе оба кармана (верхний и нижний) слева от ЛЛУ одновременно ставили бы
           // "+1.5"-форму на левом краю, что и было причиной жалобы пользователя для О-типа.
           var pocketTorecOk=endFlag(seg.dir,outward<0,true);
-          var extRow=outward>0?buildSideRowWithTorec(extTarget,maxDepth,false,pocketTorecOk):buildSideRowWithTorec(extTarget,maxDepth,pocketTorecOk,false);
+          function makePocketExt(){return outward>0?buildSideRowWithTorec(extTarget,maxDepth,false,pocketTorecOk):buildSideRowWithTorec(extTarget,maxDepth,pocketTorecOk,false);}
+          function pocketSpan(row){var total=0;for(var ps=0;ps<row.forms.length;ps++)total+=row.forms[ps].w-(row.back[ps]||0);return total;}
+          var extRow=makePocketExt();
+          // На стороне со спецузлом два карманных ряда должны выйти на одну линию. Ближняя к ЛЛУ
+          // квартира неподвижна, поэтому не сдвигаем готовый ряд, а перебираем его состав и берём ближайший
+          // к цели. Это убирает случайную ступень торца, не ломая точную привязку выреза к углу ЛЛУ.
+          if(pairOnThisSide){
+            var bestPocketDiff=Math.abs(pocketSpan(extRow)-extTarget);
+            for(var pocketTry=1;pocketTry<30&&bestPocketDiff>50;pocketTry++){
+              var pocketCand=makePocketExt(),pocketDiff=Math.abs(pocketSpan(pocketCand)-extTarget);
+              if(pocketDiff<bestPocketDiff){extRow=pocketCand;bestPocketDiff=pocketDiff;}
+            }
+          }
           var ex=outward>0?(fx+f.w):fx;
           if(outward>0){
             for(var i=0;i<extRow.forms.length;i++){
@@ -2475,6 +2667,7 @@ function composeFloor(){
       while(changed){changed=false;for(var bi=0;bi<blocked.length;bi++)if(blocked[bi][0]<=start+1&&blocked[bi][1]>start+1){start=blocked[bi][1];changed=true;}}
       return start;
     }
+    var gVerticalRows={};
     ySegs.forEach(function(seg){
       // Вертикальное плечо (Г-тип) не относится однозначно ни к "1 стороне", ни ко "2 стороне" (те заданы
       // для горизонтальных x-рядов) — фильтр глубины на него сознательно не распространяется (без ограничения).
@@ -2492,29 +2685,204 @@ function composeFloor(){
         // Вертикальное плечо Г-типа строим ряд с учётом окрашенных торцов: на внутреннем углу торец не нужен,
         // внешний конец получает одну торцевую форму, противоположная сторона — обычную 3С.
         // buildSideRow() безусловно ставил торцевые блоки на ОБА конца короткого плеча и часто оставлял его пустым.
-        var yStartEnd=seg.sMin?endFlag(seg.dir,true,true):false;
-        var yFinishEnd=seg.sMax?endFlag(seg.dir,false,true):false;
+        // Вертикальный торец Г-плеча не зависит от specialPair на горизонтальном плече.
+        // Поэтому здесь не вызываем endFlag(): его защита от дублирования узла 4С раньше
+        // ошибочно снимала и второй, вертикальный торец.
+        var inGVerticalNode=!!(gVerticalEndNode&&gVerticalEndNode.segments.some(function(s){return String(s.segId)===String(seg.segId);}));
+        var yStartEnd=seg.sMin?(torecEndAllowed(seg.dir,true)?true:END_C3):false;
+        var yFinishEnd=seg.sMax?(torecEndAllowed(seg.dir,false)?true:END_C3):false;
+        if(isGType&&!inGVerticalNode){
+          if(yStartEnd===true)yStartEnd=END_G_TOREC;else if(yStartEnd===END_C3)yStartEnd=END_G_MATE;
+          if(yFinishEnd===true)yFinishEnd=END_G_TOREC;else if(yFinishEnd===END_C3)yFinishEnd=END_G_MATE;
+        }
+        if(inGVerticalNode){if(gVerticalEndNode.side==="bottom")yFinishEnd=false;else yStartEnd=false;}
         var gProfileY=isGType?gArmProfile(seg,"y"):null;
+        if(isGType&&seg.segId===gCornerYSegId&&gProfileY){
+          if(gProfileY.side<0)yFinishEnd=END_G_CORNER;else yStartEnd=END_G_CORNER;
+        }
         var yInner=isGType?gVerticalStartAfterX(seg,gProfileY):seg.y0;
         var yTarget=isGType?gArmTarget(seg,openWidth,"y",yInner):segLen;
+        if(inGVerticalNode){
+          var gReserve=0;
+          if(gVerticalEndNode.mode==="4C"){
+            var gJoin=seg.dir>0?gVerticalEndNode.geom.topX:gVerticalEndNode.geom.bottomX;
+            gReserve=Math.max(0,gVerticalEndNode.w-gJoin);
+          }else{
+            var gEnd3=seg.dir>0?gVerticalEndNode.right3:gVerticalEndNode.left3;
+            gReserve=gEnd3?gEnd3.w:0;
+          }
+          // Торцевая сборка сама завершает оба ряда. Не оставляем перед ней обязательную
+          // рядовую квартиру: на коротком плече узел может стыковаться прямо к границе МОП.
+          yTarget=Math.max(0,yTarget-gReserve);
+        }
         var yDepth=isGType?null:segDepthLimit(seg,maxDepth);
         if(isGType)setDepthForRow(seg,"y");
         var srY=isGType?buildGArmRow(seg,yTarget,yDepth,yStartEnd,yFinishEnd,"y",yInner):buildSideRowWithTorec(segLen,yDepth,yStartEnd,yFinishEnd);
         var ySpan=gRowSpan(srY);
         var y2=gProfileY?(gProfileY.side<0?(mop.y+yInner-ySpan):(mop.y+yInner)):absY0;
+        var gPlacedRow=[];
         for(var i=0;i<srY.forms.length;i++){
           var fY2=srY.forms[i],bkY=srY.back[i]||0;
           y2-=bkY;
           var shiftY=(srY.ysh&&srY.ysh[i])||0;
           if(isGType){var capShiftY=yRowShiftCap(seg);if(shiftY>capShiftY)shiftY=capShiftY;}
           var xY=mop.x+(seg.dir<0?(seg.anchorX-fY2.d+shiftY):(seg.anchorX-shiftY));
-          var npY={uid:nu(),fid:fY2.id,kind:"apt",x:xY,y:y2,rot:seg.dir<0?3:1,mx:!!(srY.mx&&srY.mx[i]),my:false,segId:seg.segId,rowAxis:"y"};
+          var npY={uid:nu(),fid:fY2.id,kind:"apt",x:xY,y:y2,rot:seg.dir<0?3:1,mx:!!(srY.mx&&srY.mx[i]),my:false,segId:seg.segId,rowAxis:"y",
+            gSecondEnd:srY.gEndTorecIndex===i?"torec":(srY.gEndMateIndex===i?"mate":""),gOuterCorner:srY.gCornerIndex===i};
           if(bkY>0)npY.pairedWithPrev=true;
           localPlaced.push(npY);
+          if(inGVerticalNode)gPlacedRow.push(npY);
           y2+=fY2.w;
         }
+        if(inGVerticalNode)gVerticalRows[String(seg.segId)]={seg:seg,items:gPlacedRow,baseEdge:mop.y+yInner};
       }
     });
+    // Нижний/верхний торец вертикального плеча ставится единым узлом после обоих рядов.
+    // Так одна и та же геометрия применяется к схеме с 4С и к комбинациям из двух 3С.
+    if(gVerticalEndNode){
+      var gLeftRow=null,gRightRow=null;
+      Object.keys(gVerticalRows).forEach(function(k){var row=gVerticalRows[k];if(row.seg.dir<0)gLeftRow=row;else if(row.seg.dir>0)gRightRow=row;});
+      function gRowEdge(row,side){
+        if(!row.items.length)return row.baseEdge;
+        var edge=side==="bottom"?-Infinity:Infinity;
+        for(var i=0;i<row.items.length;i++){var p=row.items[i],d=formDims(p);if(side==="bottom")edge=Math.max(edge,p.y+d.d);else edge=Math.min(edge,p.y);}
+        return edge;
+      }
+      if(gLeftRow&&gRightRow){
+        var leftEdge=gRowEdge(gLeftRow,gVerticalEndNode.side),rightEdge=gRowEdge(gRightRow,gVerticalEndNode.side);
+        if(gVerticalEndNode.mode==="3C3C"){
+          var lf=gVerticalEndNode.left3,rf=gVerticalEndNode.right3;
+          var leftOuter=gVerticalEndNode.side==="bottom"?leftEdge+lf.w:leftEdge-lf.w;
+          var rightOuter=gVerticalEndNode.side==="bottom"?rightEdge+rf.w:rightEdge-rf.w;
+          if(Math.abs(leftOuter-rightOuter)<=UNIVERSAL_END_PAIR.tol*2){
+            var outer=(leftOuter+rightOuter)/2;
+            var leftShift=torecYShift(lf),rightShift=torecYShift(rf);
+            var leftY=gVerticalEndNode.side==="bottom"?outer-lf.w:outer;
+            var rightY=gVerticalEndNode.side==="bottom"?outer-rf.w:outer;
+            localPlaced.push({uid:nu(),fid:lf.id,kind:"apt",x:mop.x+gLeftRow.seg.anchorX-lf.d+leftShift,y:leftY,rot:3,mx:false,my:false,segId:"gVerticalEnd3Left",rowAxis:"y",gVerticalEndNode:true,gVerticalEndMode:"3C3C"});
+            localPlaced.push({uid:nu(),fid:rf.id,kind:"apt",x:mop.x+gRightRow.seg.anchorX-rightShift,y:rightY,rot:1,mx:true,my:false,segId:"gVerticalEnd3Right",rowAxis:"y",gVerticalEndNode:true,gVerticalEndMode:"3C3C"});
+            gVerticalEndNode.placed=true;
+          }
+        }else{
+          var vg=gVerticalEndNode.geom,joinLeft=vg.bottomX,joinRight=vg.topX;
+          var nodeYFromLeft=gVerticalEndNode.side==="bottom"?leftEdge-joinLeft:leftEdge-(gVerticalEndNode.w-joinLeft);
+          var nodeYFromRight=gVerticalEndNode.side==="bottom"?rightEdge-joinRight:rightEdge-(gVerticalEndNode.w-joinRight);
+          if(Math.abs(nodeYFromLeft-nodeYFromRight)<=UNIVERSAL_END_PAIR.tol*2){
+            var nodeY=(nodeYFromLeft+nodeYFromRight)/2,pairFour=gVerticalEndNode.four,pairRight=gVerticalEndNode.rightCut,pairLeft=gVerticalEndNode.leftCut;
+            var crossD=pairFour.d,leftOffset=gVerticalEndNode.depth.top+UNIVERSAL_END_PAIR.corridor;
+            var nodeXFromRight=mop.x+gRightRow.seg.anchorX-crossD+pairRight.d;
+            var nodeXFromLeft=mop.x+gLeftRow.seg.anchorX-crossD+leftOffset;
+            var nodeX=(nodeXFromRight+nodeXFromLeft)/2;
+            function pushRotatedEnd(f,u,v,mx,my,role){
+              if(gVerticalEndNode.side==="bottom")localPlaced.push({uid:nu(),fid:f.id,kind:"apt",x:nodeX+crossD-v-f.d,y:nodeY+u,rot:1,mx:mx,my:my,segId:role,rowAxis:"y",gVerticalEndNode:true,gVerticalEndMode:"4C"});
+              else localPlaced.push({uid:nu(),fid:f.id,kind:"apt",x:nodeX+v,y:nodeY+gVerticalEndNode.w-u-f.w,rot:3,mx:mx,my:my,segId:role,rowAxis:"y",gVerticalEndNode:true,gVerticalEndMode:"4C"});
+            }
+            pushRotatedEnd(pairFour,vg.fourX,0,false,false,"gVerticalEnd4C");
+            pushRotatedEnd(pairRight,vg.topX,0,vg.topMx,vg.topMy,"gVerticalEndRightCut");
+            pushRotatedEnd(pairLeft,vg.bottomX,leftOffset,vg.bottomMx,vg.bottomMy,"gVerticalEndLeftCut");
+            gVerticalEndNode.placed=true;
+          }
+        }
+      }
+    }
+    // Ставим две формы как один неразрывный торцевой узел. Сначала сверяем фактические края двух
+    // рядов. Небольшую ступень до 0.5м выравниваем; при большем расхождении узел не вставляем,
+    // чтобы не создавать скрытый разрыв/нахлёст. По глубине допустимы ровно 7.5+1.5+7.5, 7.5+1.5+7.7 и 7.7+1.5+7.7.
+    if(specialPair){
+      var pairFour=fA(UNIVERSAL_END_PAIR.fourId),pairTopCut=specialPair.topPartner,pairBottomCut=specialPair.bottomPartner,segKeys={};
+      specialPair.segments.forEach(function(s){segKeys[String(s.segId)]=1;});
+      var rows={};
+      Object.keys(gHorizontalRows).forEach(function(k){var gr=gHorizontalRows[k];rows[k]={items:[],min:gr.min,max:gr.max,seg:gr.seg};});
+      for(var spi=0;spi<localPlaced.length;spi++){
+        var spp=localPlaced[spi];
+        if(spp.kind!=="apt"||spp.rowAxis!=="x"||!segKeys[String(spp.segId)])continue;
+        var spf=fA(spp.fid);if(!spf)continue;
+        var rk=String(spp.segId),rb=rows[rk]||(rows[rk]={items:[],min:Infinity,max:-Infinity,seg:null});
+        if(!rb.seg)for(var rs=0;rs<specialPair.segments.length;rs++)if(String(specialPair.segments[rs].segId)===rk){rb.seg=specialPair.segments[rs];break;}
+        rb.items.push(spp);rb.min=Math.min(rb.min,spp.x);rb.max=Math.max(rb.max,spp.x+spf.w);
+      }
+      var rowList=Object.keys(rows).map(function(k){return rows[k];}).filter(function(r){return !!r.seg;});
+      if(pairFour&&pairTopCut&&pairBottomCut&&rowList.length>=2){
+        var topRow=null,botRow=null;
+        for(var rli=0;rli<rowList.length;rli++){if(rowList[rli].seg&&rowList[rli].seg.dir<0)topRow=rowList[rli];if(rowList[rli].seg&&rowList[rli].seg.dir>0)botRow=rowList[rli];}
+        if(topRow&&botRow){
+          var topEdge=specialPair.side==="left"?topRow.min:topRow.max;
+          var botEdge=specialPair.side==="left"?botRow.min:botRow.max;
+          var topJoin=specialPair.side==="left"?(specialPair.w-specialPair.geom.topX):specialPair.geom.topX;
+          var botJoin=specialPair.side==="left"?(specialPair.w-specialPair.geom.bottomX):specialPair.geom.bottomX;
+          var nodeFromTop=topEdge-topJoin;
+          var nodeFromBot=botEdge-botJoin;
+          var nodeDelta=Math.abs(nodeFromTop-nodeFromBot);
+          function extendExteriorRow(row,gap){
+            if(gap<=UNIVERSAL_END_PAIR.tol)return true;
+            var allowDepth=row.seg.dir>0?depthBot:depthTop,byW={};
+            APARTMENTS.forEach(function(a){
+              var ar=getAreaRange(a.type),bd=baseDepthMM(a);
+              if(typeAllowed(a.type)&&!isTorec(a)&&!getPairInfo(a)&&!isOType(a)&&!isUniversalEndPairForm(a)&&a.area>=ar[0]&&a.area<=ar[1]&&(!allowDepth||!allowDepth.length||allowDepth.indexOf(bd)>=0)){
+                var old=byW[a.w];if(!old||a.area>old.area)byW[a.w]=a;
+              }
+            });
+            var pool=Object.keys(byW).map(function(k){return byW[k];}),combo=[],bestDiff=gap;
+            function seek(start,left,sum,stack){
+              var d=Math.abs(gap-sum);if(sum>0&&d<bestDiff){bestDiff=d;combo=stack.slice();}
+              if(left===0||sum>gap+UNIVERSAL_END_PAIR.tol||bestDiff<=50)return;
+              for(var ci=start;ci<pool.length;ci++){stack.push(pool[ci]);seek(ci,left-1,sum+pool[ci].w,stack);stack.pop();if(bestDiff<=50)return;}
+            }
+            seek(0,4,0,[]);
+            if(bestDiff>UNIVERSAL_END_PAIR.tol)return false;
+            var total=0;for(var ci=0;ci<combo.length;ci++)total+=combo[ci].w;
+            var x=specialPair.side==="left"?row.min-total:row.max;
+            for(var ci=0;ci<combo.length;ci++){
+              var af=combo[ci],np={uid:nu(),fid:af.id,kind:"apt",x:x,y:mop.y+row.seg.anchorY,rot:0,mx:false,my:row.seg.dir>0,segId:row.seg.segId,rowAxis:"x"};
+              localPlaced.push(np);row.items.push(np);x+=af.w;
+            }
+            if(specialPair.side==="left")row.min-=total;else row.max+=total;
+            return true;
+          }
+          if(isGType&&nodeDelta>UNIVERSAL_END_PAIR.tol){
+            if(specialPair.side==="right"){
+              if(nodeFromTop>nodeFromBot)extendExteriorRow(botRow,nodeFromTop-nodeFromBot);else extendExteriorRow(topRow,nodeFromBot-nodeFromTop);
+            }else{
+              if(nodeFromTop<nodeFromBot)extendExteriorRow(botRow,nodeFromBot-nodeFromTop);else extendExteriorRow(topRow,nodeFromTop-nodeFromBot);
+            }
+            topEdge=specialPair.side==="left"?topRow.min:topRow.max;
+            botEdge=specialPair.side==="left"?botRow.min:botRow.max;
+            nodeFromTop=topEdge-topJoin;
+            nodeFromBot=botEdge-botJoin;
+            nodeDelta=Math.abs(nodeFromTop-nodeFromBot);
+          }
+          if(nodeDelta<=UNIVERSAL_END_PAIR.tol){
+            var nodeLeft=(nodeFromTop+nodeFromBot)/2;
+            var desiredTop=nodeLeft+topJoin;
+            var desiredBot=nodeLeft+botJoin;
+            var dxTop=desiredTop-topEdge,dxBot=desiredBot-botEdge;
+            for(var tri=0;tri<topRow.items.length;tri++)topRow.items[tri].x+=dxTop;
+            for(var bri=0;bri<botRow.items.length;bri++)botRow.items[bri].x+=dxBot;
+          var topSeg=topRow.seg;
+          if(topSeg){
+            // Исходная форма из Revit имеет прямой ПРАВЫЙ торец. Для левого края зеркалим весь узел по X.
+            var nodeTop=mop.y+topSeg.anchorY-specialPair.depth.top,mirror=specialPair.side==="left";
+            var fourX=mirror?(specialPair.w-specialPair.geom.fourX-pairFour.w):specialPair.geom.fourX;
+            var topCutX=mirror?(specialPair.w-specialPair.geom.topX-pairTopCut.w):specialPair.geom.topX;
+            var bottomCutX=mirror?(specialPair.w-specialPair.geom.bottomX-pairBottomCut.w):specialPair.geom.bottomX;
+            var bottomCutY=specialPair.depth.top+UNIVERSAL_END_PAIR.corridor;
+            localPlaced.push({uid:nu(),fid:pairFour.id,kind:"apt",x:nodeLeft+fourX,y:nodeTop,rot:0,mx:mirror,my:false,segId:"universalEnd4C",rowAxis:"x",specialEndNode:true});
+            localPlaced.push({uid:nu(),fid:pairTopCut.id,kind:"apt",x:nodeLeft+topCutX,y:nodeTop,rot:0,mx:mirror?!specialPair.geom.topMx:specialPair.geom.topMx,my:specialPair.geom.topMy,segId:"universalEndTopCut",rowAxis:"x",specialEndNode:true});
+            localPlaced.push({uid:nu(),fid:pairBottomCut.id,kind:"apt",x:nodeLeft+bottomCutX,y:nodeTop+bottomCutY,rot:0,mx:mirror?!specialPair.geom.bottomMx:specialPair.geom.bottomMx,my:specialPair.geom.bottomMy,segId:"universalEndBottomCut",rowAxis:"x",specialEndNode:true});
+            specialPair.placed=true;
+          }
+          }
+        }
+      }
+    }
+    // Итоговый X-габарит считаем по фактической геометрии, т.к. торцевой узел стоит за пределами
+    // исходного контура МОП. Это же значение идёт в сводку длины этажа.
+    var factXMin=Infinity,factXMax=-Infinity;
+    for(var fxi=0;fxi<localPlaced.length;fxi++){
+      var fxp=localPlaced[fxi],fxf=fxp.kind==="apt"?fA(fxp.fid):fM(fxp.fid);if(!fxf)continue;
+      var fxd=formDims(fxp);factXMin=Math.min(factXMin,fxp.x);factXMax=Math.max(factXMax,fxp.x+fxd.w);
+    }
+    if(factXMax>factXMin)overall=Math.max(overall,factXMax-factXMin);
     var totalArea=0;for(var i=0;i<localPlaced.length;i++){if(localPlaced[i].kind==="apt"){var af=fA(localPlaced[i].fid);if(af)totalArea+=af.area;}}
     // О-тип (и любой МОП без обычных открытых рядов, только фикс.карманы) — totals[] всегда пуст,
     // т.к. рост идёт через fixedSegs/extendPockets, а не через openSegs. Считаем факт.длину по
@@ -2531,28 +2899,39 @@ function composeFloor(){
       }
       var spanX=(xMax>xMin)?(xMax-xMin):mopF.w;
       overall=spanX;
-      return{placedArr:localPlaced,totalArea:totalArea,overall:spanX,achievedTop:spanX,achievedBot:spanX,requestedWidth:openWidth,extendedPockets:extendPockets,frontGapMM:maxFrontGap,frontGapViolation:maxFrontGap>1000};
+      var gEndNodeOk=!!(gVerticalEndNode&&gVerticalEndNode.placed);
+      var gCornerOk=localPlaced.some(function(p){var f=p.kind==="apt"?fA(p.fid):null;return p.gOuterCorner&&f&&(f.type==="3С"||f.type==="4С")&&isTorec(f);});
+      return{placedArr:localPlaced,totalArea:totalArea,overall:spanX,achievedTop:spanX,achievedBot:spanX,requestedWidth:requestedOpenWidth,extendedPockets:extendPockets,frontGapMM:maxFrontGap,frontGapViolation:maxFrontGap>1000,specialPairRequired:!!specialPair,specialPairPlaced:!!(specialPair&&specialPair.placed),gRulesRequired:isGType,gSecondEndValid:gEndNodeOk,gOuterCornerValid:gCornerOk,gVerticalEndMode:gVerticalEndNode&&gVerticalEndNode.placed?gVerticalEndNode.mode:""};
     }
-    return{placedArr:localPlaced,totalArea:totalArea,overall:overall,achievedTop:totals[0]||0,achievedBot:totals[1]||0,requestedWidth:openWidth,extendedPockets:extendPockets,frontGapMM:maxFrontGap,frontGapViolation:maxFrontGap>1000};
+    var pairExtra=specialPair&&specialPair.placed?specialPair.w:0;
+    var gEndNodeOk=!!(gVerticalEndNode&&gVerticalEndNode.placed);
+    var gCornerOk=localPlaced.some(function(p){var f=p.kind==="apt"?fA(p.fid):null;return p.gOuterCorner&&f&&(f.type==="3С"||f.type==="4С")&&isTorec(f);});
+    return{placedArr:localPlaced,totalArea:totalArea,overall:overall,achievedTop:(totals[0]||0)+pairExtra,achievedBot:(totals[1]||0)+pairExtra,requestedWidth:requestedOpenWidth,extendedPockets:extendPockets,frontGapMM:maxFrontGap,frontGapViolation:maxFrontGap>1000,specialPairRequired:!!specialPair,specialPairPlaced:!!(specialPair&&specialPair.placed),gRulesRequired:isGType,gSecondEndValid:gEndNodeOk,gOuterCornerValid:gCornerOk,gVerticalEndMode:gVerticalEndNode&&gVerticalEndNode.placed?gVerticalEndNode.mode:""};
   }
 
   var result;
   if(areaMode){
     function inRange(a){return a>=constraints.areaMin&&a<=constraints.areaMax;}
     function distToRange(a){if(a<constraints.areaMin)return constraints.areaMin-a;if(a>constraints.areaMax)return a-constraints.areaMax;return 0;}
+    function areaCandidateReady(r){return !!(r&&(!r.specialPairRequired||r.specialPairPlaced)&&(!r.gRulesRequired||(r.gSecondEndValid&&r.gOuterCornerValid)));}
     var AREA_SEARCH_MAX_LEN=areaSearchMaxWidth;
-    var best=build(mopF.w,false),bestInRange=inRange(best.totalArea)?best:null,lastTw=mopF.w,stallCount=0,prevArea=best.totalArea,upperTw=null;
+    var areaSearchMinWidth=isGType?Math.min(mopF.w,6000):mopF.w;
+    var firstAreaCandidate=build(areaSearchMinWidth,false),best=null,bestInRange=null,lastTw=areaSearchMinWidth,stallCount=0,prevArea=-Infinity,upperTw=null;
     function rememberAreaCandidate(r){
-      if(!r)return;
-      if(distToRange(r.totalArea)<distToRange(best.totalArea))best=r;
+      if(!areaCandidateReady(r))return;
+      if(!best||distToRange(r.totalArea)<distToRange(best.totalArea))best=r;
       if(inRange(r.totalArea)&&(!bestInRange||r.totalArea>bestInRange.totalArea))bestInRange=r;
     }
+    rememberAreaCandidate(firstAreaCandidate);
+    for(var readyRetry=0;readyRetry<(isGType?40:8)&&!best;readyRetry++)rememberAreaCandidate(build(areaSearchMinWidth,false));
+    if(!best)best=firstAreaCandidate;
+    prevArea=best.totalArea;
     // At the natural width, try several mixes if the first layout is already too large.
     if(best.totalArea>constraints.areaMax){
-      for(var initialRetry=0;initialRetry<12&&!bestInRange;initialRetry++)rememberAreaCandidate(build(mopF.w,false));
+      for(var initialRetry=0;initialRetry<12&&!bestInRange;initialRetry++)rememberAreaCandidate(build(areaSearchMinWidth,false));
     }
     // Continue after first entering the band; the old loop stopped at the minimum edge and only sampled nearby.
-    for(var tw=mopF.w+1000;tw<=AREA_SEARCH_MAX_LEN;tw+=1000){
+    for(var tw=areaSearchMinWidth+1000;tw<=AREA_SEARCH_MAX_LEN;tw+=1000){
       lastTw=tw;
       var bestAtWidth=-Infinity;
       for(var widthRetry=0;widthRetry<2;widthRetry++){
@@ -2567,7 +2946,7 @@ function composeFloor(){
       if(stallCount>=10)break;
     }
     // Refine the last 1 m before the upper-bound crossing and keep the largest in-range result.
-    var refineHi=upperTw||lastTw,refineLo=Math.max(mopF.w,refineHi-1000);
+    var refineHi=upperTw||lastTw,refineLo=Math.max(areaSearchMinWidth,refineHi-1000);
     for(var tw2=refineLo;tw2<=refineHi;tw2+=100){
       for(var retry=0;retry<3;retry++)rememberAreaCandidate(build(tw2,true));
     }
@@ -2585,7 +2964,7 @@ function composeFloor(){
     try{
       generation++;
       var target=seedLength;
-      if(areaMode)target=Math.min(areaSearchMaxWidth,Math.max(mopF.w,seedLength+areaOffsets[(generation-1)%areaOffsets.length]));
+      if(areaMode)target=Math.min(areaSearchMaxWidth,Math.max(isGType?Math.min(mopF.w,6000):mopF.w,seedLength+areaOffsets[(generation-1)%areaOffsets.length]));
       return build(target,seedExtended);
     }finally{ACTIVE_TYPES=null;CURRENT_DEPTH_SET=null;PROFILE_ACTIVE=false;CURRENT_MOP_TYPE=null;}
   };
@@ -3055,8 +3434,11 @@ function catalogScore(src,c){
   var srcPair=revitPairKey(src),catPair=catalogPairKey(c);
   // В модели эти две торцевые формы имеют старые рабочие имена (6.8 и без A1/A2),
   // а в опубликованном каталоге — утвержденные обозначения 6.7_A2 и 3.3_A1.
-  var catalogAlias=(String(src.id)==="2390608"&&normAptName(c.name)===normAptName("3С_7.5+1.5х6.7_A2"))||
-    (String(src.id)==="2391412"&&normAptName(c.name)===normAptName("3С_7.5+1.5х3.3 (+2.3)_А1"));
+  var sid=String(src.id),cn=normAptName(c.name);
+  var catalogAlias=(sid==="2390608"&&cn===normAptName("3С_7.5+1.5х6.7_A2"))||
+    (sid==="2391412"&&cn===normAptName("3С_7.5+1.5х3.3 (+2.3)_А1"))||
+    ((sid==="2650529"||sid==="2650614")&&cn===normAptName("1К/2С_7.5х6.0 _1"))||
+    ((sid==="2650718"||sid==="2650794")&&cn===normAptName("1К/2С_7.5х6.0 _2"));
   var exactName=normAptName(src.name)===normAptName(c.name)||catalogAlias;
   // Геометрия стыка — обязательное условие, а не мягкий бонус: вырез 2.3 нельзя
   // заменять обычной квартирой, выступом или вырезом 2.7. То же правило действует
@@ -3088,7 +3470,10 @@ function catalogPlanImage(a){
   if(/^(https?:)?\/\//i.test(path))return path;
   path=path.replace(/^\/+/,"").replace(/^(catalog\/)+/,"catalog/");
   if(!path&&a&&a.name)path="catalog/apt - План этажа - "+String(a.name).replace(/\s+_/g,"_").replace(/\s+/g," ").replace(/\./g,"-").replace(/\//g,"-")+"_Ф2.png";
-  return new URL(path,location.origin+"/").href;
+  // document.baseURI одинаково корректно разрешает каталог на GitHub Pages и
+  // внутри настольного Electron-приложения (file://). location.origin для file://
+  // равен "null", из-за чего локальные изображения раньше не открывались.
+  return new URL(path,document.baseURI).href;
 }
 function renderCatalogCloud(src,sx,sy){
   var cloud=document.getElementById("catalog-cloud");if(!cloud)return;
@@ -4661,60 +5046,8 @@ window.getMetaMassingPayload=function(){
 </script>
 <script>
 // Автоподбор: собираем независимые кандидаты, а рабочую геометрию обновляем только после выбора.
-var LAYOUT_VARIANTS=[],LAYOUT_KEYS={},LAYOUT_MAKER=null,LAYOUT_FIT=null,LAYOUT_SEARCH_TOKEN=0,LAYOUT_ATTEMPTS=0,LAYOUT_SEARCH_RUNNING=false,LAYOUT_TARGET_AVERAGE=0,LAYOUT_PROFILE_TARGET=null,LAYOUT_TABLE_VISIBLE=false;
+var LAYOUT_VARIANTS=[],LAYOUT_KEYS={},LAYOUT_MAKER=null,LAYOUT_FIT=null,LAYOUT_SEARCH_TOKEN=0,LAYOUT_ATTEMPTS=0,LAYOUT_SEARCH_RUNNING=false,LAYOUT_TARGET_AVERAGE=0;
 function layoutNumber(v,d){return (Number(v)||0).toFixed(d===undefined?1:d);}
-// The user's slider values are targets by apartment COUNT, not by floor area.
-// Selected types are normalized to 100%; disallowed types have target 0%.
-function layoutProfileTarget(){
-  var all=["1С","1К/2С","3С","4С"],active=constraints.profileTypes&&constraints.profileTypes.length?constraints.profileTypes.slice():all.slice();
-  var total=active.reduce(function(sum,t){return sum+Math.max(0,Number(profile[t])||0);},0);
-  var out={};all.forEach(function(t){out[t]=active.indexOf(t)<0?0:(total>0?100*Math.max(0,Number(profile[t])||0)/total:100/active.length);});
-  return out;
-}
-function layoutProfileDeviation(stats){
-  var targets=LAYOUT_PROFILE_TARGET||layoutProfileTarget(),sum=0,max=0,out=0;
-  ["1С","1К/2С","3С","4С"].forEach(function(t){
-    var actual=stats.apartments?100*((stats.types[t]&&stats.types[t].count)||0)/stats.apartments:0;
-    var d=Math.abs(actual-(targets[t]||0));sum+=d;max=Math.max(max,d);
-    if(d>PROFILE_TOL_PP+0.000001)out++;
-  });
-  return {total:sum,max:max,outside:out};
-}
-function layoutSortedOptions(){
-  var sort=document.getElementById("layoutSort").value;
-  return LAYOUT_VARIANTS.slice().sort(function(a,b){
-    if(sort==="profile")return a.deviation.total-b.deviation.total||a.deviation.max-b.deviation.max||b.stats.sale-a.stats.sale||a.id-b.id;
-    if(sort==="average"&&LAYOUT_TARGET_AVERAGE>0)return Math.abs(a.stats.average-LAYOUT_TARGET_AVERAGE)-Math.abs(b.stats.average-LAYOUT_TARGET_AVERAGE)||b.stats.sale-a.stats.sale||a.stats.gross-b.stats.gross;
-    return sort==="gross"?(a.stats.gross-b.stats.gross||b.stats.sale-a.stats.sale):(b.stats.sale-a.stats.sale||a.stats.gross-b.stats.gross);
-  });
-}
-function layoutMopLabel(v){
-  var m=(v.result.placedArr||[]).find(function(p){return p.kind==="mop";});
-  var f=m?fM(m.fid):null;return f?(String(f.mopType||"")+" · "+String(f.name||"")):"—";
-}
-function renderLayoutTable(items){
-  var types=["1С","1К/2С","3С","4С"],html="";
-  items.forEach(function(v){
-    var m=v.stats,b=m.geo.bounds,d=v.deviation;
-    html+='<tr><td>№'+v.id+'</td><td>'+escHtml(layoutMopLabel(v))+'</td><td>'+layoutNumber(b.width)+' × '+layoutNumber(b.depth)+'</td>';
-    html+='<td>'+layoutNumber(m.sale)+'</td><td>'+layoutNumber(m.construction)+'</td><td>'+layoutNumber(m.kepPrelim,3)+'</td><td>'+m.apartments+'</td><td>'+layoutNumber(m.average)+'</td>';
-    types.forEach(function(t){var count=(m.types[t]&&m.types[t].count)||0;html+='<td>'+layoutNumber(m.apartments?100*count/m.apartments:0,1)+'</td>';});
-    html+='<td class="layout-profile-diff">'+layoutNumber(d.total,1)+'</td><td>'+layoutNumber(d.max,1)+'</td><td class="'+(d.outside?"layout-profile-out":"")+'">'+d.outside+'</td>';
-    html+='<td><button type="button" data-layout-table-choice="'+v.id+'">Открыть</button></td></tr>';
-  });
-  document.getElementById("layoutTableBody").innerHTML=html||'<tr><td colspan="16">Пока нет найденных вариантов</td></tr>';
-  document.querySelectorAll("#layoutTableBody [data-layout-table-choice]").forEach(function(button){
-    button.onclick=function(){selectLayoutOption(+this.getAttribute("data-layout-table-choice"));};
-  });
-}
-function setLayoutResultsView(table){
-  LAYOUT_TABLE_VISIBLE=!!table;
-  document.getElementById("layoutTiles").hidden=LAYOUT_TABLE_VISIBLE;
-  document.getElementById("layoutTableWrap").hidden=!LAYOUT_TABLE_VISIBLE;
-  document.getElementById("layoutTableToggle").setAttribute("aria-pressed",String(LAYOUT_TABLE_VISIBLE));
-  document.getElementById("layoutTableToggle").textContent=LAYOUT_TABLE_VISIBLE?"Карточки вариантов":"Таблица вариантов";
-  document.getElementById("layoutScroll").scrollTop=0;
-}
 function layoutGeometry(items){
   var all=[],minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
   for(var i=0;i<items.length;i++){
@@ -4775,10 +5108,11 @@ function layoutImage(metrics){
 }
 function addLayoutOption(result){
   if(!result||!result.placedArr||!result.placedArr.length)return;
+  if(result.specialPairRequired&&!result.specialPairPlaced)return;
+  if(result.gRulesRequired&&(!result.gSecondEndValid||!result.gOuterCornerValid))return;
   if(result.frontGapViolation)return;
   var stats=layoutMetrics(result);if(!stats||!stats.apartments)return;
   if(META_SECTION_CONTEXT){var gb=stats.geo.bounds,limX=Number(META_SECTION_CONTEXT.maxWidth_m)||0,limY=Number(META_SECTION_CONTEXT.maxDepth_m)||0,tol=Number(META_SECTION_CONTEXT.tolerance_m)||1;if((limX>0&&gb.width>limX+tol)||(limY>0&&gb.depth>limY+tol))return;}
-  if(stats.sale<Number(constraints.areaMin)-0.01||stats.sale>Number(constraints.areaMax)+0.01)return;
   if(constraints.profileTypes&&constraints.profileTypes.length){
     for(var i=0;i<result.placedArr.length;i++){
       var p=result.placedArr[i],f=fF(p);
@@ -4786,18 +5120,24 @@ function addLayoutOption(result){
     }
   }
   var key=result.placedArr.map(function(p){return [p.kind,p.fid,Math.round(p.x/10),Math.round(p.y/10),p.rot||0,p.mx?1:0,p.my?1:0].join(":");}).sort().join("|");
+  if(stats.sale<Number(constraints.areaMin)-0.01||stats.sale>Number(constraints.areaMax)+0.01)return;
   if(LAYOUT_KEYS[key])return;
   LAYOUT_KEYS[key]=true;
   var id=LAYOUT_VARIANTS.length+1;
-  LAYOUT_VARIANTS.push({id:id,result:result,stats:stats,fit:LAYOUT_FIT(result),image:layoutImage(stats),deviation:layoutProfileDeviation(stats)});
+  LAYOUT_VARIANTS.push({id:id,result:result,stats:stats,fit:LAYOUT_FIT(result),image:layoutImage(stats)});
 }
 function renderLayoutOptions(){
-  var items=layoutSortedOptions();
+  var sort=document.getElementById("layoutSort").value;
+  var items=LAYOUT_VARIANTS.slice().sort(function(a,b){
+    if(sort==="average"&&LAYOUT_TARGET_AVERAGE>0)return Math.abs(a.stats.average-LAYOUT_TARGET_AVERAGE)-Math.abs(b.stats.average-LAYOUT_TARGET_AVERAGE)||b.stats.sale-a.stats.sale||a.stats.gross-b.stats.gross;
+    return sort==="gross"?(a.stats.gross-b.stats.gross||b.stats.sale-a.stats.sale):(b.stats.sale-a.stats.sale||a.stats.gross-b.stats.gross);
+  });
   document.getElementById("layoutCount").textContent="Найдено "+items.length+" разных компоновок · "+LAYOUT_ATTEMPTS+" попыток поиска";
   var html="";
   for(var i=0;i<items.length;i++){
-    var v=items[i],m=v.stats,b=m.geo.bounds;
-    html+='<article class="layout-card"><div class="layout-card-head"><span>Вариант №'+v.id+'</span><span class="layout-small">S квартир '+layoutNumber(m.sale)+' м²</span></div>';
+    var v=items[i],m=v.stats,b=m.geo.bounds,specialEndForms=v.result.placedArr.filter(function(p){return p.specialEndNode;}).map(function(p){return fA(p.fid);}).filter(Boolean),specialEndCount=specialEndForms.length;
+    var specialEndPartners=specialEndForms.filter(function(f){return f.id!==UNIVERSAL_END_PAIR.fourId;});
+    html+='<article class="layout-card" data-special-end-node="'+specialEndCount+'" data-g-vertical-end="'+escHtml(v.result.gVerticalEndMode||"")+'"><div class="layout-card-head"><span>Вариант №'+v.id+'</span><span class="layout-small">S квартир '+layoutNumber(m.sale)+' м²</span></div>';
     html+='<img alt="Схема этажа — вариант '+v.id+'" src="'+v.image+'">';
     html+='<div class="layout-card-body"><div class="layout-metrics">';
     html+='<span>Габарит: длина (X)</span><strong>'+layoutNumber(b.width)+' м</strong>';
@@ -4808,10 +5148,7 @@ function renderLayoutOptions(){
     html+='<span title="'+(m.geo.isGType?'S строительная = площадь пятна Г-секции − шахты лифтов':'S строительная = габарит X × Y − шахты лифтов')+'">'+(m.geo.isGType?'Строительная площадь / этаж (пятно − шахты)':'Строительная площадь / этаж (габарит − шахты)')+'</span><strong>'+layoutNumber(m.construction)+' м²</strong>';
     html+='<span title="S квартир / (площадь здания по контуру − шахты лифтов)">КЭП предварительный</span><strong>'+layoutNumber(m.kepPrelim,3)+'</strong>';
     html+='<span>Количество квартир / этаж</span><strong>'+m.apartments+'</strong>';
-    html+='<span>Средняя площадь квартиры</span><strong>'+layoutNumber(m.average)+' м²'+(LAYOUT_TARGET_AVERAGE>0?' · цель '+layoutNumber(LAYOUT_TARGET_AVERAGE):'')+'</strong>';
-    html+='<span>Отклонение от профиля, сумма</span><strong>'+layoutNumber(v.deviation.total,1)+' п.п.</strong>';
-    html+='<span>Максимальное отклонение типа</span><strong>'+layoutNumber(v.deviation.max,1)+' п.п.</strong>';
-    html+='<span>Типов вне допуска ±'+PROFILE_TOL_PP+' п.п.</span><strong>'+v.deviation.outside+'</strong></div>';
+    html+='<span>Средняя площадь квартиры</span><strong>'+layoutNumber(m.average)+' м²'+(LAYOUT_TARGET_AVERAGE>0?' · цель '+layoutNumber(LAYOUT_TARGET_AVERAGE):'')+'</strong></div>';
     html+='<table class="layout-types"><thead><tr><th>Тип квартир</th><th>Площадь, от–до</th><th>Доля</th></tr></thead><tbody>';
     var order=["1С","1К/2С","3С","4С"];
     Object.keys(m.types).forEach(function(t){if(order.indexOf(t)<0)order.push(t);});
@@ -4819,10 +5156,11 @@ function renderLayoutOptions(){
       html+='<tr><td>'+escHtml(t)+'</td><td>'+layoutNumber(d.min)+'–'+layoutNumber(d.max)+' м²</td><td>'+layoutNumber(d.count/m.apartments*100,0)+'% ('+d.count+')</td></tr>';
     }
     html+='</tbody></table>';
+    if(specialEndCount===3&&specialEndPartners.length===2)html+='<div class="layout-small" style="color:#1768d4;margin:6px 0">Торцевой узел: '+escHtml(specialEndPartners[0].type)+' −2,7 + 4С + '+escHtml(specialEndPartners[1].type)+' −2,7.</div>';
+    if(v.result.gVerticalEndMode)html+='<div class="layout-small" style="color:#1768d4;margin:6px 0">Нижний торец Г-типа: '+(v.result.gVerticalEndMode==="4C"?'4С + две квартиры с вырезом −2,7':'комбинация двух торцевых 3С')+'.</div>';
     if(v.result.placedArr.some(function(p){return p.cornerFallback;}))html+='<div class="layout-small" style="color:#9a5b00;margin:6px 0">Во внешнем углу выбран каталожный модуль с отступлением от заданных параметров.</div>';
     html+='<button class="layout-choose" type="button" data-choice="'+v.id+'">Выбрать этот вариант</button></div></article>';
   }
-  renderLayoutTable(items);
   document.getElementById("layoutTiles").innerHTML=html||'<p class="layout-small" role="status" style="padding:22px;text-align:center">'+(LAYOUT_SEARCH_RUNNING?'Подбираю варианты по заданным ограничениям…':'Совпадающих планировок не найдено. Проверьте диапазон площади, габариты секции и выбранный тип МОП.')+'</p>';
   document.querySelectorAll("#layoutTiles [data-choice]").forEach(function(button){
     button.onclick=function(){selectLayoutOption(+this.getAttribute("data-choice"));};
@@ -4869,8 +5207,7 @@ function searchLayoutOptions(quantity){
 }
 function openLayoutVariants(seed,maker,fit){
   LAYOUT_SEARCH_TOKEN++;LAYOUT_VARIANTS=[];LAYOUT_KEYS={};LAYOUT_ATTEMPTS=1;LAYOUT_SEARCH_RUNNING=true;
-  LAYOUT_MAKER=maker;LAYOUT_FIT=fit;LAYOUT_PROFILE_TARGET=layoutProfileTarget();
-  setLayoutResultsView(false);
+  LAYOUT_MAKER=maker;LAYOUT_FIT=fit;
   document.getElementById("layoutSort").value=LAYOUT_TARGET_AVERAGE>0?"average":"sale";
   document.getElementById("layoutScroll").scrollTop=0;
   document.getElementById("layoutChooser").classList.add("open");
@@ -4879,7 +5216,6 @@ function openLayoutVariants(seed,maker,fit){
   searchLayoutOptions(60);
 }
 document.getElementById("layoutSort").onchange=renderLayoutOptions;
-document.getElementById("layoutTableToggle").onclick=function(){setLayoutResultsView(!LAYOUT_TABLE_VISIBLE);};
 document.getElementById("layoutClose").onclick=closeLayoutOptions;
 document.getElementById("layoutMore").onclick=function(){searchLayoutOptions(60);};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("layoutChooser").classList.contains("open"))closeLayoutOptions();});
