@@ -1,0 +1,41 @@
+{
+  "disciplines": [
+    {"id":"architecture","name":"Архитектура"},
+    {"id":"structures","name":"Конструктив"},
+    {"id":"site-plan","name":"Генплан"},
+    {"id":"urban-planning","name":"Градостроительство"},
+    {"id":"hvac","name":"Отопление и вентиляция","short":"ОВ"},
+    {"id":"water","name":"Водоснабжение и канализация","short":"ВК"},
+    {"id":"electrical","name":"Электроснабжение и освещение","short":"ЭОМ"},
+    {"id":"design","name":"Дизайн"},
+    {"id":"fire","name":"Пожарная безопасность","short":"ПБ"}
+  ],
+  "toolTitles": {
+    "apartment-catalog":"Каталог квартир",
+    "floor-configurator":"Конфигуратор этажа",
+    "meta-massing":"МЕТА МАССИНГ",
+    "above-ground-parking":"Мета Паркинг",
+    "parking-comparison":"META • Паркинг: подземный vs наземный",
+    "building-height":"Калькулятор этажности и высоты здания",
+    "surface-parking-configurator":"МЕТА · Конфигуратор автостоянки",
+    "massing-platforms":"Платформы для массинга",
+    "masonry-sp15":"Проверка гибкости кирпичных стен и перегородок по СП 15.13330.2020",
+    "lintels":"Спецификация перемычек для проёма",
+    "temperature-joints":"Расчет расстояний между температурно-усадочными швами",
+    "rebar-cutting":"Раскрой арматуры"
+  },
+  "assignments": {
+    "apartment-catalog":["architecture","design"],
+    "floor-configurator":["architecture"],
+    "meta-massing":["urban-planning","architecture"],
+    "above-ground-parking":["architecture","site-plan"],
+    "parking-comparison":["architecture","site-plan"],
+    "building-height":["architecture","urban-planning"],
+    "surface-parking-configurator":["site-plan","architecture"],
+    "massing-platforms":["urban-planning","architecture"],
+    "masonry-sp15":["structures","architecture"],
+    "lintels":["structures","architecture"],
+    "temperature-joints":["structures"],
+    "rebar-cutting":["structures"]
+  }
+}

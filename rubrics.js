@@ -406,6 +406,7 @@ function renderRubric(rubric){
       +'<h2>'+esc(selected.name)+'</h2>'
       +'<p class="tool-count">Материалов: '+selected.materials.length+'</p></div>'
       +'</div>'
+      +(rubric==='tools' && selected.id==='meta-design-tools'?'<div data-design-catalog></div>':'')
       +'<div class="tool-grid" data-mobile-catalog="'+rubric+'">'+cards
       +'<button type="button" class="tool-card rubric-add-card" data-new-material aria-label="Добавить материал">'
       +'<span class="rubric-add-icon" aria-hidden="true">'+icon('plus')+'</span>'

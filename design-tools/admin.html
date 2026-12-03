@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Управление дисциплинами · МЕТА</title>
+<link rel="stylesheet" href="/design-tools/catalog.css">
+<script defer src="/analytics/tool-statistics-config.js"></script>
+<script defer src="/design-tools/catalog.js"></script>
+<script defer src="/design-tools/admin.js"></script>
+</head>
+<body>
+<main class="pd-admin">
+<h1>Управление дисциплинами</h1>
+<p id="status" role="status">Загрузка каталога…</p>
+<form id="login" hidden>
+<label>Почта <input name="email" type="email" autocomplete="username" required></label>
+<label>Пароль <input name="password" type="password" autocomplete="current-password" required></label>
+<button>Войти</button>
+</form>
+<section id="editor" hidden>
+<form id="discipline">
+<h2>Дисциплины</h2>
+<div class="pd-controls">
+<label>Дисциплина <select name="id"></select></label>
+<label>Название <input name="title" maxlength="100" required></label>
+<label>Короткая подпись <input name="short" maxlength="20"></label>
+<label>Позиция <input name="position" type="number" min="1" required></label>
+<label><input name="archived" type="checkbox">В архиве</label>
+<button>Применить</button>
+</div>
+</form>
+<form id="assignment">
+<h2>Назначения инструментам</h2>
+<label>Инструмент <select name="tool"></select></label>
+<fieldset><legend>Дисциплины инструмента</legend></fieldset>
+<label>Основная дисциплина <select name="primary" required></select></label>
+<button>Применить</button>
+</form>
+<p><button id="publish" type="button">Сохранить на сайте</button></p>
+</section>
+</main>
+</body>
+</html>
