@@ -276,16 +276,42 @@
         tag.onclick = event => {
           event.stopPropagation();
           select.value = id;
-          update();
+          select.dispatchEvent(new Event('change'));
         };
         tag.onkeydown = event => event.stopPropagation();
         tags.append(tag);
       }
       if (tags.childElementCount) card.querySelector('.tool-card-top')?.after(tags);
     }
-    const admin = element('a', 'Управление дисциплинами');
+    const admin = element('a', 'Настроить дисциплины');
+    admin.className = 'pd-settings';
     admin.href = '/design-tools/admin.html';
-    target.append(controls, live, admin);
+    const chips = element('div');
+    chips.className = 'pd-disciplines pd-catalog-filters';
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', 'Дисциплины');
+    const syncChips = () => {
+      for (const [index, chip] of Array.from(chips.children).entries()) {
+        chip.setAttribute('aria-pressed', String(select.options[index].selected));
+      }
+    };
+    for (const option of select.options) {
+      const item = data.settings.disciplines.find(discipline => discipline.id === option.value);
+      const chip = element('button', item?.short || item?.name || 'Все');
+      chip.type = 'button';
+      chip.title = item?.name || 'Все дисциплины';
+      chip.onclick = () => {
+        select.value = option.value;
+        select.dispatchEvent(new Event('change'));
+      };
+      chips.append(chip);
+    }
+    select.addEventListener('change', syncChips);
+    syncChips();
+    const toolbar = element('div');
+    toolbar.className = 'pd-catalog-toolbar';
+    toolbar.append(chips, admin);
+    target.append(controls, toolbar, live);
     update();
   };
   window.platformDesignCatalog = {api, load, name, element};
