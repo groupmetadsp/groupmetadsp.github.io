@@ -1,5 +1,5 @@
-// Fill with the dedicated project's HTTPS URL and publishable key when activating.
+// Public browser configuration for Platforma Analytics.
 window.platformToolStatisticsConfig = Object.freeze({
-  url: '',
-  publishableKey: ''
+  url: 'https://ubjnosuyexvswihvthxn.supabase.co',
+  publishableKey: 'sb_publishable_uOgCK8BV7VCXy3WxXicp8Q_fSdfuAyf'
 });
