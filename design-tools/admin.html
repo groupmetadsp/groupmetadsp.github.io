@@ -7,12 +7,13 @@
 <link rel="stylesheet" href="/design-tools/catalog.css?v=20261203-2">
 <script defer src="/analytics/tool-statistics-config.js"></script>
 <script defer src="/design-tools/catalog.js?v=20261203-2"></script>
-<script defer src="/design-tools/admin.js"></script>
+<script defer src="/design-tools/admin.js?v=20261203-pin"></script>
 </head>
 <body>
 <main class="pd-admin">
 <h1>Управление дисциплинами</h1>
-<p id="status" role="status">Загрузка каталога…</p>
+<p id="status" role="status">Введите код доступа.</p>
+<form id="access-code"><label>Код доступа <input name="code" type="password" inputmode="numeric" autocomplete="off" required></label><button>Продолжить</button></form>
 <form id="login" hidden>
 <label>Почта <input name="email" type="email" autocomplete="username" required></label>
 <label>Пароль <input name="password" type="password" autocomplete="current-password" required></label>

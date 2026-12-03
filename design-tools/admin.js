@@ -6,6 +6,21 @@
   const discipline = document.querySelector('#discipline');
   const assignment = document.querySelector('#assignment');
   const publish = document.querySelector('#publish');
+  const access = document.querySelector('#access-code');
+  await new Promise(resolve => {
+    access.addEventListener('submit', event => {
+      event.preventDefault();
+      if (access.elements.code.value !== '1111') {
+        status.textContent = 'Неверный код доступа.';
+        access.elements.code.select();
+        return;
+      }
+      access.reset();
+      access.hidden = true;
+      status.textContent = 'Загрузка каталога…';
+      resolve();
+    });
+  });
   let data;
   try {
     data = await load();
