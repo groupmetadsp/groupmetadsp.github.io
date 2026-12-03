@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Статистика инструментов · Платформа</title>
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="tool-statistics.css?v=2">
+<link rel="stylesheet" href="tool-statistics.css?v=3">
 <script defer src="tool-statistics-config.js"></script>
-<script defer src="tool-statistics.js?v=2"></script>
+<script defer src="tool-statistics.js?v=3"></script>
 </head>
 <body>
 <header><a href="/#tools">← Инструменты</a><strong>ПЛАТФОРМА</strong></header>
@@ -30,7 +30,9 @@
     <button type="button" id="logout">Выйти</button>
     <button type="button" id="refresh">↻ Обновить</button>
     <span id="updated" class="muted" role="status"></span>
+    <button type="button" id="reset" class="danger">Сбросить статистику</button>
   </div>
+  <p id="since" class="muted" hidden></p>
   <p id="refresh-error" role="status" hidden></p>
   <div class="table-scroll" tabindex="0" aria-label="Таблица статистики">
     <table><thead><tr><th scope="col">Инструмент</th><th scope="col">Посещения</th><th scope="col">Уникальные браузеры</th><th scope="col">Расчёты / запросы</th><th scope="col">Расчётов на браузер</th><th scope="col">Доля выполнивших расчёт</th></tr></thead><tbody id="rows"></tbody></table>
@@ -38,6 +40,18 @@
   <p class="muted">Расчёты на браузер считаются среди браузеров, выполнивших хотя бы один расчёт за период.</p>
   <p id="empty" hidden>В этом подразделе пока нет инструментов.</p>
 </section>
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <h2 id="reset-title">Сбросить статистику по всем инструментам?</h2>
+  <p>Отчёт начнёт отсчёт заново для всех инструментов, периодов и подразделов. Прежние события сохранятся в базе.</p>
+  <div id="reset-check" hidden>
+    <label>Введи СБРОСИТЬ <input id="reset-word" autocomplete="off" spellcheck="false"></label>
+  </div>
+  <div class="reset-actions">
+    <button type="button" id="reset-cancel" autofocus>Отмена</button>
+    <button type="button" id="reset-next">Продолжить</button>
+    <button type="button" id="reset-confirm" class="danger" disabled hidden>Сбросить все счётчики</button>
+  </div>
+</dialog>
 <dialog id="detail" aria-labelledby="detail-title">
   <form method="dialog"><button aria-label="Закрыть подробности">Закрыть</button></form>
   <h2 id="detail-title"></h2>

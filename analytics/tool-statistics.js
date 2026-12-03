@@ -40,12 +40,18 @@
 
   function showUpdateTime() {
     $('updated').textContent = 'Обновлено ' + updateTime.format(new Date());
+    $('since').hidden = !report.reset_at;
+    if (report.reset_at) $('since').textContent = 'Статистика с ' + updateTime.format(new Date(report.reset_at));
   }
 
-  async function loadReport() {
+  async function refreshSession() {
     if (session.expires_at && session.expires_at <= Date.now() / 1000 + 30) {
       session = await api('/auth/v1/token?grant_type=refresh_token', { refresh_token: session.refresh_token });
     }
+  }
+
+  async function loadReport() {
+    await refreshSession();
     return api('/rest/v1/rpc/platform_tool_report', {}, session.access_token);
   }
 
@@ -65,7 +71,7 @@
       body: JSON.stringify(body)
     });
     if (!response.ok) throw Object.assign(new Error('API error'), { status: response.status });
-    return response.json();
+    return response.status === 204 ? null : response.json();
   }
 
   function metrics(tool) {
@@ -213,7 +219,7 @@
   refresh.onclick = async () => {
     if (!session || refresh.disabled) return;
     const logout = $('logout');
-    refresh.disabled = logout.disabled = true;
+    refresh.disabled = logout.disabled = $('reset').disabled = true;
     refresh.textContent = 'Обновляем…';
     refreshError.hidden = true;
     try {
@@ -227,13 +233,61 @@
       refreshError.hidden = false;
     } finally {
       refresh.textContent = '↻ Обновить';
-      refresh.disabled = logout.disabled = false;
+      refresh.disabled = logout.disabled = $('reset').disabled = false;
+    }
+  };
+  const resetDialog = $('reset-dialog');
+  const resetWord = $('reset-word');
+  const resetConfirm = $('reset-confirm');
+  const resetButton = $('reset');
+  const resetNext = $('reset-next');
+  resetButton.onclick = () => {
+    resetNext.hidden = false;
+    $('reset-check').hidden = resetConfirm.hidden = true;
+    resetConfirm.disabled = true;
+    resetWord.value = '';
+    resetDialog.showModal();
+  };
+  $('reset-cancel').onclick = () => resetDialog.close();
+  resetNext.onclick = () => {
+    resetNext.hidden = true;
+    $('reset-check').hidden = resetConfirm.hidden = false;
+    resetWord.focus();
+  };
+  resetWord.oninput = () => {
+    resetConfirm.disabled = resetWord.value.trim() !== 'СБРОСИТЬ';
+  };
+  resetConfirm.onclick = async () => {
+    if (!session || resetButton.disabled || !resetDialog.open || resetNext.hidden === false ||
+        resetWord.value.trim() !== 'СБРОСИТЬ') return;
+    resetDialog.close();
+    const logout = $('logout');
+    resetButton.disabled = refresh.disabled = logout.disabled = true;
+    resetButton.textContent = 'Сбрасываем…';
+    refreshError.hidden = true;
+    let resetDone = false;
+    try {
+      await refreshSession();
+      await api('/rest/v1/rpc/platform_tool_reset', {}, session.access_token);
+      resetDone = true;
+      report = await loadReport();
+      render();
+      showUpdateTime();
+    } catch {
+      refreshError.textContent = resetDone
+        ? 'Сброс выполнен. Не удалось загрузить свежие данные. Нажми «Обновить».'
+        : 'Не удалось подтвердить сброс. Нажми «Обновить», чтобы проверить данные.';
+      refreshError.hidden = false;
+    } finally {
+      resetButton.textContent = 'Сбросить статистику';
+      resetButton.disabled = refresh.disabled = logout.disabled = false;
     }
   };
   $('logout').onclick = () => {
     session = null;
     refreshError.hidden = true;
     $('updated').textContent = '';
+    $('since').hidden = true;
     report = null;
     activeTool = null;
     for (const id of ['rows', 'detail-rows', 'coverage', 'chart', 'detail-title']) $(id).replaceChildren();

@@ -29,3 +29,8 @@ dialog form{text-align:right;margin-bottom:10px}
 #updated{font-size:.87rem;align-self:center}
 #refresh-error{color:#ffd2b2}
 button:disabled{opacity:.65;cursor:wait}
+
+#reset{margin-inline-start:auto}
+.danger{color:#ffd2b2;border-color:#986f5a}
+.danger:hover{border-color:#ffd2b2}
+.reset-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
