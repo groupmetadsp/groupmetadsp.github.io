@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Статистика инструментов · Платформа</title>
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="tool-statistics.css">
+<link rel="stylesheet" href="tool-statistics.css?v=2">
 <script defer src="tool-statistics-config.js"></script>
-<script defer src="tool-statistics.js"></script>
+<script defer src="tool-statistics.js?v=2"></script>
 </head>
 <body>
 <header><a href="/#tools">← Инструменты</a><strong>ПЛАТФОРМА</strong></header>
@@ -19,6 +19,7 @@
 <form id="login" hidden>
   <label>Почта администратора <input name="email" type="email" autocomplete="username" required></label>
   <label>Пароль <input name="password" type="password" autocomplete="current-password" required></label>
+  <label class="remember"><input type="checkbox" id="remember-email"> Запомнить почту</label>
   <button>Войти</button>
 </form>
 <section id="dashboard" hidden aria-label="Сводка использования">
@@ -27,7 +28,10 @@
     <label>Подраздел <select id="group"><option value="">Все подразделы</option></select></label>
     <label>Сортировка <select id="sort"><option value="results">По расчётам</option><option value="visits">По посещениям</option><option value="visitors">По браузерам</option><option value="average">По расчётам на браузер</option><option value="conversion">По доле выполнивших расчёт</option></select></label>
     <button type="button" id="logout">Выйти</button>
+    <button type="button" id="refresh">↻ Обновить</button>
+    <span id="updated" class="muted" role="status"></span>
   </div>
+  <p id="refresh-error" role="status" hidden></p>
   <div class="table-scroll" tabindex="0" aria-label="Таблица статистики">
     <table><thead><tr><th scope="col">Инструмент</th><th scope="col">Посещения</th><th scope="col">Уникальные браузеры</th><th scope="col">Расчёты / запросы</th><th scope="col">Расчётов на браузер</th><th scope="col">Доля выполнивших расчёт</th></tr></thead><tbody id="rows"></tbody></table>
   </div>

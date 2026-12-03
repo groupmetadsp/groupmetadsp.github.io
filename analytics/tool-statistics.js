@@ -9,6 +9,45 @@
   let catalog;
   let report;
   let activeTool;
+  let session;
+  const emailKey = 'platform-statistics-email';
+  const rememberEmail = $('remember-email');
+  const refresh = $('refresh');
+  const refreshError = $('refresh-error');
+  const updateTime = new Intl.DateTimeFormat('ru-RU', {
+    dateStyle: 'short', timeStyle: 'medium', timeZone: 'Asia/Novosibirsk'
+  });
+
+  function restoreEmail() {
+    try {
+      const email = localStorage.getItem(emailKey);
+      if (!email) return;
+      login.elements.email.value = email;
+      rememberEmail.checked = true;
+    } catch {
+      // Login still works if browser storage is unavailable.
+    }
+  }
+
+  function saveEmail(email) {
+    try {
+      if (rememberEmail.checked) localStorage.setItem(emailKey, email);
+      else localStorage.removeItem(emailKey);
+    } catch {
+      // The remembered email is optional.
+    }
+  }
+
+  function showUpdateTime() {
+    $('updated').textContent = 'Обновлено ' + updateTime.format(new Date());
+  }
+
+  async function loadReport() {
+    if (session.expires_at && session.expires_at <= Date.now() / 1000 + 30) {
+      session = await api('/auth/v1/token?grant_type=refresh_token', { refresh_token: session.refresh_token });
+    }
+    return api('/rest/v1/rpc/platform_tool_report', {}, session.access_token);
+  }
 
   function dayAt(offset) {
     const value = new Date(report.today + 'T00:00:00Z');
@@ -136,16 +175,17 @@
     return;
   }
   login.hidden = false;
+  restoreEmail();
   login.addEventListener('submit', async event => {
     event.preventDefault();
     const button = login.querySelector('button');
     button.disabled = true;
     status.textContent = 'Проверяем доступ…';
     try {
-      const credentials = Object.fromEntries(new FormData(login));
-      const session = await api('/auth/v1/token?grant_type=password', credentials);
+      const credentials = { email: login.elements.email.value.trim(), password: login.elements.password.value };
+      session = await api('/auth/v1/token?grant_type=password', credentials);
       const [result, rubrics] = await Promise.all([
-        api('/rest/v1/rpc/platform_tool_report', {}, session.access_token),
+        loadReport(),
         fetch('/rubrics.json').then(response => {
           if (!response.ok) throw new Error('Catalog unavailable');
           return response.json();
@@ -156,10 +196,13 @@
       $('group').length = 1;
       for (const group of rubrics.tools) $('group').add(new Option(group.name, group.id));
       render();
+      saveEmail(credentials.email);
+      showUpdateTime();
       login.hidden = true;
       $('dashboard').hidden = false;
       status.textContent = '';
     } catch (error) {
+      session = null;
       status.textContent = error.status === 403 ? 'Доступ открыт только администраторам.' :
         error.status === 400 || error.status === 401 ? 'Проверьте почту и пароль.' : 'Не удалось загрузить статистику. Попробуйте ещё раз.';
     } finally {
@@ -167,12 +210,36 @@
       button.disabled = false;
     }
   });
+  refresh.onclick = async () => {
+    if (!session || refresh.disabled) return;
+    const logout = $('logout');
+    refresh.disabled = logout.disabled = true;
+    refresh.textContent = 'Обновляем…';
+    refreshError.hidden = true;
+    try {
+      report = await loadReport();
+      render();
+      showUpdateTime();
+    } catch (error) {
+      refreshError.textContent = [400, 401, 403].includes(error.status)
+        ? 'Не удалось подтвердить доступ. Выйдите и войдите снова.'
+        : 'Не удалось обновить статистику. Показаны последние загруженные данные.';
+      refreshError.hidden = false;
+    } finally {
+      refresh.textContent = '↻ Обновить';
+      refresh.disabled = logout.disabled = false;
+    }
+  };
   $('logout').onclick = () => {
+    session = null;
+    refreshError.hidden = true;
+    $('updated').textContent = '';
     report = null;
     activeTool = null;
     for (const id of ['rows', 'detail-rows', 'coverage', 'chart', 'detail-title']) $(id).replaceChildren();
     $('dashboard').hidden = true;
     login.reset();
+    restoreEmail();
     login.hidden = false;
     login.elements.email.focus();
   };

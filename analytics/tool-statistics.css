@@ -24,4 +24,8 @@ dialog::backdrop{background:#07120bd9}
 dialog form{text-align:right;margin-bottom:10px}
 .chart{margin-top:12px}.chart svg{width:100%;height:auto;display:block}.chart ol{columns:3;list-style:none;padding:0;font-size:.85rem}
 @media(max-width:650px){.chart ol{columns:2}.filters label,.filters select{width:100%}}
-
+.remember{display:flex;align-items:center;gap:8px;min-height:42px}
+.remember input{min-height:0;accent-color:var(--accent)}
+#updated{font-size:.87rem;align-self:center}
+#refresh-error{color:#ffd2b2}
+button:disabled{opacity:.65;cursor:wait}
