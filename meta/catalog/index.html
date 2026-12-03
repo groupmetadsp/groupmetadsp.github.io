@@ -214,6 +214,8 @@ button:hover{border-color:var(--accent)}
 html.embedded .wrap{padding-top:10px}
 
 </style>
+<script src="/analytics/tool-statistics-config.js"></script>
+<script src="/analytics/tool-events.js" data-tool="apartment-catalog" data-shell-managed></script>
 </head>
 <body>
 <div class="wrap">
@@ -604,6 +606,7 @@ function render() {
 
   // Result
   const typeOrder = { '1С': 1, '1К/2С': 2, '3С': 3, '4С': 4 };
+  window.platformToolUsage?.automaticResult([state.type,state.d,state.w,state.c,state.eb,state.v,state.aMin,state.aMax]);
   const res = APTS.filter(passes).sort((a, b) => {
     const ta = typeOrder[a.t] || 99;
     const tb = typeOrder[b.t] || 99;

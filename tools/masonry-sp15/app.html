@@ -81,6 +81,8 @@ summary{font-weight:700;padding:12px 0}details.card summary{padding:14px 17px}de
 }
 @media print{.result-link,.expand-drawings{display:none}}
 </style>
+<script src="/analytics/tool-statistics-config.js"></script>
+<script src="/analytics/tool-events.js" data-tool="masonry-sp15"></script>
 </head>
 <body>
 <main>
@@ -282,6 +284,7 @@ function render() {
   const result = checkMasonry(parameters);
 
   const unavailable = Boolean(result.error || result.outsideScope);
+  window.platformToolUsage?.automaticResult(parameters, !unavailable);
   const comparable = !unavailable && result.mode !== "strength";
   byId("visual").hidden = !comparable;
   byId("metrics").hidden = !comparable;

@@ -1513,6 +1513,8 @@ body{background:#f3f0e9}
 .lintel-axon-grid figure svg text.lm-dimension-label{font-size:25px}
 @media(max-width:500px){.lintel-axon-grid figure svg text.lm-dimension-label{font-size:27px}}
 </style>
+<script src="/analytics/tool-statistics-config.js"></script>
+<script src="/analytics/tool-events.js" data-tool="lintels"></script>
 </head><body>
 
 
@@ -5090,6 +5092,7 @@ window.LINTEL_DB = {
     const input = { openingWidth, load, wallThickness, allowedTypes, masonryLoad: window.getLintelMasonryLoad?.(), slab: window.getLintelSlabScenario?.() };
     const result = pickCombinations(input);
     renderResults(input, result);
+    if (scrollToResults) window.platformToolUsage?.result();
 
     if (scrollToResults) setTimeout(() => els.results.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
   }

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Статистика инструментов · Платформа</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="tool-statistics.css">
+<script defer src="tool-statistics-config.js"></script>
+<script defer src="tool-statistics.js"></script>
+</head>
+<body>
+<header><a href="/#tools">← Инструменты</a><strong>ПЛАТФОРМА</strong></header>
+<main>
+<h1>Статистика инструментов</h1>
+<p class="muted">Посещения и выполненные расчёты по новосибирскому времени.</p>
+<p id="status" role="status"></p>
+<form id="login" hidden>
+  <label>Почта администратора <input name="email" type="email" autocomplete="username" required></label>
+  <label>Пароль <input name="password" type="password" autocomplete="current-password" required></label>
+  <button>Войти</button>
+</form>
+<section id="dashboard" hidden aria-label="Сводка использования">
+  <div class="filters">
+    <label>Период <select id="period"><option value="today">Сегодня</option><option value="month" selected>Последние 30 дней</option><option value="all">За всё время</option></select></label>
+    <label>Подраздел <select id="group"><option value="">Все подразделы</option></select></label>
+    <label>Сортировка <select id="sort"><option value="results">По расчётам</option><option value="visits">По посещениям</option><option value="visitors">По браузерам</option><option value="average">По расчётам на браузер</option><option value="conversion">По доле выполнивших расчёт</option></select></label>
+    <button type="button" id="logout">Выйти</button>
+  </div>
+  <div class="table-scroll" tabindex="0" aria-label="Таблица статистики">
+    <table><thead><tr><th scope="col">Инструмент</th><th scope="col">Посещения</th><th scope="col">Уникальные браузеры</th><th scope="col">Расчёты / запросы</th><th scope="col">Расчётов на браузер</th><th scope="col">Доля выполнивших расчёт</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <p class="muted">Расчёты на браузер считаются среди браузеров, выполнивших хотя бы один расчёт за период.</p>
+  <p id="empty" hidden>В этом подразделе пока нет инструментов.</p>
+</section>
+<dialog id="detail" aria-labelledby="detail-title">
+  <form method="dialog"><button aria-label="Закрыть подробности">Закрыть</button></form>
+  <h2 id="detail-title"></h2>
+  <p id="coverage" class="muted"></p>
+  <div class="table-scroll" tabindex="0" aria-label="Разбивка по периодам">
+    <table><thead><tr><th scope="col">Показатель</th><th scope="col">Сегодня</th><th scope="col">В среднем за день</th><th scope="col">30 дней</th><th scope="col">Всего</th></tr></thead><tbody id="detail-rows"></tbody></table>
+  </div>
+  <p class="muted">Среднее за день учитывает завершённые дни сбора за последние 30 дней, включая дни без событий.</p>
+  <label>График по дням <select id="chart-kind"><option value="visits">Посещения</option><option value="results">Расчёты / запросы</option></select></label>
+  <div id="chart" class="chart"></div>
+</dialog>
+</main>
+</body>
+</html>

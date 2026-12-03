@@ -224,6 +224,8 @@ html.embedded header{min-height:56px;padding:8px 12px;border-color:var(--border)
 html.embedded header::before{content:"КОНФИГУРАТОР ЭТАЖА";font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-size:18px;font-weight:800;color:#202827;letter-spacing:.025em;white-space:nowrap}
 html.embedded header::after{content:"";order:-1;width:32px;height:32px;border-radius:7px;background:var(--accent);box-shadow:inset 0 0 0 11px var(--accent-soft);flex:0 0 auto}
 </style>
+<script src="/analytics/tool-statistics-config.js"></script>
+<script src="/analytics/tool-events.js" data-tool="floor-configurator" data-shell-managed></script>
 </head>
 <body>
 <header>
@@ -5202,6 +5204,7 @@ function closeLayoutOptions(){
   document.getElementById("layoutChooser").classList.remove("open");
 }
 function searchLayoutOptions(quantity){
+  var initialVariants=LAYOUT_VARIANTS.length;
   var token=++LAYOUT_SEARCH_TOKEN,remaining=Math.max(0,quantity||50),more=document.getElementById("layoutMore"),status=document.getElementById("layoutStatus");
   more.disabled=true;LAYOUT_SEARCH_RUNNING=true;
   function step(){
@@ -5218,6 +5221,7 @@ function searchLayoutOptions(quantity){
       setTimeout(step,0);
     }else{
       LAYOUT_SEARCH_RUNNING=false;more.disabled=false;
+      if(!searchError && LAYOUT_VARIANTS.length && (initialVariants<=1 || LAYOUT_VARIANTS.length>initialVariants)) window.platformToolUsage?.result();
       status.textContent=searchError?"Поиск остановлен: "+searchError:
         (LAYOUT_VARIANTS.length?"Найдено "+LAYOUT_VARIANTS.length+" вариантов за "+LAYOUT_ATTEMPTS+" попыток. Можно продолжить поиск.":"За "+LAYOUT_ATTEMPTS+" попыток подходящая планировка не найдена. Измените ограничения или нажмите «Найти ещё варианты».");
       renderLayoutOptions();

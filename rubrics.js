@@ -417,7 +417,9 @@ function renderRubric(rubric){
     +'<div class="path">ПЛАТФОРМА / '+esc(section.name)+(selected?' / '+esc(selected.name):'')+'</div>'
     +'<section class="hero tool-intro"><div>'
       +'<div class="eyebrow">'+esc(section.tag)+'</div>'
+      +(rubric==='tools'?'<div class="platform-tool-title">':'')
       +'<h1>'+esc(section.name)+'</h1>'
+      +(rubric==='tools'?'<a class="platform-tool-statistics" href="/analytics/tool-statistics.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4v16h16M8 16v-4m5 4V8m5 8V5"/></svg>Статистика</a></div>':'')
       +'<p class="lead">'+esc(section.desc)+'</p>'
     +'</div></section>'
     +body

@@ -1,0 +1,27 @@
+:root{color-scheme:dark;--base:#17241d;--panel:#203026;--edge:#49604f;--ink:#eff5ee;--muted:#bacbbd;--accent:#c3e39f;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:linear-gradient(#d9f6d80d 1px,transparent 1px),linear-gradient(90deg,#d9f6d80d 1px,transparent 1px),var(--base);background-size:56px 56px;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,56px);background:var(--panel);border-bottom:1px solid var(--edge)}
+a{color:var(--accent)} main{max-width:1250px;margin:0 auto;padding:clamp(16px,4vw,42px)}
+h1,h2{font-weight:650;line-height:1.15;margin:0 0 12px;overflow-wrap:anywhere}
+h1{font-size:clamp(1.7rem,4vw,2.45rem)}
+.muted{color:var(--muted)}
+.filters,#login{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:20px 0}
+label{display:grid;gap:5px;font-size:.87rem;color:var(--muted)}
+input,button,select{max-width:100%;min-height:42px;padding:8px 12px;border:1px solid var(--edge);border-radius:9px;background:var(--panel);font:inherit;color:var(--ink)}
+button{cursor:pointer} button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.table-scroll{overflow:auto;background:var(--panel);border:1px solid var(--edge);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:12px;text-align:right;border-bottom:1px solid var(--edge)}
+th{font-size:.85rem;font-weight:600;color:var(--muted);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;min-width:180px}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+.tool-name{border:0;padding:0;background:none;text-align:left;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+dialog{width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--edge);border-radius:14px;background:var(--base);color:var(--ink);padding:clamp(14px,3vw,26px)}
+dialog::backdrop{background:#07120bd9}
+dialog form{text-align:right;margin-bottom:10px}
+.chart{margin-top:12px}.chart svg{width:100%;height:auto;display:block}.chart ol{columns:3;list-style:none;padding:0;font-size:.85rem}
+@media(max-width:650px){.chart ol{columns:2}.filters label,.filters select{width:100%}}
+
