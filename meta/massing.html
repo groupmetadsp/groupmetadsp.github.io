@@ -60,6 +60,8 @@ body{background:var(--bg)}
 .underlayCalibLabel{font-size:11px;font-weight:800;fill:#b95228;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 #underlayCalibQuickBtn{border-color:#d4a186;color:#b95228;background:#fff8f1}
 </style>
+<script src="/analytics/tool-statistics-config.js"></script>
+<script src="/analytics/tool-events.js" data-tool="meta-massing" data-shell-managed></script>
 </head>
 <body>
 <div class="app">
@@ -2386,7 +2388,7 @@ if(graphicBtn) graphicBtn.classList.add('pressed');
   }
   function openInsol(){ document.getElementById('insolModal')?.classList.add('open'); renderInsolChart(); }
   document.querySelectorAll('[data-close="insolModal"]').forEach(b=>b.addEventListener('click',()=>document.getElementById('insolModal')?.classList.remove('open')));
-  document.getElementById('insolRecalcBtn')?.addEventListener('click',()=>{renderInsolChart(); renderAll();});
+  document.getElementById('insolRecalcBtn')?.addEventListener('click',()=>{renderInsolChart(); renderAll(); if(state.objects.some(object=>object.kind==='building')) window.platformToolUsage?.result(new URLSearchParams(location.search).get('tool')==='above-ground-parking'?'above-ground-parking':'meta-massing');});
   sunBtn?.addEventListener('click', (e)=>{ e.preventDefault(); openInsol(); });
   const secHeads=[...document.querySelectorAll('.panel.right .sec h3')];
   const proxyHead=secHeads.find(h=>/Инсоляционный proxy/i.test(h.textContent||''));

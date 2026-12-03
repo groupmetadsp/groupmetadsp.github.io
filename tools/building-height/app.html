@@ -87,6 +87,8 @@
     }
   </style>
   <link rel="stylesheet" href="/tools/platforma-theme1.css?v=2">
+<script src="/analytics/tool-statistics-config.js"></script>
+<script src="/analytics/tool-events.js" data-tool="building-height"></script>
 </head>
 <body>
   <main class="app">
@@ -342,7 +344,7 @@
         if(d.clearApartment<=0 || d.clearMop<=0){ el.className="status error"; el.textContent="Некорректные конструктивные параметры: высота в чистоте получилась неположительной."; }
       }
 
-      function update(){ const d=calculate(); renderMetrics(d); renderDiagram(d); renderDependencies(d); renderStatus(d); }
+      function update(){ const d=calculate(); renderMetrics(d); renderDiagram(d); renderDependencies(d); renderStatus(d); window.platformToolUsage?.automaticResult(d, d.clearApartment>0 && Number.isFinite(d.architectural)); }
       inputIds.forEach(id=>{ $(id).addEventListener("input",update); $(id).addEventListener("change",update); });
       update();
     })();

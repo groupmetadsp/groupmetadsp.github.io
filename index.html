@@ -930,9 +930,9 @@ const sections = [
 ];
 const $ = id => document.getElementById(id);
 const icon = name => `<svg><use href="#i-${name}"></use></svg>`;
-let current='home';
-let historyStack=['home'];
-let pointer=0;
+let current=location.hash==='#tools'?'tools':'home';
+let historyStack=current==='tools'?['home','tools']:['home'];
+let pointer=historyStack.length-1;
 
 function navMarkup(){
   return sections.map(s => `
@@ -1305,7 +1305,13 @@ render();
   placeActions();
 })();
 </script>
-<script src="/rubrics.js?v=visible-copy-icon-20261126"></script>
+<style>
+.platform-tool-title{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.platform-tool-statistics{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px solid currentColor;border-radius:9px;color:var(--ink-strong,currentColor);font-weight:600;font-size:14px;text-decoration:none;background:color-mix(in srgb,currentColor 8%,transparent)}
+.platform-tool-statistics:hover{background:color-mix(in srgb,currentColor 15%,transparent)}
+.platform-tool-statistics:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+<script src="/rubrics.js?v=tool-statistics-20261203"></script>
 <script>
 (function(){
  const key='platform-pattern-preview';

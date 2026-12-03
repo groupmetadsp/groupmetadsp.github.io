@@ -49,6 +49,8 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px
 @media(max-width:680px){.app{padding:12px}.summary-grid{grid-template-columns:repeat(2,1fr)}.mini-grid,.class-grid,.conclusion-grid,.calc-bridge,.instruction-steps,.sales-grid,.sales-summary{grid-template-columns:1fr}.product-factor{grid-template-columns:1fr}.controls-row{align-items:stretch;flex-direction:column}.action-group{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 <link rel="stylesheet" href="/tools/platforma-theme1.css?v=1">
+<script src="/analytics/tool-statistics-config.js"></script>
+<script src="/analytics/tool-events.js" data-tool="parking-comparison"></script>
 </head>
 <body>
 <div class="app">
@@ -349,6 +351,7 @@ function update(){
  const lostAptArea=Math.max(0,aptA-aptB),lostAptRevenue=lostAptArea*c.apartmentMarket;
  const parkingRevenueDelta=finB.parkingRevenue-finA.parkingRevenue;
  const lccDelta=finA.total-finB.total,marketNetEffect=lccDelta+parkingRevenueDelta-lostAptRevenue;
+ window.platformToolUsage?.automaticResult(state, Number.isFinite(marketNetEffect));
  set('areaValue',(site/10000).toLocaleString('ru-RU',{minimumFractionDigits:3,maximumFractionDigits:4})+' га');set('areaM2',fmt0(site)+' м²');set('cityNote',c.note);set('normTag',c.name.toUpperCase()+' • НОРМАТИВНЫЙ ПРОФИЛЬ');
  const gwlTag=document.getElementById('highGwlTag'); if(gwlTag){const refAdd=mmA*CONST.ugM2PerMm*CONST.gwlRatePerParkingM2;gwlTag.textContent=state.highGwl?`+4 500 ₽/м² • ${rubM(refAdd)}`:'+4 500 ₽/м² подземного паркинга';}
  document.querySelectorAll('.seg button[data-city]').forEach(b=>b.classList.toggle('active',b.dataset.city===state.city));document.querySelectorAll('#bTypeSeg button').forEach(b=>b.classList.toggle('active',b.dataset.btype===state.bType));

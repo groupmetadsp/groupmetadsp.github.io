@@ -436,6 +436,7 @@ function update(){
  $('trace').insertAdjacentHTML('afterbegin',inputSheet(p,axes));
  $('resultRules').textContent=calculationRules(p,axes);
  updateGuidance(p,axes,rs);
+ window.platformToolUsage?.automaticResult([p,axes], rs.every(result => !result.errors.length));
  $('climateRaw').innerHTML=renderClimateTables(selectedCity);
  drawPlan(axes,rs);window.lastCalculation={p,axes,results:rs};window.dispatchEvent(new Event('joints-updated'));
 }
