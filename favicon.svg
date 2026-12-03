@@ -1,7 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-label="Платформа">
-<g fill="none" stroke-linecap="round" stroke-width="8">
-<path d="M24 14H40" stroke="#050505"/>
-<path d="M17 32H47" stroke="#ff6500"/>
-<path d="M10 50H54" stroke="#050505"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="Платформа" viewBox="0 0 48 48">
+  <!-- Изометрические блоки разных высот на двух слоях платформы -->
+  <g stroke="#f6f3ec" stroke-width="1.15" stroke-linejoin="round">
+    <path d="M4 31 24 42 44 31 44 36 24 47 4 36Z" fill="#34454e" stroke="none"/>
+    <path d="M4 26 24 37 44 26 44 31 24 42 4 31Z" fill="#d55b2e" stroke="none"/>
+    <path d="M4 23 24 34 44 23 44 27 24 38 4 27Z" fill="#657780" stroke="none"/>
+    <path d="M24 10 32 14.5 24 19 16 14.5Z" fill="#cad4d5"/>
+    <path d="M16 14.5 24 19 24 29 16 24.5Z" fill="#778d97"/>
+    <path d="M24 19 32 14.5 32 24.5 24 29Z" fill="#425964"/>
+    <path d="M11.5 19 19.5 23.5 11.5 28 3.5 23.5Z" fill="#c4ced0"/>
+    <path d="M3.5 23.5 11.5 28 11.5 33 3.5 28.5Z" fill="#7d9098"/>
+    <path d="M11.5 28 19.5 23.5 19.5 28.5 11.5 33Z" fill="#51636d"/>
+    <path d="M36.5 19 44.5 23.5 36.5 28 28.5 23.5Z" fill="#94a9b2"/>
+    <path d="M28.5 23.5 36.5 28 36.5 33 28.5 28.5Z" fill="#5d7783"/>
+    <path d="M36.5 28 44.5 23.5 44.5 28.5 36.5 33Z" fill="#344d5a"/>
+  </g>
 </svg>
