@@ -410,7 +410,7 @@ function renderRubric(rubric){
       +'<p class="tool-count">Материалов: '+selected.materials.length+'</p></div>'
       +'</div>'
       +(rubric==='tools' && selected.id==='meta-design-tools'?'<div data-design-catalog></div>':'')
-      +'<div class="tool-grid" data-mobile-catalog="'+rubric+'">'+cards
+      +'<div class="tool-grid" data-mobile-catalog="'+rubric+'"'+(rubric==='tools' && selected.id==='meta-design-tools'?' data-shared-card-order':'')+'>'+cards
       +'<button type="button" class="tool-card rubric-add-card" data-new-material aria-label="Добавить материал">'
       +'<span class="rubric-add-icon" aria-hidden="true">'+icon('plus')+'</span>'
       +'<span class="rubric-add-title">Добавить материал</span>'
@@ -552,6 +552,7 @@ document.addEventListener('pointerdown',e=>{
   const kind=source.dataset.sortKind;
   const container=source.parentElement;
   if(!container || !['subsections','materials'].includes(kind))return;
+  if(container.hasAttribute('data-shared-card-order') && container.dataset.orderEditing!=='true')return;
   const sub=pick(current);
   dragState={
     source,kind,container,rubric:current,subId:sub?.id||'',
@@ -586,7 +587,10 @@ function finishDrag(e){
   dragState=null;
   document.body.classList.remove('rubric-drag-active');
   d.source.classList.remove('is-dragging');
-  if(d.active)sortFromDOM(d);
+  if(!d.active)return;
+  if(d.container.hasAttribute('data-shared-card-order')){
+    d.container.dispatchEvent(new Event('design-order-change'));
+  }else sortFromDOM(d);
 }
 document.addEventListener('pointerup',finishDrag);
 document.addEventListener('pointercancel',finishDrag);
@@ -604,6 +608,15 @@ document.addEventListener('keydown',e=>{
   const direction=['ArrowUp','ArrowLeft'].includes(e.key)?-1:1;
   const adjacent=siblings[index+direction];
   if(!adjacent)return;
+  const container=item.parentElement;
+  if(container.hasAttribute('data-shared-card-order')){
+    if(container.dataset.orderEditing!=='true')return;
+    e.preventDefault();
+    container.insertBefore(item,direction>0?adjacent.nextSibling:adjacent);
+    handle.focus();
+    container.dispatchEvent(new Event('design-order-change'));
+    return;
+  }
   e.preventDefault();
   const sourceId=item.dataset.sortId,targetId=adjacent.dataset.sortId;
   const after=direction>0;

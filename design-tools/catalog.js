@@ -243,6 +243,143 @@
       }
     });
   };
+  const orderControls = (data, grid, cards, toolbar, controls, filters, clearFilter) => {
+    if (!grid) return;
+    const publishedIds = new Set(data.tools.map(tool => tool.id));
+    const original = cards.map(card => card.dataset.sortId);
+    const handles = cards.map(card => card.querySelector('[data-drag-handle]')).filter(Boolean);
+    const apply = ids => {
+      const rank = new Map(ids.map((id, index) => [id, index]));
+      const sorted = [...cards].sort((a, b) =>
+        (rank.get(a.dataset.sortId) ?? Infinity) - (rank.get(b.dataset.sortId) ?? Infinity));
+      const add = grid.querySelector('[data-new-material]');
+      for (const card of sorted) grid.insertBefore(card, add);
+    };
+    const getOrder = () => [...grid.children].map(card => card.dataset.sortId).filter(id => publishedIds.has(id));
+    const shared = Array.isArray(data.settings.toolOrder) ? data.settings.toolOrder : original;
+    apply(shared);
+    let savedOrder = getOrder();
+    let token;
+
+    const group = element('div');
+    group.className = 'pd-disciplines';
+    const makeButton = label => {
+      const button = element('button', label);
+      button.type = 'button';
+      group.append(button);
+      return button;
+    };
+    const edit = makeButton('Изменить порядок');
+    const save = makeButton('Сохранить порядок');
+    const cancel = makeButton('Отмена');
+    const status = element('p');
+    status.setAttribute('role', 'status');
+    status.hidden = true;
+    const announce = message => {
+      status.hidden = !message;
+      status.textContent = message;
+    };
+    const editing = active => {
+      grid.dataset.orderEditing = String(active);
+      group.dataset.orderEditing = String(active);
+      for (const handle of handles) {
+        const card = handle.closest('[data-sort-id]');
+        handle.disabled = !active || !publishedIds.has(card.dataset.sortId);
+      }
+      edit.hidden = active;
+      save.hidden = cancel.hidden = !active;
+      save.disabled = true;
+      controls.inert = filters.inert = active;
+      for (const tags of grid.querySelectorAll('.pd-tool-links')) tags.inert = active;
+    };
+    editing(false);
+    edit.disabled = !data.available;
+    toolbar.append(group);
+    toolbar.after(status);
+    grid.addEventListener('design-order-change', () => {
+      save.disabled = getOrder().join('|') === savedOrder.join('|');
+    });
+
+    const login = element('dialog');
+    login.className = 'pd-order-login';
+    const form = element('form');
+    const heading = element('h2', 'Вход администратора');
+    const error = element('p');
+    error.setAttribute('role', 'status');
+    const addField = (label, name, type, autocomplete) => {
+      const row = element('label', label);
+      const input = element('input');
+      Object.assign(input, {name, type, autocomplete, required: true});
+      row.append(input);
+      form.append(row);
+    };
+    form.append(heading);
+    addField('Почта', 'email', 'email', 'username');
+    addField('Пароль', 'password', 'password', 'current-password');
+    const signIn = element('button', 'Войти');
+    signIn.type = 'submit';
+    const close = element('button', 'Отмена');
+    close.type = 'button';
+    close.onclick = () => login.close();
+    form.append(error, signIn, close);
+    login.append(form);
+    toolbar.append(login);
+
+    edit.onclick = () => {
+      error.textContent = '';
+      login.showModal();
+    };
+    login.addEventListener('close', () => form.reset());
+    form.onsubmit = async event => {
+      event.preventDefault();
+      signIn.disabled = close.disabled = true;
+      try {
+        const session = await api('/auth/v1/token?grant_type=password', null, Object.fromEntries(new FormData(form)));
+        await api('/rest/v1/rpc/platform_check_design_admin', session.access_token, {});
+        if (!login.open || !grid.isConnected) return;
+        token = session.access_token;
+        login.close();
+        clearFilter();
+        editing(true);
+        announce('Перетащите карточки за ручки или перемещайте их стрелками с клавиатуры.');
+        grid.querySelector('[data-drag-handle]:enabled')?.focus();
+      } catch {
+        error.textContent = 'Проверьте почту, пароль и права администратора.';
+      } finally {
+        signIn.disabled = close.disabled = false;
+      }
+    };
+    cancel.onclick = () => {
+      apply(savedOrder);
+      editing(false);
+      announce('');
+      edit.focus();
+    };
+    save.onclick = async () => {
+      const ids = getOrder();
+      save.disabled = cancel.disabled = true;
+      grid.inert = true;
+      try {
+        const settings = {...data.settings, toolOrder: ids};
+        data.revision = await api('/rest/v1/rpc/platform_save_design_catalog', token, {
+          expected_revision: data.revision, new_settings: settings
+        });
+        data.settings.toolOrder = ids;
+        savedOrder = ids;
+        editing(false);
+        announce('Порядок сохранён для всех пользователей.');
+        edit.focus();
+      } catch (error) {
+        announce(error.message === '409'
+          ? 'Каталог обновил другой администратор. Обновите страницу перед сохранением.'
+          : 'Сохранить порядок не удалось. Повторите попытку или отмените изменения.');
+        save.disabled = error.message === '409';
+      } finally {
+        cancel.disabled = false;
+        grid.inert = false;
+      }
+    };
+  };
   const mountCatalog = async target => {
     const data = await load();
     if (!target.isConnected) return;
@@ -309,6 +446,11 @@
     toolbar.className = 'pd-catalog-toolbar';
     toolbar.append(chips, admin);
     target.append(controls, toolbar, live);
+    orderControls(data, target.parentElement.querySelector('[data-shared-card-order]'), cards, toolbar, controls, chips, () => {
+      search.value = '';
+      select.value = '';
+      select.dispatchEvent(new Event('change'));
+    });
     update();
   };
   window.platformDesignCatalog = {api, load, name, element};
