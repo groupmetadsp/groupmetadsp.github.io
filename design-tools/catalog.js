@@ -269,7 +269,7 @@
       group.append(button);
       return button;
     };
-    const edit = makeButton('Изменить порядок');
+    const edit = makeButton('Изменить порядок карточек');
     const save = makeButton('Сохранить порядок');
     const cancel = makeButton('Отмена');
     const status = element('p');
