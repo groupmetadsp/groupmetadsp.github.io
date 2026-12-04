@@ -2,15 +2,16 @@
 (function(){
 'use strict';
 const IDS=['system','method','tools','projects','analytics','knowledge','development'];
+let catalogLoaded=false;
 const PLATFORM_TOOLS=[
   {id:'apartment-catalog',name:'01 · Каталог квартир',url:'/tools/apartment-catalog/',status:'verified'},
   {id:'floor-configurator',name:'02 · Конфигуратор этажа',url:'/tools/floor-configurator/',status:'verified'},
-  {id:'meta-massing',name:'03 · Мета Массинг',url:'/tools/meta-massing/',status:'verified'},
+  {id:'meta-massing',name:'03 · МЕТА МАССИНГ',url:'/tools/meta-massing/',status:'verified'},
   {id:'above-ground-parking',name:'04 · Конфигуратор подземной автостоянки',url:'/tools/meta-parking/',status:'verified'},
   {id:'parking-comparison',name:'05 · Сравнение автостоянок: подземная vs надземная',url:'/tools/parking-comparison/',status:'verified'},
   {id:'building-height',name:'06 · Калькулятор этажности и высоты здания',url:'/tools/building-height/',status:'verified'},
   {id:'surface-parking-configurator',name:'07 · Конфигуратор наземной автостоянки',url:'/tools/surface-parking-configurator/',status:'verified'},
-  {id:'massing-platforms',name:'08 · Платформы для массинга · LITE / FULL',url:'/tools/massing-platforms/',status:'verified'}
+  {id:'massing-platforms',name:'08 · Платформы для массинга',url:'/tools/massing-platforms/',status:'verified'}
 ];
 const STORAGE='platform-hierarchy-v2';
 const DELETED_KEY='platform-hierarchy-deleted-v1';
@@ -372,14 +373,16 @@ function renderRubric(rubric){
   const section=sectionInfo(rubric);
   const selected=pick(rubric);
   let body='';
-  if(!selected){
+  if(rubric==='tools' && !catalogLoaded){
+    body='<div class="tools-empty rubric-empty" role="status">Загрузка каталога…</div>';
+  }else if(!selected){
     body='<div class="tools-empty rubric-empty">'
       +'<strong>Подразделов пока нет</strong>'
       +'Чтобы начать, нажмите «+ Добавить подраздел» в панели слева.'
       +'</div>';
   }else{
     const cards=selected.materials.map(t=>{
-      const name=esc(t.name);
+      const name=esc(rubric==='tools' && selected.id==='meta-design-tools'?t.name.replace(/^\d+\s*·\s*/, ''):t.name);
       const hasLink=!!validUrl(t.url);
       const main=t.primary===true;
       const githubFile=githubMaterialPath(t);
@@ -801,7 +804,6 @@ async function fetchData(path){
     return response.ok?await response.json():null;
   }catch(e){return null;}
 }
-let catalogLoaded=false;
 // Expose full catalog for transfer: sections and materials from EVERY rubric.
 window.platformExportCatalog = function(){
   if(!catalogLoaded)throw new Error('Каталог ещё загружается. Повторите сохранение.');

@@ -263,9 +263,6 @@
       if (url.href !== location.href) history.replaceState(history.state, '', url);
     }, new URLSearchParams(location.search).get('discipline'));
     for (const card of cards) {
-      const tool = data.tools.find(item => item.id === card.dataset.sortId);
-      const title = card.querySelector('h2');
-      if (title && tool?.pageTitle) title.textContent = name(tool);
       const tags = element('div');
       tags.className = 'pd-tool-links';
       for (const id of data.settings.assignments[card.dataset.sortId] || []) {

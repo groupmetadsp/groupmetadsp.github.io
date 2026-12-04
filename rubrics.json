@@ -70,7 +70,7 @@
         },
         {
           "id": "meta-massing",
-          "name": "03 · Мета Массинг",
+          "name": "03 · МЕТА МАССИНГ",
           "url": "/meta/#massing",
           "primary": true,
           "status": "verified",
@@ -102,7 +102,7 @@
         },
         {
           "id": "massing-platforms",
-          "name": "08 · Платформы для массинга · LITE / FULL",
+          "name": "08 · Платформы для массинга",
           "url": "/tools/massing-platforms/",
           "primary": false,
           "status": "verified",
@@ -110,7 +110,7 @@
         },
         {
           "id": "masonry-sp15",
-          "name": "09 · Калькулятор гибкости кладки по СП 15",
+          "name": "09 · Проверка гибкости кирпичных стен и перегородок по СП 15.13330.2020",
           "url": "/tools/masonry-sp15/",
           "primary": false,
           "status": "",
@@ -118,7 +118,7 @@
         },
         {
           "id": "lintels",
-          "name": "10 · Калькулятор подбора перемычек",
+          "name": "10 · Спецификация перемычек для проёма",
           "url": "/tools/lintels/",
           "primary": false,
           "status": "",
@@ -126,7 +126,7 @@
         },
         {
           "id": "temperature-joints",
-          "name": "11 · Калькулятор температурно-усадочных швов",
+          "name": "11 · Расчет расстояний между температурно-усадочными швами",
           "url": "/tools/temperature-joints/",
           "primary": false,
           "status": "",
@@ -134,7 +134,7 @@
         },
         {
           "id": "rebar-cutting",
-          "name": "12 · Калькулятор раскроя арматуры",
+          "name": "12 · Раскрой арматуры",
           "url": "/tools/rebar-cutting/",
           "primary": false,
           "status": "",
