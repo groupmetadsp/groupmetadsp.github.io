@@ -54,7 +54,7 @@
         },
         {
           "id": "parking-comparison",
-          "name": "05 · Сравнение паркингов",
+          "name": "05 · Сравнение автостоянок: подземная vs надземная",
           "url": "/tools/parking-comparison/",
           "primary": false,
           "status": "verified",

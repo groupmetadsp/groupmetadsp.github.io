@@ -7,7 +7,7 @@ const PLATFORM_TOOLS=[
   {id:'floor-configurator',name:'02 · Конфигуратор этажа',url:'/tools/floor-configurator/',status:'verified'},
   {id:'meta-massing',name:'03 · Мета Массинг',url:'/tools/meta-massing/',status:'verified'},
   {id:'above-ground-parking',name:'04 · Конфигуратор подземной автостоянки',url:'/tools/meta-parking/',status:'verified'},
-  {id:'parking-comparison',name:'05 · Сравнение паркингов',url:'/tools/parking-comparison/',status:'verified'},
+  {id:'parking-comparison',name:'05 · Сравнение автостоянок: подземная vs надземная',url:'/tools/parking-comparison/',status:'verified'},
   {id:'building-height',name:'06 · Калькулятор этажности и высоты здания',url:'/tools/building-height/',status:'verified'},
   {id:'surface-parking-configurator',name:'07 · Конфигуратор наземной автостоянки',url:'/tools/surface-parking-configurator/',status:'verified'},
   {id:'massing-platforms',name:'08 · Платформы для массинга · LITE / FULL',url:'/tools/massing-platforms/',status:'verified'}
