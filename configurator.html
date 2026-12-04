@@ -285,7 +285,7 @@ html.embedded header::after{content:"";order:-1;width:32px;height:32px;border-ra
  <div class="layout-dialog">
   <div class="layout-dialog-head">
    <div><h2 id="layoutTitle">Варианты компоновки этажа</h2><div id="layoutCount" class="layout-small">Поиск вариантов…</div></div>
-   <div class="layout-controls"><label class="layout-small" for="layoutSort">Сортировать:</label><select id="layoutSort"><option value="sale">Максимальная площадь квартир на этаже</option><option value="average">Ближе к средней площади квартиры из секции</option><option value="gross">Минимальная строительная площадь этажа</option></select><button id="layoutClose" class="layout-close" type="button" aria-label="Закрыть">✕</button></div>
+   <div class="layout-controls"><label class="layout-small" for="layoutSort">Сортировать:</label><select id="layoutSort"><option value="sale">Максимальная площадь квартир на этаже</option><option value="average">Ближе к заданной средней площади</option><option value="gross">Минимальная строительная площадь этажа</option></select><button id="layoutClose" class="layout-close" type="button" aria-label="Закрыть">✕</button></div>
   </div>
   <div class="layout-list" id="layoutScroll"><div id="layoutTiles" class="layout-grid"></div></div>
   <div class="layout-footer"><span id="layoutStatus">Показаны найденные варианты. Поиск не является математическим перебором всех комбинаций.</span><button class="layout-more" id="layoutMore" type="button">Найти ещё варианты</button></div>
@@ -294,8 +294,8 @@ html.embedded header::after{content:"";order:-1;width:32px;height:32px;border-ra
 <script src="catalog/catalog-data.js?v=50"></script>
 <script>
 var APARTMENTS=[
-{id:"2483828",type:"4С",name:"4С_(7.5+1.5+7.7)-4.2 (+2.7)",area:72,w:6719,d:16700,p27m:0,p27p:1,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,specialEndPair:1,pts:[[6719,16700],[2259,16700],[2259,10700],[559,10700],[559,9000],[0,9000],[0,4825],[2704,4825],[2704,0],[6719,0]]},
-{id:"2505212",type:"1К/2С",name:"1К/2С_7.0х6.5 (-2.7)",area:32,w:5875,d:7700,p27m:1,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,specialEndPair:1,pts:[[0,0],[4120,0],[4120,1710],[5875,1710],[5875,7700],[0,7700]]},
+{id:"2483828",type:"4С",name:"4С_(7.5+1.5+7.7)-4.2 (+2.7)",area:72,w:6719,d:16700,p27m:0,p27p:1,p23m:0,p23p:0,torec:1,torec15:0,torecN:0,specialEndPair:1,revitOType:1,ignoreDepthFilter:1,pairName:"1К/2С_7.0х6.5 (-2.7)",platformTypes:["О","Т","Г"],pts:[[6719,16700],[2259,16700],[2259,10700],[559,10700],[559,9000],[0,9000],[0,4825],[2704,4825],[2704,0],[6719,0]]},
+{id:"2505212",type:"1К/2С",name:"1К/2С_7.0х6.5 (-2.7)",area:32,w:5875,d:7700,p27m:1,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,specialEndPair:1,ignoreDepthFilter:1,pairName:"4С_(7.5+1.5+7.7)-4.2 (+2.7)",platformTypes:["О","Т","Г","Н"],doorSide:"minY",sharedWallSide:"maxY",pts:[[0,0],[4120,0],[4120,1710],[5875,1710],[5875,7700],[0,7700]]},
 {id:"1363169",type:"1С",name:"1С_7.0х3.6",area:20,w:3600,d:7000,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,pts:[[3600,0],[0,0],[0,7000],[635,7000],[635,6730],[1530,6730],[1530,7000],[3600,7000]]},
 {id:"1373181",type:"1С",name:"1С_7.0х3.8",area:21,w:3800,d:7000,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,pts:[[3800,0],[0,0],[0,7000],[500,7000],[500,6730],[1490,6730],[1490,7000],[3800,7000]]},
 {id:"1536965",type:"1С",name:"1С_7.5х3.6",area:22,w:3600,d:7500,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,pts:[[3600,0],[0,0],[0,7500],[635,7500],[635,7230],[1530,7230],[1530,7500],[3600,7500]]},
@@ -410,7 +410,7 @@ var APARTMENTS=[
 {id:"2705596-m",type:"1К/2С",name:"1К/2С_7.5х6.0 (О-т-1) · зеркало",area:33,w:6455,d:7710,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,otype:1,oax:3180,oay:4450,ocor:"br",pts:[[6455,0],[0,0],[0,4450],[3180,4450],[3180,7710],[6455,7710]]},
 {id:"2705748",type:"1К/2С",name:"1К/2С_7.5х6.0 (О-т-2)",area:34,w:6625,d:7310,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,otype:1,oax:3445,oay:3220,ocor:"tl",pts:[[0,0],[3445,0],[3445,3220],[6625,3220],[6625,7310],[0,7310]]},
 {id:"2705748-m",type:"1К/2С",name:"1К/2С_7.5х6.0 (О-т-2) · зеркало",area:34,w:6625,d:7310,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,otype:1,oax:3180,oay:3220,ocor:"tr",pts:[[6625,0],[3180,0],[3180,3220],[0,3220],[0,7310],[6625,7310]]},
-{id:"2728563",type:"3С",name:"3С_7.7+1.5х3.5 (+2.7)",area:57,w:8545,d:11285,p27m:0,p27p:1,p23m:0,p23p:0,torec:0,torec15:0,torecN:1,walls:[{t:"in",material:"ADSK_Платформа_внутренняя стена",x0:0,y0:11285,x1:8545,y1:11285},{t:"out",material:"ADSK_Платформа_наружная стена",x0:0,y0:0,x1:0,y1:11285},{t:"out",material:"ADSK_Платформа_наружная стена",x0:0,y0:0,x1:3800,y1:0}],pts:[[3800,5000],[6500,5000],[6500,7710],[8545,7710],[8545,11285],[0,11285],[0,0],[3800,0]]},
+{id:"2728563",type:"3С",name:"3С_7.7+1.5х3.5 (+2.7)",area:57,w:8545,d:11285,p27m:0,p27p:1,p23m:0,p23p:0,pairD:7700,torec:0,torec15:0,torecN:1,walls:[{t:"in",material:"ADSK_Платформа_внутренняя стена",x0:0,y0:11285,x1:8545,y1:11285},{t:"out",material:"ADSK_Платформа_наружная стена",x0:0,y0:0,x1:0,y1:11285},{t:"out",material:"ADSK_Платформа_наружная стена",x0:0,y0:0,x1:3800,y1:0}],pts:[[3800,5000],[6500,5000],[6500,7710],[8545,7710],[8545,11285],[0,11285],[0,0],[3800,0]]},
 {id:"2730078",type:"4С",name:"4С_7.5+1.5х6.5",area:69,w:8545,d:11325,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:1,walls:[{t:"in",material:"ADSK_Платформа_внутренняя стена",x0:0,y0:0,x1:8545,y1:0},{t:"out",material:"ADSK_Платформа_наружная стена",x0:0,y0:11325,x1:6500,y1:11325},{t:"out",material:"ADSK_Платформа_наружная стена",x0:0,y0:0,x1:0,y1:11325}],pts:[[8545,0],[8545,3625],[6500,3625],[6500,11325],[0,11325],[0,0]]},
 ];
 
@@ -435,7 +435,7 @@ var areaRanges={"1С":[19,29],"1К/2С":[31,41],"3С":[42,74],"4С":[72,85]};
 function getAreaRange(t){return areaRanges[t]||[20,90];}
 function setAreaRange(t,mn,mx){if(!areaRanges[t])areaRanges[t]=[20,90];if(mn!==null)areaRanges[t][0]=parseInt(mn);if(mx!==null)areaRanges[t][1]=parseInt(mx);}
 var META_SECTION_CONTEXT=null;
-var constraints={aptCount:14,areaMin:550,areaMax:700,floorLen:50,floorWid:17,mopType:"",mopId:"",strict:{length:false,width:false,mopType:false,profile:false},
+var constraints={aptCount:14,areaMin:550,areaMax:700,averageMin:35,averageMax:45,floorLen:50,floorWid:17,mopType:"",mopId:"",strict:{length:false,width:false,mopType:false,profile:false,average:false},
   // profileTypes — галочки у слайдеров "Квартирный профиль (%)" (заменили собой единый чекбокс "Доли
   // квартир"): какие типы вообще допустимы к подбору + их доли используются как веса. Пусто = без
   // ограничения (все 4 типа, равновероятно, ровно как было при снятой галочке "Доли квартир" раньше).
@@ -450,6 +450,17 @@ function saveConstraint(key,val){constraints[key]=parseFloat(val)||constraints[k
 // которое composeFloor() обязан выдержать точно. Без галочки значение НЕ используется даже как ориентир —
 // так попросила пользователь при переходе на единую кнопку компоновки.
 function toggleStrict(key,checked){constraints.strict[key]=!!checked;}
+function averageConstraintRange(){
+  var a=Number(constraints.averageMin),b=Number(constraints.averageMax);
+  if(!isFinite(a))a=0;if(!isFinite(b))b=a;
+  return a<=b?[a,b]:[b,a];
+}
+function averageConstraintTarget(){var r=averageConstraintRange();return(r[0]+r[1])/2;}
+function averageConstraintOk(value){
+  if(!constraints.strict.average)return true;
+  var r=averageConstraintRange(),v=Number(value);
+  return isFinite(v)&&v>=r[0]-0.001&&v<=r[1]+0.001;
+}
 function saveMopTypeConstraint(val){constraints.mopType=val;}
 // Галочка у слайдера типа в "Квартирном профиле": добавляет/убирает тип из constraints.profileTypes,
 // не больше 3 одновременно (при попытке отметить 4-й — галочка сбрасывается обратно, чекбокс визуально
@@ -626,6 +637,7 @@ function isOType(apt){return !!(apt&&O_TYPE_ONLY_IDS[apt.id]);}
 // Справа используется исходная Revit-компоновка,
 // слева весь узел зеркалится по горизонтали, поэтому наружный торец остаётся прямым.
 var UNIVERSAL_END_PAIR={fourId:"2483828",cut1700Id:"2505212",d:16700,corridor:1500,tol:500,dockTol:200};
+var UNIVERSAL_END_CURSOR=0;
 function isUniversalEndPairForm(apt){return !!(apt&&apt.specialEndPair);}
 function universalEndPairMopOk(mopType){return mopType==="О"||mopType==="Т"||mopType==="Г";}
 // Положение партнёра определяется по фактическим контурам, а не по числу «−2.7» в имени.
@@ -638,6 +650,9 @@ function specialEndPairGeometry(four,cut,depth,cutYOverride){
   function spanAtY(pts,y){var xs=[];for(var i=0;i<pts.length;i++){var a=pts[i],b=pts[(i+1)%pts.length],y0=a[1],y1=b[1];if(Math.abs(y1-y0)<0.001)continue;if(y>=Math.min(y0,y1)&&y<Math.max(y0,y1))xs.push(a[0]+(b[0]-a[0])*(y-y0)/(y1-y0));}if(xs.length<2)return null;return{min:Math.min.apply(null,xs),max:Math.max.apply(null,xs)};}
   var best=null;
   [[false,false],[true,false],[false,true],[true,true]].forEach(function(mm){
+    // У 1К/2С_7.0х6.5 (-2.7) входная дверь считана из Revit на локальной грани minY.
+    // В нижнем ряду minY обязана смотреть в коридор; зеркалирование по Y разворачивало дверь на фасад.
+    if(cut.doorSide==="minY"&&cutY>=depth.top&&mm[1])return;
     var cp=mapped(cut.pts,cut.w,cut.d,mm[0],mm[1]),breaks=[cutY,cutY+cut.d];
     four.pts.forEach(function(p){if(p[1]>cutY&&p[1]<cutY+cut.d)breaks.push(p[1]);});
     cp.forEach(function(p){var y=p[1]+cutY;if(y>cutY&&y<cutY+cut.d)breaks.push(y);});
@@ -662,9 +677,10 @@ function specialEndNodeGeometry(four,topCut,bottomCut,depth){
 function universalEndPairDepthChoice(topSet,botSet){
   // Ориентация 4С задана её фактическим контуром: 7,5 + 1,5 + 7,7 = 16,7 м.
   // Менять стороны местами нельзя: узел 1700 мм тогда попадает на неверный ряд.
-  var topAllowed=!topSet||!topSet.length||topSet.map(Number).indexOf(7500)>=0;
-  var botAllowed=!botSet||!botSet.length||botSet.map(Number).indexOf(7700)>=0;
-  return topAllowed&&botAllowed?{top:7500,bot:7700,total:16700,diff:0}:null;
+  // Параметры Revit определяют эту форму как атомарный торцевой узель: [Торец]=да, [О-тип]=да,
+  // [Пара 2.7 +]=да, [Пара]="1К/2С_7.0х6.5 (-2.7)". Поэтому пользовательские фильтры глубины
+  // topSet/botSet на неё и на её обязательного партнёра не распространяются.
+  return{top:7500,bot:7700,total:16700,diff:0,ignoreDepthFilter:true};
 }
 function mopTypeOk(apt){
   if(isUniversalEndPairForm(apt))return false; // только в составе атомарного торцевого узла
@@ -724,6 +740,10 @@ var COMPO_PAIR_D=["2728563","2730078"];
 function isCompoForm(apt){return !!(apt&&(apt.id===COMPO_PAIR[0]||apt.id===COMPO_PAIR[1]||apt.id===COMPO_PAIR_D[0]||apt.id===COMPO_PAIR_D[1]));}
 var COMPO_DY=11132;
 var COMPO_DY_D=11285;
+// Рабочая линия примыкания продольных рядов к новой паре D проходит по ступени x=6500,
+// а не по полному габариту 8545. Разница 2045 мм — это карман формы, в который должны заходить
+// соседние квартиры; считать его свободным зазором нельзя.
+var COMPO_D_ROW_JOIN=6500;
 // --- Четыре схемы заполнения торца Н-типа на всю глубину (правило пользователя) ---
 // A: 2 квартиры 3С            — 2390608 + 2391412, нахлёст ступени 1400 (dy=11132, выведено из покраски)
 // D: 4С(Торец Н) + 3С торец   — стопка встык на всю глубину
@@ -741,6 +761,9 @@ var COMPO_DY_D=11285;
 // 7180мм у 2640745 против 3600+3590=7190 у пары 1С (схема B, расхождение 30 и 10мм); просвет 6030мм у
 // 2309747 против 5690 у 1К/2С_5.7х10.6 (схема C, расхождение 340мм).
 var COMPO_PAIR_TOL=500;
+// Циклический выбор не даёт редкой, но валидной схеме (в частности D с 4С) исчезнуть
+// из выдачи из-за чисто случайного выбора на ограниченном числе попыток.
+var COMPO_SCHEME_CURSOR=0;
 var COMPO_MID_B=["1812050","2227155"];  // две 1С с тегом Торец Н, стыкуются встык (проверено совмещением граней)
 var COMPO_MID_C="2161274";              // 1К/2С_5.7х10.6 с тегом Торец Н
 // Типы, допустимые на ТОРЦЕВОЙ стороне схемы C (вторая сторона всегда 3С без +1.5, её ставит build3CEndUnit).
@@ -1044,19 +1067,29 @@ var END_TOREC_NOSHIFT="torec0";
 // pairD, см. getPairInfo). Стыкуются они штатным нахлёстом 2300мм — как любая пара выступ/вырез. Грань
 // привязки пользователь разрешила определять с погрешностью ("грань стыковки и привязки на графике
 // допустимо определять с погрешностью").
-var END_COMPO_PAIR="compopair";
+var END_COMPO_PAIR="compopair",END_COMPO_PAIR_23="compopair23",END_COMPO_PAIR_27="compopair27";
 var COMPO_ROW_PAIR=true;
-function buildCompoPairUnit(remaining,maxDepth,fromRight){
-  var t=fA(COMPO_PAIR[1]);
-  // Адресный партнёр, заданный пользователем для этой грани узла: только
-  // 1К/2С_7.0х6.5 (-2.7), а не случайная квартира с похожей меткой.
-  var f=fA(UNIVERSAL_END_PAIR.cut1700Id);
-  var ov=2700;
-  if(!t||!f||f.w>remaining+ov||maxDepth&&f.d>maxDepth||!typeAllowed(f.type))return null;
+function buildCompoPairUnit(remaining,maxDepth,fromRight,projection){
+  var is27=projection===2.7,t=fA(is27?COMPO_PAIR_D[0]:COMPO_PAIR[1]),pi=getPairInfo(t);
+  if(!t||!pi||Math.abs(pi.proj-projection)>0.05)return null;
+  var pool=APARTMENTS.filter(function(a){
+    var ai=getPairInfo(a);
+    return ai&&ai.sign==="-"&&Math.abs(ai.proj-projection)<0.05&&Math.abs(ai.width-pi.width)<=PAIR_DEPTH_TOL&&!isTorec(a)&&!isOType(a)&&!H_TYPE_ONLY_IDS[a.id]&&typeAllowed(a.type)&&(!maxDepth||a.d<=maxDepth);
+  });
+  // Для нового торца D Revit прямо задаёт ответную форму 1К/2С_7.0х6.5 (-2.7).
+  // Она остаётся первой в списке, но при её запрете фильтрами допустим другой модуль −2.7 той же глубины.
+  if(is27){var exact=fA(UNIVERSAL_END_PAIR.cut1700Id);if(exact&&typeAllowed(exact.type)&&(!maxDepth||exact.d<=maxDepth))pool.unshift(exact);}
+  if(!pool.length)return null;
+  pool.sort(function(a,b){
+    if(is27){var ae=String(a.id)===UNIVERSAL_END_PAIR.cut1700Id,be=String(b.id)===UNIVERSAL_END_PAIR.cut1700Id;if(ae!==be)return ae?-1:1;}
+    return Math.abs((remaining+projection*1000)-a.w)-Math.abs((remaining+projection*1000)-b.w);
+  });
+  var f=pool[0],ov=Math.round(projection*1000);
+  if(!f||f.w>remaining+ov)return null;
   // Слева партнёр сдвигается в узел обычным back. Справа ряд должен закончиться
   // полным партнёром, а сам узел будет сдвинут на ov навстречу ряду (см. compWR):
   // иначе сдвиг back оттаскивал бы партнёра от правого торца, оставляя зазор.
-  return{forms:[f],back:[fromRight?0:ov],mx:[!!fromRight],ysh:[0],w:fromRight?f.w:(f.w-ov)};
+  return{forms:[f],back:[fromRight?0:ov],mx:[!!fromRight],ysh:[0],w:fromRight?f.w:(f.w-ov),nodeProjection:ov};
 }
 // Подбор той самой квартиры 3С на край ряда, противоположный торцу. Берём НЕпомеченную (без p27/p23) форму,
 // чтобы она садилась встык с соседом без бампа/выреза, смотрящего в пустоту за торцом здания (тот же дефект,
@@ -1303,7 +1336,7 @@ function buildSideRowWithTorec(targetWidth,maxDepth,leftEnd,rightEnd){
   var leftUnit=null,rightUnit=null;
   // Гасит сдвиг внутрь этажа у уже собранного торцевого юнита (см. END_TOREC_NOSHIFT).
   function noShift(u){if(u&&u.ysh)for(var i=0;i<u.ysh.length;i++)u.ysh[i]=0;return u;}
-  if(leftEnd===END_COMPO_PAIR){leftUnit=buildCompoPairUnit(remaining,maxDepth,false);if(leftUnit)remaining-=leftUnit.w;}
+  if(leftEnd===END_COMPO_PAIR||leftEnd===END_COMPO_PAIR_23||leftEnd===END_COMPO_PAIR_27){leftUnit=buildCompoPairUnit(remaining,maxDepth,false,leftEnd===END_COMPO_PAIR_27?2.7:2.3);if(leftUnit)remaining-=leftUnit.w;}
   else if(leftEnd===END_C3){leftUnit=build3CEndUnit(remaining,maxDepth);if(leftUnit)remaining-=leftUnit.w;}
   else if(leftEnd===END_G_CORNER){leftUnit=buildGCornerUnit(remaining,maxDepth,false);if(leftUnit)remaining-=leftUnit.w;}
   else if(leftEnd===END_G_TOREC){leftUnit=buildGEndTorecUnit(remaining,maxDepth,false);if(leftUnit)remaining-=leftUnit.w;}
@@ -1311,7 +1344,7 @@ function buildSideRowWithTorec(targetWidth,maxDepth,leftEnd,rightEnd){
   else if(leftEnd){leftUnit=buildEndUnit(remaining,maxDepth,false,leftEnd===END_TOREC_3C?["3С"]:(leftEnd===END_TOREC_NOSHIFT?COMPO_C_TOREC_TYPES:null));if(leftEnd===END_TOREC_NOSHIFT)noShift(leftUnit);if(leftUnit)remaining-=leftUnit.w;}
   // На правом конце партнёр ставится последним в ряду без back; требуемый нахлёст создаётся
   // сдвигом самого составного узла влево на 2.3 м. Так остальные квартиры ряда не уезжают.
-  if(rightEnd===END_COMPO_PAIR){rightUnit=buildCompoPairUnit(remaining,maxDepth,true);if(rightUnit)remaining-=rightUnit.w;}
+  if(rightEnd===END_COMPO_PAIR||rightEnd===END_COMPO_PAIR_23||rightEnd===END_COMPO_PAIR_27){rightUnit=buildCompoPairUnit(remaining,maxDepth,true,rightEnd===END_COMPO_PAIR_27?2.7:2.3);if(rightUnit)remaining-=rightUnit.w;}
   else if(rightEnd===END_C3){rightUnit=build3CEndUnit(remaining,maxDepth);if(rightUnit)remaining-=rightUnit.w;}
   else if(rightEnd===END_G_CORNER){rightUnit=buildGCornerUnit(remaining,maxDepth,true);if(rightUnit)remaining-=rightUnit.w;}
   else if(rightEnd===END_G_TOREC){rightUnit=buildGEndTorecUnit(remaining,maxDepth,true);if(rightUnit)remaining-=rightUnit.w;}
@@ -1342,6 +1375,11 @@ function buildSideRowWithTorec(targetWidth,maxDepth,leftEnd,rightEnd){
   if(leftUnit&&leftUnit.relaxedCorner)for(var li=0;li<leftUnit.forms.length;li++)fallbackCornerIndices.push(li);
   var rightOffset=(leftUnit&&leftUnit.forms?leftUnit.forms.length:0)+fr.forms.length;
   if(rightUnit&&rightUnit.relaxedCorner)for(var ri=0;ri<rightUnit.forms.length;ri++)fallbackCornerIndices.push(rightOffset+ri);
+  // У крайней квартиры вход всегда обращён к МОП: на левом конце — вправо,
+  // на правом — влево. mx отражает только форму квартиры внутри её габарита,
+  // поэтому длина ряда и стыковочные координаты не меняются.
+  if(forms.length&&leftEnd)mx[0]=false;
+  if(forms.length&&rightEnd)mx[forms.length-1]=true;
   return{forms:forms,back:back,mx:mx,ysh:ysh,fallbackCornerIndices:fallbackCornerIndices,
     gEndTorecIndex:leftUnit&&leftUnit.gEndRole==="torec"?0:(rightUnit&&rightUnit.gEndRole==="torec"?forms.length-1:-1),
     gEndMateIndex:leftUnit&&leftUnit.gEndRole==="mate"?0:(rightUnit&&rightUnit.gEndRole==="mate"?forms.length-1:-1),
@@ -1807,6 +1845,9 @@ function composeFloor(){
   // Отмеченные типы квартир являются обязательным фильтром состава; пустой список допускает все типы.
   // Проценты слайдеров задают доли среди допущенных типов.
   var selectedTypes=(constraints.profileTypes&&constraints.profileTypes.length)?constraints.profileTypes.slice():null;
+  // Без галочки диапазон средней площади — ориентир сортировки. С галочкой тот же диапазон становится
+  // обязательным фильтром в addLayoutOption(), поэтому неподходящие варианты в выдачу не попадают.
+  if(!META_SECTION_CONTEXT)LAYOUT_TARGET_AVERAGE=averageConstraintTarget();
   ACTIVE_TYPES=selectedTypes?selectedTypes.slice():null;
   PROFILE_ACTIVE=true;
   var lengthMode=!!constraints.strict.length;
@@ -1837,7 +1878,9 @@ function composeFloor(){
     var specialPair=null,specialDepth=universalEndPairDepthChoice(depthTop,depthBot);
     // 4С — один из вариантов торца, а не обязательный модуль каждой компоновки. При разрешённых
     // 3С половина поисков остаётся обычной торцевой схеме (две 3С); если 3С запрещена, 4С не гасим.
-    var chooseFourEnd=typeAllowed("4С")&&(!typeAllowed("3С")||Math.random()<0.5);
+    // Чередуем обычный торец и 4С-узел детерминированно: за один поиск вариантов О/Т обязательно
+    // проверяются обе ветки, а не только та, которую случайно выбрал Math.random().
+    var chooseFourEnd=typeAllowed("4С")&&(!typeAllowed("3С")||(UNIVERSAL_END_CURSOR++%2===0));
     if(universalEndPairMopOk(CURRENT_MOP_TYPE)&&specialDepth&&chooseFourEnd&&typeAllowed("1К/2С")){
       var xSegs=segs.filter(function(s){return (s.axis||"x")==="x";});
       function exteriorRows(side){
@@ -2192,8 +2235,8 @@ function composeFloor(){
         // на y=11285, внутренняя грань 4С — те же 8545 мм на y=0 и противоположную нормаль. При dy=11285
         // они совпадают плоскость-в-плоскость; зазор и нахлёст равны нулю.
         var d3=fA(COMPO_PAIR_D[0]),d4=fA(COMPO_PAIR_D[1]);
-        var sd=(d3&&d4&&(!maxDepth||(d3.d<=maxDepth&&d4.d<=maxDepth)))
-          ?{mods:[{f:d3,dy:0},{f:d4,dy:COMPO_DY_D}],w:8545,depth:d3.d+d4.d}:null;
+        var sd=(d3&&d4&&typeAllowed(d3.type)&&typeAllowed(d4.type)&&(!maxDepth||(d3.d<=maxDepth&&d4.d<=maxDepth)))
+          ?{mods:[{f:d3,dy:0},{f:d4,dy:COMPO_DY_D}],w:COMPO_D_ROW_JOIN,depth:d3.d+d4.d}:null;
         if(sd)stacks.push({kind:"D",mods:sd.mods,w:sd.w,depth:sd.depth});
         // Место у торца: узел обязан уместиться ДО ЛЛУ — ядро неприкосновенно, а у части Н-типов (напр.
         // 2309747) ЛЛУ занимает почти всю ширину МОП, и на коротком этаже узел налезал на него углом
@@ -2204,8 +2247,14 @@ function composeFloor(){
         // Запас 800мм к требуемому просвету: решение о схеме принимается ДО сборки рядов, а ряд может
         // недобрать/перебрать цель на свой допуск (600мм) и сдвинуть блок — без запаса узел изредка
         // упирался в ЛЛУ и снимался защитой уже при размещении (1 прогон из 116 оставался без торца).
-        var FIT_MARGIN=800;
-        function fits(w){return{l:gapL>=w+FIT_MARGIN,r:gapR>=w+FIT_MARGIN};}
+        var FIT_MARGIN=800,COMPO_D_OUTWARD_SHIFT=1000;
+        function fitsCandidate(c){
+          // Для проверенной Revit-пары D допускается тот же сдвиг наружу до 1 м, который
+          // уже проверяется по факту при размещении. Прежний запас 800 мм снимал схему ещё до этой
+          // проверки: на Н-типе 2309747 не хватало 0.86–0.90 м, что укладывается в разрешённый предел.
+          var reserve=c.kind==="D"?-COMPO_D_OUTWARD_SHIFT:FIT_MARGIN;
+          return{l:gapL>=c.w+reserve,r:gapR>=c.w+reserve};
+        }
         // Серединные схемы (B/C) предпочтительнее: они не режут длину ряда и оставляют рядам их крайние
         // квартиры, как и описано в правиле. Стопка (A/D) идёт, когда серединная схема к этому МОП не
         // подходит по просвету.
@@ -2236,11 +2285,12 @@ function composeFloor(){
         function pickFor(isLeft){
           var pool=[];
           for(var i=0;i<cand.length;i++){
-            var fm=fits(cand[i].w);
+            var fm=fitsCandidate(cand[i]);
             if(isLeft?fm.l:fm.r)pool.push(cand[i]);
           }
           if(!pool.length)return null;
-          var c=pool[Math.floor(Math.random()*pool.length)];
+          // Каждая допущенная схема последовательно попадает в поиск; случайность остаётся внутри рядов.
+          var c=pool[COMPO_SCHEME_CURSOR++%pool.length];
           return{kind:c.kind,mid:c.mid,mods:c.mods,w:c.w,depth:c.depth,gap:c.gap,noShift:c.noShift,left:isLeft};
         }
         compoL=pickFor(true);
@@ -2251,8 +2301,14 @@ function composeFloor(){
       // Справа верхний модуль схемы A (+2.3) получает рядового партнёра (-2.3).
       // Поэтому эффективная ширина узла меньше на нахлёст: узел сдвигается к ряду,
       // а не остаётся на номинальной дистанции от ближайшей квартиры.
-      var compoRightPair=!!(COMPO_ROW_PAIR&&compoR&&!compoR.mid&&compoR.mods&&compoR.mods.length&&compoR.mods[0].f&&compoR.mods[0].f.id===COMPO_PAIR[1]);
-      var compWR=(compoR&&!compoR.mid)?Math.max(0,compoR.w-(compoRightPair?2300:0)):0;
+      function compoRowProjection(c){
+        if(!COMPO_ROW_PAIR||!c||c.mid||!c.mods||!c.mods.length||!c.mods[0].f)return 0;
+        if(c.mods[0].f.id===COMPO_PAIR[1])return 2300;
+        if(c.mods[0].f.id===COMPO_PAIR_D[0])return 2700;
+        return 0;
+      }
+      var compoRightProjection=compoRowProjection(compoR);
+      var compWR=(compoR&&!compoR.mid)?Math.max(0,compoR.w-compoRightProjection):0;
       var compW=compWL+compWR;
       // Сторона, проигравшая жребий на данном конце, получает не "ничего", а квартиру 3С (END_C3) —
       // оба конца здесь настоящие края здания (простые сегменты без угла и без обхода ЛЛУ).
@@ -2276,9 +2332,10 @@ function composeFloor(){
         // сторонах, нижний ряд заходит партнёром на хвост нижнего модуля (пересечение контуров ~1.0 м²,
         // 11-17 случаев на 2309747). Поэтому партнёр (-2.3) ставится только в ряд, смежный с (+2.3).
         if(here&&!c.mid){
-          if(COMPO_ROW_PAIR&&c.mods&&c.mods.length&&c.mods[0].f&&c.mods[0].f.id===COMPO_PAIR[1]){
+          if(COMPO_ROW_PAIR&&c.mods&&c.mods.length&&c.mods[0].f){
             var thisDir=sideIsA?segA.dir:segB.dir;
-            if(thisDir<0)return END_COMPO_PAIR;
+            if(thisDir<0&&c.mods[0].f.id===COMPO_PAIR[1])return END_COMPO_PAIR_23;
+            if(thisDir<0&&c.mods[0].f.id===COMPO_PAIR_D[0])return END_COMPO_PAIR_27;
           }
           return false;
         }
@@ -2787,8 +2844,11 @@ function composeFloor(){
     if(specialPair){
       var pairFour=fA(UNIVERSAL_END_PAIR.fourId),pairTopCut=specialPair.topPartner,pairBottomCut=specialPair.bottomPartner,segKeys={};
       specialPair.segments.forEach(function(s){segKeys[String(s.segId)]=1;});
+      // Строки О/Т раньше не попадали в gHorizontalRows (туда записывались только угловые ветки Г-типа),
+      // поэтому корректно собранный 4С-узел не доходил до постановки и исчезал из списка вариантов.
+      // Создаём строки прямо из выбранных сегментов и считаем их фактические границы по размещённым квартирам.
       var rows={};
-      Object.keys(gHorizontalRows).forEach(function(k){var gr=gHorizontalRows[k];rows[k]={items:[],min:gr.min,max:gr.max,seg:gr.seg};});
+      specialPair.segments.forEach(function(s){rows[String(s.segId)]={items:[],min:Infinity,max:-Infinity,seg:s};});
       for(var spi=0;spi<localPlaced.length;spi++){
         var spp=localPlaced[spi];
         if(spp.kind!=="apt"||spp.rowAxis!=="x"||!segKeys[String(spp.segId)])continue;
@@ -2797,7 +2857,7 @@ function composeFloor(){
         if(!rb.seg)for(var rs=0;rs<specialPair.segments.length;rs++)if(String(specialPair.segments[rs].segId)===rk){rb.seg=specialPair.segments[rs];break;}
         rb.items.push(spp);rb.min=Math.min(rb.min,spp.x);rb.max=Math.max(rb.max,spp.x+spf.w);
       }
-      var rowList=Object.keys(rows).map(function(k){return rows[k];}).filter(function(r){return !!r.seg;});
+      var rowList=Object.keys(rows).map(function(k){return rows[k];}).filter(function(r){return !!r.seg&&isFinite(r.min)&&isFinite(r.max);});
       if(pairFour&&pairTopCut&&pairBottomCut&&rowList.length>=2){
         var topRow=null,botRow=null;
         for(var rli=0;rli<rowList.length;rli++){if(rowList[rli].seg&&rowList[rli].seg.dir<0)topRow=rowList[rli];if(rowList[rli].seg&&rowList[rli].seg.dir>0)botRow=rowList[rli];}
@@ -2869,6 +2929,22 @@ function composeFloor(){
           }
           }
         }
+      }
+    }
+    // Центрируем ЛЛУ ПОСЛЕ постановки одностороннего 4С-узла. До этого шага менять mop.x нельзя:
+    // координаты карманов О-типа и крыльев Т-типа строятся от МОП, и преждевременный сдвиг ломал саму
+    // стыковку узла. Здесь вся квартирная геометрия уже зафиксирована; МОП можно поставить под её фактический
+    // центр, сохранив правило отклонения оси ЛЛУ не более 3 м без ослабления фильтра.
+    if(specialPair&&specialPair.placed&&!isGType&&lluBB){
+      var aptMinX=Infinity,aptMaxX=-Infinity;
+      for(var cmi=0;cmi<localPlaced.length;cmi++){
+        var cmp=localPlaced[cmi];if(cmp.kind!=="apt")continue;
+        var cmf=fA(cmp.fid);if(!cmf)continue;
+        var cmd=formDims(cmp);aptMinX=Math.min(aptMinX,cmp.x);aptMaxX=Math.max(aptMaxX,cmp.x+cmd.w);
+      }
+      if(isFinite(aptMinX)&&isFinite(aptMaxX)){
+        var targetAxis=(aptMinX+aptMaxX)/2,currentAxis=mop.x+(lluBB.minx+lluBB.maxx)/2;
+        mop.x+=targetAxis-currentAxis;
       }
     }
     // Итоговый X-габарит считаем по фактической геометрии, т.к. торцевой узел стоит за пределами
@@ -4607,8 +4683,9 @@ function showAutoPanel(){
   h+='<div id="g-depth-hint" style="display:none;font-size:9px;color:var(--text-muted);line-height:1.4;margin:5px 0">Для Г-типа: «1 сторона» — внешний фасад и внешний угол; «2 сторона» — внутренняя сторона Г-образного коридора. Учитывается на обоих плечах.</div>';
   h+='</div><div class="divider"></div>';
   h+='<div id="massing-section-note" class="statusline" style="display:none;margin:0 0 8px"></div><div class="pr"><div class="pk">Компоновка этажа</div>';
-  h+='<div style="font-size:9px;color:var(--text-muted);line-height:1.4;margin-bottom:6px">Диапазон площади действует всегда. Галочки у других параметров включают обязательные ограничения.</div>';
+  h+='<div style="font-size:9px;color:var(--text-muted);line-height:1.4;margin-bottom:6px">Диапазон площади этажа действует всегда. Диапазон средней площади без галочки используется для сортировки, с галочкой — как обязательное условие.</div>';
   h+='<div class="constr-row"><label>S от:</label><input type="number" id="area-min" min="100" max="5000" value="'+constraints.areaMin+'" step="10" onchange="saveConstraint(\'areaMin\',this.value)"> \u2014 <span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><label>до:</label><input type="number" id="area-max" min="100" max="5000" value='+"'"+constraints.areaMax+"'"+' step="10" onchange="saveConstraint(\'areaMax\',this.value)"> м\u00b2</span></div>';
+  h+='<div class="constr-row"><input type="checkbox" id="strict-average" style="margin-right:4px" '+(constraints.strict.average?"checked":"")+' onchange="toggleStrict(\'average\',this.checked)"><label>Средняя S от:</label><input type="number" id="average-min" min="15" max="200" value="'+constraints.averageMin+'" step="1" onchange="saveConstraint(\'averageMin\',this.value)"> \u2014 <span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap"><label>до:</label><input type="number" id="average-max" min="15" max="200" value='+"'"+constraints.averageMax+"'"+' step="1" onchange="saveConstraint(\'averageMax\',this.value)"> м\u00b2</span></div>';
   h+='<div class="constr-row"><input type="checkbox" id="strict-length" style="margin-right:4px" '+(constraints.strict.length?"checked":"")+' onchange="toggleStrict(\'length\',this.checked)"><label>Макс. длина здания:</label><input type="number" id="floor-len" min="10" max="200" value="'+constraints.floorLen+'" onchange="saveConstraint(\'floorLen\',this.value)"> м</div>';
   h+='<div class="constr-row"><input type="checkbox" id="strict-mopType" style="margin-right:4px" '+(constraints.strict.mopType?"checked":"")+' onchange="toggleStrict(\'mopType\',this.checked);filterCfMop()"><label>Тип МОП:</label><select id="mop-type-req" style="flex:1;padding:2px 4px;border:1px solid var(--bs);border-radius:4px" onchange="saveMopTypeConstraint(this.value);filterCfMop()"><option value=""'+(constraints.mopType===""?" selected":"")+'>\u2014 любой \u2014</option>'+availableMopTypes().map(function(mt){return '<option value="'+mt+'"'+(constraints.mopType===mt?" selected":"")+'>'+mt+'-тип</option>';}).join("")+'</select></div>';
   h+='<div class="constr-row" style="gap:4px;margin-top:4px"><label style="width:70px">МОП:</label><select id="cf-mop" style="flex:1;padding:3px 5px;border:1px solid var(--bs);border-radius:4px"></select></div>';
@@ -5131,6 +5208,7 @@ function addLayoutOption(result){
   if(result.gRulesRequired&&(!result.gSecondEndValid||!result.gOuterCornerValid))return;
   if(result.frontGapViolation)return;
   var stats=layoutMetrics(result);if(!stats||!stats.apartments)return;
+  if(!averageConstraintOk(stats.average))return;
   if(!isFinite(stats.lluAxisOffsetMM)||stats.lluAxisOffsetMM>3000)return;
   if(META_SECTION_CONTEXT){var gb=stats.geo.bounds,limX=Number(META_SECTION_CONTEXT.maxWidth_m)||0,limY=Number(META_SECTION_CONTEXT.maxDepth_m)||0,tol=Number(META_SECTION_CONTEXT.tolerance_m)||1;if((limX>0&&gb.width>limX+tol)||(limY>0&&gb.depth>limY+tol))return;}
   if(constraints.profileTypes&&constraints.profileTypes.length){
@@ -5168,7 +5246,8 @@ function renderLayoutOptions(){
     html+='<span title="'+(m.geo.isGType?'S строительная = площадь пятна Г-секции − шахты лифтов':'S строительная = габарит X × Y − шахты лифтов')+'">'+(m.geo.isGType?'Строительная площадь / этаж (пятно − шахты)':'Строительная площадь / этаж (габарит − шахты)')+'</span><strong>'+layoutNumber(m.construction)+' м²</strong>';
     html+='<span title="S квартир / (площадь здания по контуру − шахты лифтов)">КЭП предварительный</span><strong>'+layoutNumber(m.kepPrelim,3)+'</strong>';
     html+='<span>Количество квартир / этаж</span><strong>'+m.apartments+'</strong>';
-    html+='<span>Средняя площадь квартиры</span><strong>'+layoutNumber(m.average)+' м²'+(LAYOUT_TARGET_AVERAGE>0?' · цель '+layoutNumber(LAYOUT_TARGET_AVERAGE):'')+'</strong></div>';
+    var avgRange=averageConstraintRange();
+    html+='<span>Средняя площадь квартиры</span><strong>'+layoutNumber(m.average)+' м²'+(LAYOUT_TARGET_AVERAGE>0?' · диапазон '+layoutNumber(avgRange[0])+'–'+layoutNumber(avgRange[1])+(constraints.strict.average?' · обязательно':' · ориентир'):'')+'</strong></div>';
     html+='<table class="layout-types"><thead><tr><th>Тип квартир</th><th>Площадь, от–до</th><th>Доля</th></tr></thead><tbody>';
     var order=["1С","1К/2С","3С","4С"];
     Object.keys(m.types).forEach(function(t){if(order.indexOf(t)<0)order.push(t);});
@@ -5264,4 +5343,5 @@ window.addEventListener("message",function(e){
 </script>
 </body>
 </html>
+
 
