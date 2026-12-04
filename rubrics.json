@@ -94,7 +94,7 @@
         },
         {
           "id": "surface-parking-configurator",
-          "name": "07 · Конфигуратор наземного паркинга",
+          "name": "07 · Конфигуратор наземной автостоянки",
           "url": "/tools/surface-parking-configurator/",
           "primary": false,
           "status": "verified",
