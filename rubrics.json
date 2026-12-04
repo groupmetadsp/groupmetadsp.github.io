@@ -79,7 +79,7 @@
         {
           "id": "above-ground-parking",
           "name": "04 · Надземный паркинг",
-          "url": "/meta/?tool=above-ground-parking#massing",
+          "url": "/tools/meta-parking/",
           "primary": false,
           "status": "verified",
           "archived": false
