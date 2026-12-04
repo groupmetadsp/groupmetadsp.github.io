@@ -485,11 +485,11 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=tr
 function persistMsg(){ $('saved').textContent=storageOK?'Автосохранение в этом браузере. Для отдельного файла нажмите «Сохранить HTML».':'Автосохранение недоступно. Нажмите «Сохранить HTML», чтобы записать изменения в файл.' }
 function sample(){const s=fresh();s.items=[['a','job','Директор Платформы','Стратегия и методология'],['b','job','Главный архитектор','Архитектурная эффективность'],['c','role','Держатель процесса','Развитие производственного процесса']].map(([id,kind,title,fn])=>({id,kind,title,fn,fio:''}));return s}
 try{const raw=localStorage.getItem(KEY);state=raw?validate(JSON.parse(raw)):embedded?validate(embedded.data):sample()}catch{state=embedded?validate(embedded.data):sample();storageOK=false}
-// Upgrade the shipped annotation in an existing browser draft, preserving edited text.
-if (embedded && typeof state.annotationMarkdown === 'string' && state.annotationMarkdown.length === 12355) {
- let hash = 2166136261;
- for (let i = 0; i < state.annotationMarkdown.length; i++) hash = Math.imul(hash ^ state.annotationMarkdown.charCodeAt(i), 16777619);
- if ((hash >>> 0) === 2069492396) state.annotationMarkdown = embedded.data.annotationMarkdown;
+// Apply the published annotation once to drafts from earlier releases.
+const annotationRevision='2026-12-04-complete';
+if(embedded&&state.annotationRevision!==annotationRevision){
+ state.annotationMarkdown=embedded.data.annotationMarkdown;
+ state.annotationRevision=annotationRevision;
 }
 
 function item(id){return state.items.find(a=>a.id===id)}
@@ -1451,7 +1451,11 @@ function annotationEditMode(active){
 }
 $('responsibilityBtn').onclick=()=>$('responsibilityDlg').showModal();
 $('responsibilityClose').onclick=()=>$('responsibilityDlg').close();
-$('annotationBtn').onclick=()=>{annotationEditMode(false);$('annotationDlg').showModal()};
+$('annotationBtn').onclick=()=>{
+ annotationEditMode(false);
+ $('annotationDlg').showModal();
+ $('annotationView').parentElement.scrollTop=0;
+};
 $('annotationClose').onclick=()=>{annotationEditMode(false);$('annotationDlg').close()};
 $('annotationEdit').onclick=()=>annotationEditMode(true);
 $('annotationCancel').onclick=()=>annotationEditMode(false);
