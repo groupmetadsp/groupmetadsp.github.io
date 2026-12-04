@@ -78,7 +78,7 @@
         },
         {
           "id": "above-ground-parking",
-          "name": "04 · Надземный паркинг",
+          "name": "04 · Конфигуратор подземной автостоянки",
           "url": "/tools/meta-parking/",
           "primary": false,
           "status": "verified",
