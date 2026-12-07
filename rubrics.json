@@ -186,6 +186,28 @@
           "archived": false
         }
       ]
+    },
+    {
+      "id": "house-32-analysis",
+      "name": "Аналитика по 32 дому",
+      "materials": [
+        {
+          "id": "house-32-comic",
+          "name": "Три поросёнка и Волк Себестоимости",
+          "url": "/analytics/house-32/comic.webp",
+          "primary": false,
+          "status": "",
+          "archived": false
+        },
+        {
+          "id": "house-32-report",
+          "name": "Теория экономического баланса архитектурной платформы — исследование дома № 32 (PDF)",
+          "url": "/analytics/house-32/report.pdf",
+          "primary": true,
+          "status": "",
+          "archived": false
+        }
+      ]
     }
   ],
   "knowledge": [
