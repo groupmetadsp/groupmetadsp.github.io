@@ -1057,7 +1057,7 @@ $("clear").onclick=()=>{
   if(!confirm("Очистить обе таблицы?")) return;
   state.stock=[{}];state.parts=[{}];invalidate();renderEntries();setNotice("");
 };
-$("saveProject").onclick=()=>download("meta-rebar-project.json",JSON.stringify(project(),null,2));
+$("saveProject").onclick=()=>download("Раскрой арматуры.json",JSON.stringify(project(),null,2));
 $("loadProject").onclick=attempt(async()=>{
   const file=await filePicker(".json");
   if(file){openProject(JSON.parse(await file.text()));setNotice("Проект открыт. Выполните расчёт.");}
