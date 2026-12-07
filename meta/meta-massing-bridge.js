@@ -193,7 +193,7 @@ function importSection(p){
  var contour=Array.isArray(p.boundary_m)?p.boundary_m.map(function(x){return [r(Number(x[0])-minX-w/2),r(Number(x[1])-minY-h/2)];}).filter(function(x){return Number.isFinite(x[0])&&Number.isFinite(x[1]);}):null;
  if(contour&&contour.length<3)contour=null;
  var replaceId=String(p.replaceTargetId||""),target=replaceId?state.objects.find(function(o){return String(o.id)===replaceId;}):null;
- if(replaceId&&(!target||target.kind!=="building"))throw Error("Исходная секция не найдена в Массинге. Передача отменена, план на площадке не изменён.");
+ if(replaceId&&(!target||target.kind!=="building")){replaceId="";target=null;p.placementMode="create";}
  var floorData={floors:Math.max(1,Math.min(100,Math.floor(Number(f.floors)||Number(target&&target.floors)||Number(p.sourceSection&&p.sourceSection.floors)||18))),apartmentsPerFloor:Number(f.apartmentsPerFloor)||0,saleArea_m2:Number(f.saleArea_m2)||0,averageApartmentArea_m2:Number(f.averageApartmentArea_m2)||(Number(f.apartmentsPerFloor)>0?Number(f.saleArea_m2)/Number(f.apartmentsPerFloor):0),mopArea_m2:Number(f.mopArea_m2)||0,grossArea_m2:Number(f.grossArea_m2)||0,constructionArea_m2:Number(f.constructionArea_m2)||Math.max(0,(Number(f.grossArea_m2)||0)-(Number(f.liftShaftArea_m2)||0)),liftShaftArea_m2:Number(f.liftShaftArea_m2)||0,kep:Number(f.kep)||0,kepPreliminary:Number(f.kepPreliminary)||Number(f.kep)||0,mopId:String(f.mopId||""),mopType:String(f.mopType||""),mopName:String(f.mopName||""),liftCount:Number(f.liftCount)||0,sectionTypeKey:String(p.sourceSection&&p.sourceSection.sectionTypeKey||"")};
  checkpoint();
  var obj;
@@ -206,9 +206,9 @@ function importSection(p){
   if(!target.groundFloorUse)target.groundFloorUse=(p.sourceSection&&p.sourceSection.groundFloorUse)||"residential";
   obj=target;
  }else{
-  var maxX=0,maxY=0;
-  for(var i=0;i<state.objects.length;i++){var o=state.objects[i];if(o.kind==="building"){maxX=Math.max(maxX,o.x+o.w/2);maxY=Math.max(maxY,o.y+o.h/2);}}
-  var x=state.objects.length?maxX+w/2+10:state.siteW*.45,y=state.objects.length?maxY+20:state.siteH*.40;
+  var maxX=0,maxY=0,buildingCount=0;
+  for(var i=0;i<state.objects.length;i++){var o=state.objects[i];if(o.kind==="building"){buildingCount++;maxX=Math.max(maxX,o.x+o.w/2);maxY=Math.max(maxY,o.y+o.h/2);}}
+  var x=buildingCount?maxX+w/2+10:state.siteW*.45,y=buildingCount?maxY+20:state.siteH*.40;
   obj=add("BLOK",x,y,{w:r(w),h:r(h),shape:contour?"bend":"straight",points:contour||undefined,comboKey:(p.sourceSection&&p.sourceSection.comboKey)||"T3L",avgApt:floorData.averageApartmentArea_m2||50,floors:Math.max(1,Math.min(100,Math.floor(Number(f.floors)||18))),groundFloorUse:(p.sourceSection&&p.sourceSection.groundFloorUse)||"residential",metaFixed:true,metaImportKey:key,metaFloor:floorData,metaParts:parts,status:"RESOLVED"});
  }
  syncBlockMetrics(obj);
