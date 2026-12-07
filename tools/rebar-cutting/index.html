@@ -135,7 +135,7 @@ dialog::backdrop{background:#2227}
       <li><b>Ведомость КЖ.</b> Введите позиции вручную, вставьте таблицу из Excel или импортируйте файл. Для гнутых деталей нужна готовая длина реза из ведомости. В XLSX выберите лист, сопоставьте столбцы и откройте список отклонённых строк. После добавления проверьте количество по исходной ведомости: ошибочные строки пропускаются.</li>
       <li><b>Параметры.</b> Задайте пропил, суммарную торцовку и минимальный деловой остаток. В строгом режиме промежуточные остатки между порогами исключаются из карт.</li>
       <li><b>Результаты.</b> Нажмите «Рассчитать раскрой». Сверьте заказ, раскроенное количество, дефицит, баланс длины и заявку по мерным длинам. Если оптимум не подтверждён, показан лучший найденный вариант. Отметка реза дана от начала заготовки до границы детали перед пропилом. На узких участках смотрите полную подпись в строке под схемой.</li>
-      <li><b>Сохранить расчёт для продолжения работы.</b> Вверху страницы введите название и нажмите «Сохранить проект JSON». Файл сохранит заготовки, детали и настройки. Чтобы продолжить, нажмите «Открыть проект JSON», выберите файл и снова нажмите «Рассчитать раскрой». Кнопка «Сохранить в историю» хранит данные только в этом браузере.</li>
+      <li><b>Сохранить расчёт для продолжения работы.</b> Вверху страницы введите название и нажмите «Сохранить проект JSON». В окне сохранения можно изменить имя файла и папку. Файл сохранит заготовки, детали и настройки. Чтобы продолжить, нажмите «Открыть проект JSON», выберите файл и снова нажмите «Рассчитать раскрой». Кнопка «Сохранить в историю» хранит данные только в этом браузере.</li>
       <li><b>Выгрузить готовые карты.</b> После расчёта в блоке «Результаты раскроя» нажмите «Печать / PDF» и выберите «Сохранить как PDF» или нажмите «Excel» для скачивания таблицы. Состав PDF можно выбрать в «Разделах отчёта».</li>
     </ol>
     <p><b>Перенос остатков.</b> Эта операция списывает использованные складские стержни и оставляет в ведомости только невыполненные позиции.</p>
@@ -1057,7 +1057,34 @@ $("clear").onclick=()=>{
   if(!confirm("Очистить обе таблицы?")) return;
   state.stock=[{}];state.parts=[{}];invalidate();renderEntries();setNotice("");
 };
-$("saveProject").onclick=()=>download("Раскрой арматуры.json",JSON.stringify(project(),null,2));
+$("saveProject").onclick=attempt(async ()=>{
+  const filename="Раскрой арматуры.json";
+  const content=JSON.stringify(project(),null,2);
+  if(typeof window.showSaveFilePicker!=="function") return download(filename,content);
+  let handle;
+  try {
+    handle=await window.showSaveFilePicker({
+      id:"rebar-project-save",
+      startIn:"downloads",
+      suggestedName:datedFilename(filename),
+      types:[{description:"Проект раскроя (JSON)",accept:{"application/json":[".json"]}}],
+      excludeAcceptAllOption:true
+    });
+  } catch(error) {
+    if(error.name==="AbortError") return;
+    if(error.name==="SecurityError"||error.name==="NotSupportedError") return download(filename,content);
+    throw Error("Не удалось открыть окно сохранения проекта.");
+  }
+  let writable;
+  try {
+    writable=await handle.createWritable();
+    await writable.write(content);
+    await writable.close();
+  } catch {
+    if(writable) await writable.abort().catch(()=>{});
+    throw Error("Не удалось сохранить проект. Попробуйте выбрать другую папку.");
+  }
+});
 $("loadProject").onclick=attempt(async()=>{
   const file=await filePicker(".json");
   if(file){openProject(JSON.parse(await file.text()));setNotice("Проект открыт. Выполните расчёт.");}
