@@ -221,8 +221,12 @@ header h1::before{content:"◆";display:grid;place-items:center;width:36px;heigh
 .layout-choice{background:rgba(32,40,39,.46);backdrop-filter:blur(12px)}.layout-dialog{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:12px;box-shadow:0 24px 70px rgba(57,49,39,.2)}.layout-dialog-head,.layout-footer{background:var(--surface);border-color:var(--border)}.layout-dialog-head h2{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-size:25px;color:#202827}.layout-small,.layout-footer{color:var(--text-sec)}.layout-controls select,.layout-close{border-color:var(--border);border-radius:7px;background:#fffdf9;color:var(--text)}.layout-list{background:var(--bg)}.layout-card{border-color:var(--border);border-radius:9px;background:var(--surface);box-shadow:none}.layout-card-head{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-size:18px;color:#202827}.layout-card img{background:#fffdf9;border-color:var(--border)}.layout-types th,.layout-types td{border-color:var(--border)}.layout-types th{background:var(--surface-2)}.layout-choose{background:var(--accent);border-radius:7px}.layout-choose:hover{background:#a84822}.layout-more{border-color:var(--accent);background:var(--surface);color:var(--accent)}
 @media(max-width:1100px){.sidebar{width:290px}.props{width:235px}}
 html.embedded header{min-height:56px;padding:8px 12px;border-color:var(--border)}
-html.embedded header::before{content:"КОНФИГУРАТОР ЭТАЖА";font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-size:18px;font-weight:800;color:#202827;letter-spacing:.025em;white-space:nowrap}
-html.embedded header::after{content:"";order:-1;width:32px;height:32px;border-radius:7px;background:var(--accent);box-shadow:inset 0 0 0 11px var(--accent-soft);flex:0 0 auto}
+html.embedded header::before{content:"КОНФИГУРАТОР ЭТАЖА";font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-size:18px;font-weight:800;color:#202827;letter-spacing:.025em;white-space:nowrap;flex:0 0 auto;pointer-events:none}
+html.embedded header::after{content:"";order:-1;width:32px;height:32px;border-radius:7px;background:var(--accent);box-shadow:inset 0 0 0 11px var(--accent-soft);flex:0 0 auto;pointer-events:none}
+html.embedded header .mtabs{position:relative;z-index:2;flex:0 0 auto}
+html.embedded header .toolbar{position:relative;z-index:2;min-width:0;flex:1 1 330px;margin-left:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:thin}
+@media(max-width:900px){html.embedded header .toolbar{order:10;flex-basis:100%;width:100%}}
+@media(max-width:620px){html.embedded header::before{display:none}html.embedded header{gap:7px}html.embedded header .mtabs{flex:1 1 auto}.mtab{padding-inline:10px}}
 </style>
 <script src="/analytics/tool-statistics-config.js"></script>
 <script src="/analytics/tool-events.js" data-tool="floor-configurator" data-shell-managed></script>
@@ -294,10 +298,11 @@ html.embedded header::after{content:"";order:-1;width:32px;height:32px;border-ra
  </div>
 </div>
 <script src="catalog/catalog-data.js?v=50"></script>
+<script src="catalog/revit-forms.js?v=20261207"></script>
 <script>
 var APARTMENTS=[
-{id:"2483828",type:"4С",name:"4С_(7.5+1.5+7.7)-4.2 (+2.7)",area:72,w:6719,d:16700,p27m:0,p27p:1,p23m:0,p23p:0,torec:1,torec15:0,torecN:0,specialEndPair:1,revitOType:1,ignoreDepthFilter:1,pairName:"1К/2С_7.0х6.5 (-2.7)",platformTypes:["О","Т","Г"],pts:[[6719,16700],[2259,16700],[2259,10700],[559,10700],[559,9000],[0,9000],[0,4825],[2704,4825],[2704,0],[6719,0]]},
-{id:"2505212",type:"1К/2С",name:"1К/2С_7.0х6.5 (-2.7)",area:32,w:5875,d:7700,p27m:1,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,specialEndPair:1,ignoreDepthFilter:1,pairName:"4С_(7.5+1.5+7.7)-4.2 (+2.7)",platformTypes:["О","Т","Г","Н"],doorSide:"minY",sharedWallSide:"maxY",pts:[[0,0],[4120,0],[4120,1710],[5875,1710],[5875,7700],[0,7700]]},
+{id:"2760902",type:"4С",name:"4С_(7.5+1.5+7.7)-4.2 (+2.7)",area:71.8,w:6718.6,d:16700,p27m:0,p27p:1,p23m:0,p23p:0,torec:1,torec15:0,torecN:0,specialEndPair:1,revitOType:1,ignoreDepthFilter:1,pairName:"1К/2С_7.0х6.5 (ИНД)",platformTypes:["О","Т","Г"],pts:[[6718.6,16700],[2259.4,16700],[2259.4,10700],[504.4,10700],[504.4,9000],[0,9000],[0,4825],[2703.6,4825],[2703.6,0],[6718.6,0]]},
+{id:"2505212",type:"1К/2С",name:"1К/2С_7.0х6.5 (ИНД)",area:31.51,w:5875,d:7700,p27m:0,p27p:1,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,specialEndPair:1,ignoreDepthFilter:1,pairName:"4С_(7.5+1.5+7.7)-4.2 (+2.7)",platformTypes:["О","Т","Г","Н"],doorSide:"minY",sharedWallSide:"maxY",outerProjection:2700,pts:[[0,0],[4120,0],[4120,1710],[5875,1710],[5875,7700],[0,7700]]},
 {id:"1363169",type:"1С",name:"1С_7.0х3.6",area:20,w:3600,d:7000,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,pts:[[3600,0],[0,0],[0,7000],[635,7000],[635,6730],[1530,6730],[1530,7000],[3600,7000]]},
 {id:"1373181",type:"1С",name:"1С_7.0х3.8",area:21,w:3800,d:7000,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,pts:[[3800,0],[0,0],[0,7000],[500,7000],[500,6730],[1490,6730],[1490,7000],[3800,7000]]},
 {id:"1536965",type:"1С",name:"1С_7.5х3.6",area:22,w:3600,d:7500,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:0,pts:[[3600,0],[0,0],[0,7500],[635,7500],[635,7230],[1530,7230],[1530,7500],[3600,7500]]},
@@ -416,6 +421,60 @@ var APARTMENTS=[
 {id:"2730078",type:"4С",name:"4С_7.5+1.5х6.5",area:69,w:8545,d:11325,p27m:0,p27p:0,p23m:0,p23p:0,torec:0,torec15:0,torecN:1,walls:[{t:"in",material:"ADSK_Платформа_внутренняя стена",x0:0,y0:0,x1:8545,y1:0},{t:"out",material:"ADSK_Платформа_наружная стена",x0:0,y0:11325,x1:6500,y1:11325},{t:"out",material:"ADSK_Платформа_наружная стена",x0:0,y0:0,x1:0,y1:11325}],pts:[[8545,0],[8545,3625],[6500,3625],[6500,11325],[0,11325],[0,0]]},
 ];
 
+// Revit is the source of truth for apartment form geometry and parameters.
+// Preserve configurator-only rules (platformTypes, specialEndPair, wall roles),
+// while refreshing every Revit-owned field and appending newly modelled forms.
+(function syncApartmentFormsFromRevit(){
+  var source=window.REVIT_APARTMENT_FORMS||[];
+  if(!source.length)return;
+  var used={};
+  function fromRevit(r){
+    var out={id:String(r.id),type:r.type,name:r.name,w:r.w,d:r.d,pts:r.pts,
+      p27m:r.p27m?1:0,p27p:r.p27p?1:0,p23m:r.p23m?1:0,p23p:r.p23p?1:0,
+      torec:r.torec?1:0,torec15:r.torec15?1:0,torecN:r.torecN?1:0,
+      revitPair:r.pair||"",revitFamily:r.family||"",revitSynced:1};
+    if(Number(r.area)>0)out.area=Number(r.area);
+    if(r.otype)out.otype=1;
+    return out;
+  }
+  for(var i=0;i<source.length;i++){
+    var r=source[i],idx=-1;
+    for(var j=0;j<APARTMENTS.length;j++)if(!used[j]&&String(APARTMENTS[j].id)===String(r.id)){idx=j;break;}
+    if(idx<0){
+      for(var k=0;k<APARTMENTS.length;k++)if(!used[k]&&APARTMENTS[k].name===r.name&&!String(APARTMENTS[k].id).match(/-m$/)){idx=k;break;}
+    }
+    var fresh=fromRevit(r);
+    if(idx>=0){APARTMENTS[idx]=Object.assign({},APARTMENTS[idx],fresh);used[idx]=1;}
+    else APARTMENTS.push(fresh);
+  }
+  document.documentElement.setAttribute("data-revit-apartment-forms",String(source.length));
+})();
+
+// Суффиксы _2/_3/_4 в Revit обозначают альтернативную планировку в том же габарите.
+// Они остаются в каталоге и доступны для ручной расстановки, но не размножают одинаковые
+// геометрические варианты при автоматическом подборе, если существует базовая форма _1
+// (или форма без суффикса) того же типа и с теми же габаритами.
+var PLAN_VARIANT_SUFFIX_RE=/\s*_([1-4])\s*$/;
+var AUTO_DUPLICATE_VARIANT_IDS={};
+(function markAutoDuplicatePlanningVariants(){
+  function baseName(name){return String(name||"").replace(PLAN_VARIANT_SUFFIX_RE,"").trim();}
+  for(var i=0;i<APARTMENTS.length;i++){
+    var apt=APARTMENTS[i],match=String(apt.name||"").match(PLAN_VARIANT_SUFFIX_RE);
+    if(!match||match[1]==="1")continue;
+    var base=baseName(apt.name),hasBase=false;
+    for(var j=0;j<APARTMENTS.length;j++){
+      var candidate=APARTMENTS[j];
+      if(candidate===apt||candidate.type!==apt.type||baseName(candidate.name)!==base)continue;
+      if(Math.abs(Number(candidate.w)-Number(apt.w))>50||Math.abs(Number(candidate.d)-Number(apt.d))>50)continue;
+      var candidateMatch=String(candidate.name||"").match(PLAN_VARIANT_SUFFIX_RE);
+      if(!candidateMatch||candidateMatch[1]==="1"){hasBase=true;break;}
+    }
+    if(hasBase)AUTO_DUPLICATE_VARIANT_IDS[String(apt.id)]=1;
+  }
+  document.documentElement.setAttribute("data-auto-duplicate-planning-variants",String(Object.keys(AUTO_DUPLICATE_VARIANT_IDS).length));
+})();
+function isAutoDuplicatePlanningVariant(apt){return !!(apt&&AUTO_DUPLICATE_VARIANT_IDS[String(apt.id)]);}
+
 var MOPS=[
 {id:"2703466",name:"Т-тип 2Л,1ЛК_1",mopType:"Т",lifts:"2Л",stairCount:1,w:16660,d:8980,pts:[[0,0],[16660,0],[16660,8980],[0,8980]],zones:[{mat:"llu",loops:[[[4615,1880],[11185,1880],[11185,8980],[4615,8980]]]},{mat:"corridor",loops:[[[0,420],[4615,420],[4615,1860],[0,1860]]]},{mat:"niche",loops:[[[2069,1860],[3569,1860],[3569,2340],[2069,2340]]]},{mat:"niche",loops:[[[12844,1860],[14498,1860],[14498,2340],[12844,2340]]]},{mat:"niche",loops:[[[169,1860],[1669,1860],[1669,2340],[169,2340]]]},{mat:"niche",loops:[[[15046,1860],[16581,1860],[16581,2340],[15046,2340]]]},{mat:"niche",loops:[[[5005,0],[7935,0],[7935,400],[5005,400]]]},{mat:"corridor",loops:[[[11185,420],[16660,420],[16660,1860],[11185,1860]]]}],cfaces:[{r:"l",nx:0,ny:1,x0:0,y0:1860,x1:4615,y1:1860},{r:"e",nx:-1,ny:0,x0:0,y0:420,x1:0,y1:1860},{r:"l",nx:0,ny:-1,x0:0,y0:420,x1:4615,y1:420},{r:"e",nx:1,ny:0,x0:16660,y0:420,x1:16660,y1:1860},{r:"l",nx:0,ny:1,x0:11185,y0:1860,x1:16660,y1:1860},{r:"l",nx:0,ny:-1,x0:11185,y0:420,x1:16660,y1:420}]},
 {id:"2702161",name:"Т-тип 2Л,1ЛК_2",mopType:"Т",lifts:"2Л",stairCount:1,w:18207,d:9580,pts:[[0,0],[18207,0],[18207,9580],[0,9580]],zones:[{mat:"llu",loops:[[[4615,1880],[12485,1880],[12485,9580],[4615,9580]]]},{mat:"corridor",loops:[[[0,420],[10095,420],[10095,1860],[0,1860]]]},{mat:"niche",loops:[[[2069,1860],[3569,1860],[3569,2340],[2069,2340]]]},{mat:"niche",loops:[[[12844,1860],[14498,1860],[14498,2340],[12844,2340]]]},{mat:"niche",loops:[[[169,1860],[1669,1860],[1669,2340],[169,2340]]]},{mat:"niche",loops:[[[15046,1860],[16581,1860],[16581,2340],[15046,2340]]]},{mat:"niche",loops:[[[5005,0],[7935,0],[7935,400],[5005,400]]]},{mat:"corridor",loops:[[[10095,420],[18207,420],[18207,1860],[10095,1860]]]}],cfaces:[{r:"l",nx:0,ny:1,x0:0,y0:1860,x1:10095,y1:1860},{r:"e",nx:-1,ny:0,x0:0,y0:420,x1:0,y1:1860},{r:"l",nx:0,ny:-1,x0:0,y0:420,x1:10095,y1:420},{r:"e",nx:1,ny:0,x0:18207,y0:420,x1:18207,y1:1860},{r:"l",nx:0,ny:1,x0:10095,y0:1860,x1:18207,y1:1860},{r:"l",nx:0,ny:-1,x0:10095,y0:420,x1:18207,y1:420}]},
@@ -488,6 +547,8 @@ function toggleDepthSet(side,val,checked){
 // Читается buildRowToLength(): при активной галочке "доли квартир" выбор типа взвешен по profile{}
 // (как было всегда); без неё — равновероятный выбор среди всех типов, доли не учитываются вовсе.
 var PROFILE_ACTIVE=true;
+// true только во время автоматической генерации; ручной каталог показывает все варианты планировок.
+var AUTO_LAYOUT_ACTIVE=false;
 // PROFILE_TOL_PP — допустимое отклонение факта от заданной бегунками доли, в процентных пунктах
 // (формулировка пользователя: "заданные параметры бегунков — это предпочтительная комбинация, отклонение
 // от которой возможно ±10%"). Здесь это ориентир для подбора и текст в панели; фактическое отклонение
@@ -632,18 +693,18 @@ var CURRENT_MOP_TYPE=null;
 // поэтому из всех обычных пулов подбора исключены через mopTypeOk.
 var O_TYPE_ONLY_IDS={"2705596":1,"2705596-m":1,"2705748":1,"2705748-m":1};
 function isOType(apt){return !!(apt&&O_TYPE_ONLY_IDS[apt.id]);}
-// UNIVERSAL_END_PAIR — торцевой узел для О/Т/Г-типов. У 4С id 2483828 два РАЗНЫХ стыка:
-// нижний выступ 1700 мм — только с 1К/2С_7.0х6.5 (-2.7), id 2505212 (фактический вырез 1710 мм);
+// UNIVERSAL_END_PAIR — торцевой узел для О/Т/Г-типов. У актуальной 4С id 2760902 два РАЗНЫХ стыка:
+// нижний выступ 1700 мм — только с 1К/2С_7.0х6.5 (ИНД), id 2505212 (фактическая ступень 1710 мм);
 // верхний выступ 2700 мм — с любой неторцевой 1К/2С или 3С с вырезом 2700 мм и глубиной 7,5 м.
 // Допуск на общей границе — 200 мм; короткие технологические ступени <200 мм в расчёт не входят.
 // Справа используется исходная Revit-компоновка,
 // слева весь узел зеркалится по горизонтали, поэтому наружный торец остаётся прямым.
-var UNIVERSAL_END_PAIR={fourId:"2483828",cut1700Id:"2505212",d:16700,corridor:1500,tol:500,dockTol:200};
+var UNIVERSAL_END_PAIR={fourId:"2760902",cut1700Id:"2505212",d:16700,corridor:1500,tol:500,dockTol:200};
 var UNIVERSAL_END_CURSOR=0;
 function isUniversalEndPairForm(apt){return !!(apt&&apt.specialEndPair);}
 function universalEndPairMopOk(mopType){return mopType==="О"||mopType==="Т"||mopType==="Г";}
 // Положение партнёра определяется по фактическим контурам, а не по числу «−2.7» в имени.
-// Для эталонной пары Revit 2483828+2505212 функция возвращает смещение 3616 мм
+// Для актуальной пары Revit 2760902+2505212 функция возвращает смещение по фактическим полигонам
 // (фактическое в модели — 3615.6 мм), поэтому формы соприкасаются без пересечения.
 function specialEndPairGeometry(four,cut,depth,cutYOverride){
   if(!four||!cut||!four.pts||!cut.pts)return null;
@@ -652,7 +713,7 @@ function specialEndPairGeometry(four,cut,depth,cutYOverride){
   function spanAtY(pts,y){var xs=[];for(var i=0;i<pts.length;i++){var a=pts[i],b=pts[(i+1)%pts.length],y0=a[1],y1=b[1];if(Math.abs(y1-y0)<0.001)continue;if(y>=Math.min(y0,y1)&&y<Math.max(y0,y1))xs.push(a[0]+(b[0]-a[0])*(y-y0)/(y1-y0));}if(xs.length<2)return null;return{min:Math.min.apply(null,xs),max:Math.max.apply(null,xs)};}
   var best=null;
   [[false,false],[true,false],[false,true],[true,true]].forEach(function(mm){
-    // У 1К/2С_7.0х6.5 (-2.7) входная дверь считана из Revit на локальной грани minY.
+    // У 1К/2С_7.0х6.5 (ИНД) входная дверь считана из Revit на локальной грани minY.
     // В нижнем ряду minY обязана смотреть в коридор; зеркалирование по Y разворачивало дверь на фасад.
     if(cut.doorSide==="minY"&&cutY>=depth.top&&mm[1])return;
     var cp=mapped(cut.pts,cut.w,cut.d,mm[0],mm[1]),breaks=[cutY,cutY+cut.d];
@@ -664,7 +725,609 @@ function specialEndPairGeometry(four,cut,depth,cutYOverride){
     var cutRel=Math.min.apply(null,limits.map(function(x){return x.limit;})),sum=0,totalLen=0,maxGap=0,maxRelevantGap=0;
     limits.forEach(function(x){var g=x.fourMin-(cutRel+x.cutMax);sum+=g*x.len;totalLen+=x.len;if(g>maxGap)maxGap=g;if(x.len>=200&&g>maxRelevantGap)maxRelevantGap=g;});
     var score=sum/Math.max(1,totalLen)+(mm[0]?0.01:0)+(mm[1]?0.01:0);
-    if(!best||score<best.score)best={cutRel:cutRel,fourX:-cutRel,w:four.w-cutRel,cutMx:mm[0],cutMy:mm[1],score:score,maxGap:maxGap,maxRelevна исходящей (обращённой к следующему соседу) грани формы, вырез ("-") — на
+    if(!best||score<best.score)best={cutRel:cutRel,fourX:-cutRel,w:four.w-cutRel,cutMx:mm[0],cutMy:mm[1],score:score,maxGap:maxGap,maxRelevantGap:maxRelevantGap};
+  });
+  return best;
+}
+function specialEndNodeGeometry(four,topCut,bottomCut,depth){
+  var top=specialEndPairGeometry(four,topCut,depth,0);
+  var bottom=specialEndPairGeometry(four,bottomCut,depth,depth.top+UNIVERSAL_END_PAIR.corridor);
+  if(!top||!bottom)return null;
+  var minX=Math.min(0,top.cutRel,bottom.cutRel);
+  var maxX=Math.max(four.w,top.cutRel+topCut.w,bottom.cutRel+bottomCut.w);
+  return{w:maxX-minX,fourX:-minX,topX:top.cutRel-minX,bottomX:bottom.cutRel-minX,topMx:top.cutMx,topMy:top.cutMy,bottomMx:bottom.cutMx,bottomMy:bottom.cutMy,rowDelta:bottom.cutRel-top.cutRel,topGap:top.maxRelevantGap,bottomGap:bottom.maxRelevantGap,dockOk:top.maxRelevantGap<=UNIVERSAL_END_PAIR.dockTol&&bottom.maxRelevantGap<=UNIVERSAL_END_PAIR.dockTol};
+}
+function universalEndPairDepthChoice(topSet,botSet){
+  // Ориентация 4С задана её фактическим контуром: 7,5 + 1,5 + 7,7 = 16,7 м.
+  // Менять стороны местами нельзя: узел 1700 мм тогда попадает на неверный ряд.
+  // Параметры Revit определяют эту форму как атомарный торцевой узель: [Торец]=да, [О-тип]=да,
+  // [Пара 2.7 +]=да, [Пара]="1К/2С_7.0х6.5 (-2.7)". Поэтому пользовательские фильтры глубины
+  // topSet/botSet на неё и на её обязательного партнёра не распространяются.
+  return{top:7500,bot:7700,total:16700,diff:0,ignoreDepthFilter:true};
+}
+function mopTypeOk(apt){
+  if(AUTO_LAYOUT_ACTIVE&&isAutoDuplicatePlanningVariant(apt))return false;
+  if(isUniversalEndPairForm(apt))return false; // только в составе атомарного торцевого узла
+  if(isOType(apt))return false; // только адресная постановка на угол ЛЛУ, в обычный ряд не попадают никогда
+  return !(apt&&H_TYPE_ONLY_IDS[apt.id])||CURRENT_MOP_TYPE==="Н";
+}
+// Подбор формы О-типа под конкретный карман: угол ЛЛУ определяется стороной кармана (лев./прав. от ЛЛУ) и
+// направлением ряда (dir<0 — ряд уходит в меньшие Y, т.е. к нижним углам ЛЛУ; dir>0 — к верхним).
+function oTypeFormFor(dir,leftSide){
+  var want=(dir<0?"b":"t")+(leftSide?"l":"r");
+  for(var i=0;i<APARTMENTS.length;i++){
+    var a=APARTMENTS[i];
+    if(isOType(a)&&a.ocor===want&&typeAllowed(a.type))return a;
+  }
+  return null;
+}
+// FORCE_TOREC_IDS — 1С_3.5х9.9/10.3 архитектурно обязаны быть торцевыми-только (см. спецификацию), но в
+// каталоге Revit не помечены torec (решение пользователя: в Revit не правим, форсируем в коде поверх данных).
+var FORCE_TOREC_IDS={1812050:1,2227155:1};
+// SPECIAL_PAIR_MAP — жёстко заданные пары для форм без (или с несовпадающими) метками p27/p23: у обеих
+// форм её нет, либо генерик-система их бы не сопоставила. overlap — нахлёст в мм (не proj*1000, а прямое
+// значение из спецификации). Пара 3С_7.5+1.5х6.8 <-> 3С_7.5+1.5х3.3(+2.3), нахлёст 1400мм (см. п.4.3).
+// PAIR_DEPTH_TOL — допуск совпадения глубин при паринге двух модулей. Прямое указание пользователя:
+// "формы 3С, имеющие параметр парности, должны работать с парой по принципам паринга, с теми же допусками
+// погрешности — отступ или наложение одной из граней при паринге двух модулей допустимо не более 0,5 м".
+// Поле width у getPairInfo — это глубина формы (apt.d) в ММ, а сравнение раньше стояло <0.05, то есть
+// требовало совпадения глубин с точностью 0.05 ММ (фактически точного равенства). Из-за этого форма
+// "1С_7.0х3.0 (+2.3)" вообще не имела пары во всём каталоге, а у форм 3С было всего 9 вариантов пары на всех.
+// С допуском 0.5м: без пары не остаётся ни одной помеченной формы, у 3С вариантов пары становится 23.
+// Разница глубин проявляется как уступ фасадной грани у пары — ровно то, что пользователь и разрешила.
+var PAIR_DEPTH_TOL=500;
+var SPECIAL_PAIR_MAP={2390608:{partners:["2391412"],overlap:1400},2391412:{partners:["2390608"],overlap:1400}};
+// COMPOSITE_PENDING_IDS — временный стоп-гэп. Оставшиеся 6 форм H_TYPE_ONLY_IDS (за вычетом пары 3С+3С
+// выше) по спецификации (torec-spec-draft.md п.4.1 "составной узел на всю глубину МОП" и п.4.2 "переходная
+// форма") ДОЛЖНЫ ставиться либо в составной узел друг над другом на всю глубину МОП, либо как переходная
+// форма между торцом и рядовой — эта геометрия (квартиры друг над другом на всю глубину вместо обычного
+// ряда) в композиторе ЕЩЁ НЕ реализована (см. torec-spec-draft.md разд.5, "Следующий этап"). До тех пор,
+// пока getPairInfo/SPECIAL_PAIR_MAP не находит им партнёра, buildTorecUnit ставил их как ОБЫЧНЫЙ одиночный
+// торец (одна форма, ширина как в каталоге) — геометрически неверно для форм, задуманных как "половина"
+// составного узла (напр. 4С-7.7+1.5+4.25-6.7_1/_2 занимают лишь часть глубины МОП, без партнёра снизу/сверху
+// там останется непокрытая пустота на всю оставшуюся глубину) — пользователь подтвердила визуально ("ставит
+// их совсем не так как нужно"). Пока составной механизм не реализован, эти 6 id исключаются из подбора
+// целиком (лучше отсутствие варианта, чем заведомо неверная геометрия) — см. фильтр в buildTorecUnit ниже.
+// COMPO_PAIR / COMPO_DY — составной узел на всю глубину этажа, выведенный ИЗ ПОКРАСКИ ГРАНЕЙ (материалы
+// ADSK_Платформа_внутренняя/наружная стена, считаны из Revit). У пары 3С_7.5+1.5х6.8 + 3С_7.5+1.5х3.3(+2.3)
+// внутренние грани — ступенчатые грани во всю ширину 8810мм (5510 + ступень 1400 + 3300) на противоположных
+// краях по ГЛУБИНЕ. Проверено численно: при смещении второй формы на 11132мм по глубине все три внутренние
+// грани совмещаются плоскость в плоскость с нулевым расхождением. То есть пара собирается стопкой по
+// глубине, а не вдоль ряда: узел 8810 x 22102мм закрывает торец этажа целиком — оба ряда и коридор между
+// ними (п.4.1 спецификации), а наружные грани обеих форм складываются в непрерывный торцевой фасад.
+var COMPO_PAIR=["2390608","2391412"];
+var COMPO_PAIR_D=["2728563","2730078"];
+// Эти две формы теперь ставит ТОЛЬКО код составного узла (по покраске граней), поэтому из обычного подбора
+// торцов они исключены: прежняя постановка вдоль ряда через SPECIAL_PAIR_MAP давала на 30 прогонах Н-типа
+// 360 несопряжённых внутренних граней и 34 перекрытых фасадных — то есть противоречила разметке в модели.
+// SPECIAL_PAIR_MAP оставлен: на него по-прежнему опирается checkDockIssues, если пару поставят вручную.
+function isCompoForm(apt){return !!(apt&&(apt.id===COMPO_PAIR[0]||apt.id===COMPO_PAIR[1]||apt.id===COMPO_PAIR_D[0]||apt.id===COMPO_PAIR_D[1]));}
+var COMPO_DY=11132;
+var COMPO_DY_D=11285;
+// Продольные ряды подходят к составному торцу по РАЗНЫМ линиям. Нижние ряды подтянуты до 7804/8000 мм:
+// это прижимает левый узел по фактической наружной грани, а единственный остаток переносит в замыкающий
+// стык справа (не более 1,5 м) без распределения по четырём углам. Верхние
+// формы принимают обязательного партнёра выступ-вырез 2.3/2.7 и стыкуются по красной линии вплотную.
+var COMPO_ROW_JOIN_BY_ID={"2390608":7804,"2730078":8000};
+var COMPO_D_ROW_JOIN=8545;
+// --- Четыре схемы заполнения торца Н-типа на всю глубину (правило пользователя) ---
+// A: 2 квартиры 3С            — 2390608 + 2391412, нахлёст ступени 1400 (dy=11132, выведено из покраски)
+// D: 4С(Торец Н) + 3С торец   — стопка встык на всю глубину
+// B: 3С(без +1.5) + 1С(ТорецН) + 1С(ТорецН) + 3С(без +1.5)
+// C: 3С(+1.5, торец) + 2С(ТорецН) + 3С(обычная)
+// Схемы A и D — это стопка из двух ГЛУБОКИХ форм, которая сама закрывает весь торец: ряды на этом конце
+// укорачиваются и своих крайних квартир не получают. Схемы B и C устроены иначе: их крайние 3С — это как раз
+// обычные крайние квартиры ВЕРХНЕГО и НИЖНЕГО ряда, а «серединные» формы с тегом Торец Н заполняют просвет
+// между рядами (зону МОП) у самого торца. Поэтому B и C длину ряда не занимают, а лишь диктуют, какими
+// должны быть крайние квартиры: у B обе 3С без +1.5, у C — одна торцевая (+1.5), вторая обычная, то есть
+// ровно обычное правило торца (торец + 3С напротив).
+// Совместимость схемы с конкретным МОП проверяется по глубине: серединные формы обязаны добрать просвет
+// между рядами (это глубина МОП) с допуском не более 500мм — по правилу пользователя «отступ или наложение
+// одной из граней при паринге двух модулей допустимо не более 0,5 м». Численно: просвет 7220мм у 2636858 и
+// 7180мм у 2640745 против 3600+3590=7190 у пары 1С (схема B, расхождение 30 и 10мм); просвет 6030мм у
+// 2309747 против 5690 у 1К/2С_5.7х10.6 (схема C, расхождение 340мм).
+var COMPO_PAIR_TOL=500;
+// Циклический выбор не даёт редкой, но валидной схеме (в частности D с 4С) исчезнуть
+// из выдачи из-за чисто случайного выбора на ограниченном числе попыток.
+var COMPO_SCHEME_CURSOR=0;
+var COMPO_MID_B=["1812050","2227155"];  // две 1С с тегом Торец Н, стыкуются встык (проверено совмещением граней)
+var COMPO_MID_C="2161274";              // 1К/2С_5.7х10.6 с тегом Торец Н
+// Типы, допустимые на ТОРЦЕВОЙ стороне схемы C (вторая сторона всегда 3С без +1.5, её ставит build3CEndUnit).
+// 4С из составного узла не имеет права подменять край схемы C: она работает только в жёсткой паре
+// с торцевой 3С +1.5. Поэтому в схеме C торцевая крайняя квартира — только 3С.
+var COMPO_C_TOREC_TYPES=["3С"];
+var COMPO_BIG_D=["2125681","2151603"];  // 4С с тегом Торец Н, у которых грани размечены покраской
+// Форма участвует только в узле и в обычный подбор не идёт (см. mopTypeOk/COMPOSITE_PENDING_IDS).
+function compoMidForms(kind){
+  var ids=(kind==="B")?COMPO_MID_B:[COMPO_MID_C];
+  var out=[];
+  for(var i=0;i<ids.length;i++){var f=fA(ids[i]);if(!f)return null;out.push(f);}
+  return out;
+}
+// Подбирает партнёра-3С торец к крупной форме 4С для схемы D: стопка встык, суммарная глубина должна лечь
+// в цель с тем же допуском 500мм.
+function compoStackD(target,maxDepth){
+  var best=null;
+  for(var i=0;i<COMPO_BIG_D.length;i++){
+    var big=fA(COMPO_BIG_D[i]);
+    if(AUTO_LAYOUT_ACTIVE&&isAutoDuplicatePlanningVariant(big))continue;
+    if(!big||(maxDepth&&big.d>maxDepth))continue;
+    for(var j=0;j<APARTMENTS.length;j++){
+      var p=APARTMENTS[j];
+      if(p.type!=="3С"||!isPlus15Named(p)||H_TYPE_ONLY_IDS[p.id])continue;
+      if(maxDepth&&p.d>maxDepth)continue;
+      var tot=big.d+p.d,diff=Math.abs(tot-target);
+      if(diff>COMPO_PAIR_TOL*3)continue; // на схему D допуск шире: она сама задаёт глубину торца
+      // Ширина, которую узел забирает у ряда, — не габарит формы, а положение её БОКОВОЙ внутренней грани
+      // (покраска): 4С-формы Г-образные, широкая часть у них внизу, а сверху остаётся вырез, куда и заходит
+      // ряд. Если забрать полный габарит, боковая внутренняя грань (8465мм) остаётся без ответной квартиры —
+      // ровно это и показала проверка ролей стен. Ряд должен начинаться прямо от этой грани.
+      var sideX=0;
+      for(var k=0;k<(big.walls||[]).length;k++){
+        var wl=big.walls[k];
+        if(wl.t==="in"&&Math.abs(wl.x1-wl.x0)<Math.abs(wl.y1-wl.y0)&&wl.x0>sideX)sideX=wl.x0;
+      }
+      var useW=sideX>0?sideX:Math.max(big.w,p.w);
+      if(!best||diff<best.diff)best={diff:diff,mods:[{f:big,dy:0},{f:p,dy:big.d}],w:useW,depth:tot};
+    }
+  }
+  return best;
+}
+var COMPOSITE_PENDING_IDS={2161274:1,2190577:1,2125681:1,2151603:1,1812050:1,2227155:1};
+
+
+var placed=[],sel=null;
+var panX=0,panY=0,zm=1,uidC=0;
+// fPairSet — набор нажатых тегов компоновки. Раньше это была ОДНА строка (fPair), поэтому теги "Пара",
+// "Торец" и "Свободные" взаимно гасили друг друга. Теперь нажимаются независимо и СУЖАЮТ выборку:
+// показываются формы, несущие ВСЕ нажатые теги сразу. Пустой набор = без ограничения ("Все").
+// Сочетание "Свободные" с "Пара" или "Торец" даёт пустой список — это не сбой, а взаимоисключающие условия.
+var fType="all",fPairSet={},fMT="all",fML="all";
+var fWMin=null,fWMax=null,fDMin=null,fDMax=null;
+
+// === Подбор под платформу МЕТАМАССИНГ ===
+// Габариты платформ Т/Н взяты из МЕТАМАССИНГ v0.4 (LIB.T.w/h, LIB.H.w/h), мм
+var PLATFORM_TARGETS={
+  T:{label:"Платформа Т",w:49500,h:15600,mopType:"Т",defFloors:24},
+  H:{label:"Платформа Н",w:40400,h:22000,mopType:"Н",defFloors:22}
+};
+var lastFit=null;
+
+function polygonAreaMM(pts){var a=0;for(var i=0,j=pts.length-1;i<pts.length;j=i++)a+=pts[j][0]*pts[i][1]-pts[i][0]*pts[j][1];return Math.abs(a)/2;}
+
+// Жадно набирает один ряд квартир (вдоль МОП) до целевой длины targetLen (мм).
+// На каждом шаге тип квартиры выбирается случайно с весами profile[], площадь — в пределах areaRanges[].
+// У самого края ряда предпочитается форма, чьи ширина ближе всего закрывает остаток (чтобы не перебирать длину).
+var PAIR_UNITS=null;
+function buildPairUnits(){
+  var plus=[],minus=[];
+  for(var i=0;i<APARTMENTS.length;i++){
+    var a=APARTMENTS[i];
+    if(isTorec(a))continue;
+    var pi=getPairInfo(a);
+    if(!pi)continue;
+    if(pi.sign==="+")plus.push({apt:a,pi:pi});else minus.push({apt:a,pi:pi});
+  }
+  var units=[];
+  for(var i=0;i<plus.length;i++){
+    for(var j=0;j<minus.length;j++){
+      var p=plus[i].pi,m=minus[j].pi;
+      if(Math.abs(p.proj-m.proj)<0.05&&Math.abs(p.width-m.width)<PAIR_DEPTH_TOL){
+        // Стыковка выступ+вырез — это НЕ "встык", а перекрытие боксов ровно на величину
+        // проекции (proj): выступ одной формы заходит в вырез другой. Поэтому итоговая
+        // длина пары меньше суммы их номинальных ширин на overlap = proj (мм).
+        var overlapMM=Math.round(p.proj*1000);
+        units.push({a:plus[i].apt,b:minus[j].apt,overlap:overlapMM,w:plus[i].apt.w+minus[j].apt.w-overlapMM,area:plus[i].apt.area+minus[j].apt.area});
+      }
+    }
+  }
+  return units;
+}
+function getPairUnits(){if(!PAIR_UNITS)PAIR_UNITS=buildPairUnits();return PAIR_UNITS;}
+
+// seedForms — формы, УЖЕ занятые на этом ряду правилами торца (торцевая квартира, 3С напротив неё и т.п.).
+// Их обязательно учесть до подбора середины: на этаже ~13 квартир, из них до 4 задаёт правило торца, и без
+// такого зачёта середина не знает, что доля 3С уже выбрана, — фактический состав уезжал от бегунков.
+function buildRowToLength(targetLen,tolerance,maxDepth,seedForms,edgeDepth){
+  var types=["1С","1К/2С","3С","4С"].filter(typeAllowed);
+  if(!types.length)types=["1С","1К/2С","3С","4С"]; // подстраховка: ACTIVE_TYPES не должен опустошать список
+  var totalPct=0;for(var i=0;i<types.length;i++)totalPct+=profile[types[i]]||0;
+  if(totalPct===0)totalPct=100;
+  var units=getPairUnits();
+  if(maxDepth){units=units.filter(function(u){return u.a.d<=maxDepth&&u.b.d<=maxDepth;});}
+  // Формы составного узла из обычных рядов исключены: у 3С_7.5+1.5х3.3 появился штатный паринг (pairD=7500,
+  // см. getPairInfo), и без этого фильтра готовая пара с ней могла бы встать в середину ряда на Н-типе — а её
+  // место только в узле, где габаритная глубина 12532мм уходит в торцевую пустоту.
+  units=units.filter(function(u){return typeAllowed(u.a.type)&&typeAllowed(u.b.type)&&depthSetAllowed(baseDepthMM(u.a))&&depthSetAllowed(baseDepthMM(u.b))&&mopTypeOk(u.a)&&mopTypeOk(u.b)&&!isCompoForm(u.a)&&!isCompoForm(u.b);});
+  // Счётчик ведения состава обнуляется на КАЖДЫЙ ряд. Общий счётчик на всю сборку не годится: длину ряда
+  // подбирают повторными попытками (до 30 на ряд), из которых сохраняется только лучшая, — при общем
+  // счётчике отброшенные попытки забивали статистику, сигнал дефицита превращался в шум, и фактические
+  // доли уходили от заданных на десятки процентных пунктов (измерено: 126 прогонов из 140 вне допуска).
+  // Ряд самодостаточен: каждый ряд ведём к тем же долям, и этаж из таких рядов складывается около цели.
+  profileTallyReset();
+  if(seedForms)for(var si=0;si<seedForms.length;si++)if(seedForms[si])profileTallyAdd(seedForms[si].type);
+  // На стыке с торцевой формой подбираем соседнюю квартиру с такой же глубиной фасада.
+  // Иначе обычная форма может быть мельче и оставить видимый уступ/пробел вдоль фасада.
+  function edgeDepthDelta(unit,isFirst,remaining){
+    var score=0,checked=0;
+    if(edgeDepth&&isFirst&&edgeDepth.left!==null&&edgeDepth.left!==undefined){
+      var lf=unit.a||unit.apt||unit,ld=lf&&Number(lf.d);
+      if(isFinite(ld)){score+=Math.abs(ld-edgeDepth.left);checked++;}
+    }
+    if(edgeDepth&&remaining-unit.w<=tolerance&&edgeDepth.right!==null&&edgeDepth.right!==undefined){
+      var rf=unit.b||unit.apt||unit,rd=rf&&Number(rf.d);
+      if(isFinite(rd)){score+=Math.abs(rd-edgeDepth.right);checked++;}
+    }
+    return checked?score:null;
+  }
+  function preferEdgeDepth(pool,remaining,isFirst){
+    if(!edgeDepth||!pool.length)return pool;
+    var ranked=pool.map(function(u){return{unit:u,delta:edgeDepthDelta(u,isFirst,remaining)};}).filter(function(x){return x.delta!==null;});
+    if(!ranked.length)return pool;
+    ranked.sort(function(a,b){return a.delta-b.delta;});
+    var best=ranked[0].delta;
+    return ranked.filter(function(x){return x.delta<=best+100;}).map(function(x){return x.unit;});
+  }
+  var row=[],used=0,guard=0;
+  while(used<targetLen-tolerance&&guard<80){
+    guard++;
+    var remaining=targetLen-used;
+    var placedSomething=false;
+    if(Math.random()<0.35){
+      var poolU=units.filter(function(u){return u.w<=remaining+tolerance;});
+      if(poolU.length){
+        // Готовая пара — это сразу две квартиры, поэтому её тоже выбираем с оглядкой на дефицит: если есть
+        // пары, чьи типы сейчас отстают от заданной доли, берём из них. Иначе (таких нет) — как раньше.
+        if(PROFILE_ACTIVE){
+          var poolD=poolU.filter(function(u){return profileDeficit(u.a.type)>0||profileDeficit(u.b.type)>0;});
+          if(poolD.length)poolU=poolD;
+        }
+        poolU=preferEdgeDepth(poolU,remaining,row.length===0);
+        poolU=poolU.slice().sort(function(a,b){return Math.abs(remaining-a.w)-Math.abs(remaining-b.w);});
+        var pickU=(remaining<9000)?poolU[0]:poolU[Math.floor(Math.random()*Math.min(poolU.length,8))];
+        row.push({kind:"pair",a:pickU.a,b:pickU.b,overlap:pickU.overlap});used+=pickU.w;placedSomething=true;
+        profileTallyAdd(pickU.a.type);profileTallyAdd(pickU.b.type);
+      }
+    }
+    if(!placedSomething){
+      var chosenType=PROFILE_ACTIVE?pickTypeByProfile(types,totalPct,remaining+tolerance,maxDepth):types[Math.floor(Math.random()*types.length)];
+      var rng=getAreaRange(chosenType);
+      var pool=APARTMENTS.filter(function(a){return a.type===chosenType&&!isTorec(a)&&!getPairInfo(a)&&a.area>=rng[0]&&a.area<=rng[1]&&a.w<=remaining+tolerance&&(!maxDepth||a.d<=maxDepth)&&depthSetAllowed(baseDepthMM(a))&&mopTypeOk(a);});
+      if(!pool.length){
+        pool=APARTMENTS.filter(function(a){return a.type===chosenType&&!isTorec(a)&&!getPairInfo(a)&&a.w<=remaining+tolerance&&(!maxDepth||a.d<=maxDepth)&&depthSetAllowed(baseDepthMM(a))&&mopTypeOk(a);});
+      }
+      if(!pool.length){
+        // Раньше здесь сразу разрешался ЛЮБОЙ тип — и в хвосте ряда, где в остаток лезут только узкие формы,
+        // это систематически давало перебор 1С (измерено: 40% факта при цели 25%). Теперь перебираем типы в
+        // порядке их дефицита и берём первый, для которого пул непуст; "любой тип" остаётся крайним случаем.
+        var order=types.slice().sort(function(a,b){return profileDeficit(b)-profileDeficit(a);});
+        for(var oi=0;oi<order.length&&!pool.length;oi++){
+          var ot=order[oi];
+          if(ot===chosenType)continue;
+          pool=APARTMENTS.filter(function(a){return a.type===ot&&!isTorec(a)&&!getPairInfo(a)&&a.w<=remaining+tolerance&&(!maxDepth||a.d<=maxDepth)&&depthSetAllowed(baseDepthMM(a))&&mopTypeOk(a);});
+        }
+      }
+      if(!pool.length){
+        pool=APARTMENTS.filter(function(a){return typeAllowed(a.type)&&!isTorec(a)&&!getPairInfo(a)&&a.w<=remaining+tolerance&&(!maxDepth||a.d<=maxDepth)&&depthSetAllowed(baseDepthMM(a))&&mopTypeOk(a);});
+      }
+      if(!pool.length){
+        var poolU2=units.filter(function(u){return u.w<=remaining+tolerance;});
+        poolU2=preferEdgeDepth(poolU2,remaining,row.length===0);
+        if(poolU2.length){
+          poolU2=poolU2.slice().sort(function(a,b){return Math.abs(remaining-a.w)-Math.abs(remaining-b.w);});
+          row.push({kind:"pair",a:poolU2[0].a,b:poolU2[0].b,overlap:poolU2[0].overlap});used+=poolU2[0].w;continue;
+        }
+        break;
+      }
+      pool=preferEdgeDepth(pool,remaining,row.length===0);
+      pool=pool.slice().sort(function(a,b){return Math.abs(remaining-a.w)-Math.abs(remaining-b.w);});
+      var pick=(remaining<9000)?pool[0]:pool[Math.floor(Math.random()*pool.length)];
+      row.push({kind:"single",apt:pick});used+=pick.w;profileTallyAdd(pick.type);
+    }
+  }
+  return{row:row,achieved:used};
+}
+// Возвращает {forms:[...], back:[...]} — back[i] это величина (мм), на которую нужно
+// сдвинуть форму forms[i] НАЗАД (перекрыть с предыдущей) перед размещением по X.
+// Для второй половины пары (вырез) back=overlap (стыковка выступ+вырез, см. buildPairUnits).
+// Для всех остальных back=0 (обычная стыковка встык, без зазора и нахлёста).
+function flattenRow(row){
+  var out=[],back=[];
+  for(var i=0;i<row.length;i++){
+    var e=row[i];
+    if(e.kind==="pair"){
+      out.push(e.a);back.push(0);
+      out.push(e.b);back.push(e.overlap||0);
+    } else {
+      out.push(e.apt);back.push(0);
+    }
+  }
+  return{forms:out,back:back};
+}
+
+// Торцевая (Торец) квартира — см. память: "торец есть всегда... это всегда крайняя квартира от МОП [ряда],
+// может быть в паринге. В середине квартиры выстраиваются как раньше, торец не может быть в середине".
+// Торцевые формы (torec/torec15/torecN) сами несут обычные метки паринга p27m/p27p/p23m/p23p (проверено по
+// данным APARTMENTS) — значит торец может стыковаться с обычной (не торцевой) формой по тем же правилам
+// проекции/выреза, что и обычная пара, либо стоять одна, если у неё нет метки паринга.
+// Возвращает лучший подходящий "торцевой юнит" (одна форма, либо пара торец+обычный партнёр) шириной
+// не более remaining, либо null, если под maxDepth/remaining ничего не нашлось.
+// TOREC_OVERSHOOT_TOL: по требованию пользователя ("габарит застройки — периметр здания — должен замкнуть
+// и не иметь больших зазоров. расстояния могут быть до метра — в качестве погрешности метода") торец на
+// истинном наружном конце ряда обязан закрыть периметр даже ценой небольшого перебора длины — раньше, если
+// НИ ОДНА торцевая форма не помещалась в remaining, конец ряда оставался вовсе БЕЗ торца (плоская стена
+// обычной квартиры, см. buildSideRowWithTorec) — визуально это read as "торцевые квартиры не подбираются".
+// Теперь торцевая форма (одиночная или пара) допустима, даже если её ширина превышает remaining, но не более
+// чем на TOREC_OVERSHOOT_TOL — это и есть архитектурный "излом": наружная грань торца может слегка выступать
+// за целевую длину ряда, но перекрытая пустота (гарантированный дефект) устраняется. Сортировка ниже по
+// Math.abs(remaining-w) уже сама предпочитает вариант БЕЗ перебора, если такой находится в пределах допуска.
+var TOREC_OVERSHOOT_TOL=1000;
+// torecDepthOk — фильтр "Глубина квартир в ядре" для торцевых кандидатов. Основной путь: сравнить БАЗОВУЮ
+// глубину из нейминга (baseDepthMM, см. выше) с чекбоксами — работает для всех форм с паттерном "+1.5" на
+// любом типе МОП (это и есть общий случай, п.о указанию пользователя). Резервный путь: 3 из 8 спецформ
+// Н-типа (1С_3.5х9.9/10.3, 1К/2С_5.7х10.6) НЕ несут "+1.5" в имени (их глубина 9.9-10.6м не раскладывается
+// на "база+1.5"), поэтому для них сохраняется прежнее исключение по CURRENT_MOP_TYPE — но сейчас это чисто
+// защитный код: обе формы уже временно исключены целиком через COMPOSITE_PENDING_IDS (см. ниже), пока не
+// реализован составной узел (torec-spec-draft.md п.4.1/4.2).
+function torecDepthOk(apt){return depthSetAllowed(baseDepthMM(apt))||(H_TYPE_ONLY_IDS[apt.id]&&CURRENT_MOP_TYPE==="Н");}
+// isGenericPlus15 — форма с "+1.5"-неймингом (см. isTorec/NAME_PLUS15_RE), НЕ входящая в H_TYPE_ONLY_IDS —
+// т.е. одна из 22 общих торцевых форм (не спецформа Н-типа со своими правилами стыковки SPECIAL_PAIR_MAP).
+// По прямому указанию пользователя ("для Т и О типа Крайняя левая и крайняя правая квартира во всем ряду
+// квартир должна быть +1.5") именно эти формы обязаны занимать НАСТОЯЩИЕ крайние (наружные) позиции ряда
+// для Т/О-типа МОП — см. preferPlus15 в buildTorecUnit/buildEndUnit ниже.
+function isGenericPlus15(apt){return !!(apt&&apt.name&&NAME_PLUS15_RE.test(apt.name)&&!H_TYPE_ONLY_IDS[apt.id]);}
+// TOREC_Y_SHIFT — сдвиг торцевой "+1.5"-квартиры ВНУТРЬ этажа (в сторону МОП/коридора) относительно линии
+// своего ряда: прямое указание пользователя — "торцевая квартира в верхнем ряду должна сдвинуться вниз на
+// 1.5, в нижнем ряду — вверх на 1.5". Геометрический смысл (проверено разбором pts всех 17 общих
+// "+1.5"-форм): такая форма состоит из глубокой части на всю d = база+1.5м и мелкой части ровно на базовую
+// глубину, в которой и находится входная дверь. Без сдвига форма выравнивается по коридору своей ГЛУБОКОЙ
+// частью — тогда её фасад выпирает на 1.5м за линию фасада соседей, а мелкая часть (с дверью) не достаёт до
+// коридора те же 1.5м. Сдвиг на +1.5м к коридору ставит всё на место: фасад торцевой квартиры встаёт в одну
+// линию с рядом, мелкая часть с дверью — вплотную к коридору (как у обычной квартиры), а глубокая часть
+// заходит на 1.5м за линию коридора — то есть заворачивает за ТОРЕЦ коридора и замыкает периметр здания,
+// ради чего эта форма и существует. Знак применяется по стороне ряда: dir<0 (верх) — y+=shift (вниз на
+// экране), dir>0 (низ) — y-=shift (вверх). Не "+1.5"-торцы (спецформы Н-типа и пр.) не сдвигаются: у них
+// другая геометрия и свои правила стыковки.
+// Величина сдвига берётся НЕ как жёсткие 1500мм, а как ФАКТИЧЕСКАЯ надбавка формы: d - базовая глубина из
+// нейминга (baseDepthMM). В каталоге "+1.5" — номинальное имя, реальная надбавка у части форм 1375 или
+// 1450мм (напр. 3С_6.5+1.5х9.6: d=7875 при базе 6500 → 1375; 3С_7.7+1.5х6.6: d=9150 при базе 7700 → 1450).
+// Жёсткие 1500 давали бы у таких форм промах фасадной линии на 25-125мм (проверено: 51 стык из 360 не
+// вставал в линию ряда), а надбавка из геометрии сажает фасад точно в линию у всех 17 форм. TOREC_Y_SHIFT
+// остаётся страховкой на случай, если базу из имени извлечь не удалось.
+var TOREC_Y_SHIFT=1500;
+function torecYShift(apt){
+  if(!isGenericPlus15(apt))return 0;
+  var base=baseDepthMM(apt),add=apt.d-base;
+  return (base&&add>500&&add<2500)?add:TOREC_Y_SHIFT;
+}
+// isPlus15Named — ЛЮБАЯ форма с "+1.5" в нейминге, включая спецформы Н-типа (в отличие от isGenericPlus15,
+// который их исключает). Используется ТОЛЬКО как фильтр предпочтения при подборе торца на настоящем конце
+// ряда (preferPlus15): по указанию пользователя принцип "на краю ряда стоит +1.5-квартира" распространён и
+// на Н-тип, а у Н-типа роль такой формы играют его собственные спецформы (3С_7.5+1.5х6.8 + 3С_7.5+1.5х3.3),
+// которые тоже несут "+1.5" в имени. Разделение фильтров важно: правила ОРИЕНТАЦИИ по двери и СДВИГА на
+// надбавку (mx/torecYShift выше) остаются только за общими формами (isGenericPlus15) — у спецформ Н-типа
+// своя геометрия и свои правила стыковки (SPECIAL_PAIR_MAP, нахлёст 1400мм), их пользователь дополнит
+// отдельно. Гейтинг по типу МОП делает mopTypeOk: на Т/Г/О спецформы Н-типа в пул всё равно не попадают.
+function isPlus15Named(apt){return !!(apt&&apt.name&&NAME_PLUS15_RE.test(apt.name));}
+// END_C3 — маркер конца ряда: "это НАСТОЯЩИЙ край здания, но торец на нём достался ПРОТИВОПОЛОЖНОМУ ряду,
+// поэтому здесь должна стоять квартира 3С". Прямое правило пользователя: "одна квартира с края здания в
+// одном из рядов торцевая +1.5, в другом же ряду должна быть квартира 3С". Отличать это состояние от
+// простого false обязательно: false означает "здесь вообще не край здания" (внутренний конец крыла у ЛЛУ,
+// зафиксированный угол Г-типа, стык кармана О-типа с ближней квартирой) — там никакого правила нет.
+var END_C3="c3";
+// Альтернатива узлу 4С: торцевая 3С в одном ряду + обычная 3С во встречном.
+// Отдельный маркер не даёт buildEndUnit случайно подменить её на торцевую 4С.
+var END_TOREC_3C="torec3";
+// END_G_CORNER — крупная каталожная квартира у внутреннего угла Г-коридора.
+var END_G_CORNER="gcorner";
+// Второй свободный торец Г-плеча: в одном встречном ряду обязательна торцевая 3С/4С,
+// в другом — обычная 3С/4С подходящей глубины. Отдельные маркеры не дают общему
+// подбору подменить эту пару маленькой 1С/2С.
+var END_G_TOREC="gtorec",END_G_MATE="gmate";
+// END_TOREC_NOSHIFT — торцевая квартира на конце, который занят СЕРЕДИННЫМ модулем узла (схема C): форма
+// торца ставится как обычно, но БЕЗ сдвига внутрь этажа. Сдвиг существует ровно затем, чтобы закрыть торец
+// коридора; когда там стоит серединный модуль, сдвиг не нужен и вреден — торцевая квартира и модуль лезут в
+// одно и то же место (проверено: на 2309747 схема C давала пересечение по контуру в 8 из 8 прогонов).
+var END_TOREC_NOSHIFT="torec0";
+// END_COMPO_PAIR — конец ряда, упирающийся в СОСТАВНОЙ УЗЕЛ. По указанию пользователя форма узла
+// 3С_7.5+1.5х3.3 обязана работать в паре не только со второй 3С внутри узла, но и с квартирой (2С или 3С)
+// в продольном ряду. Поэтому ряд на таком конце начинается не случайной квартирой, а именно партнёром этой
+// формы по метке паринга: противоположный знак, та же проекция 2.3 и та же ГЛУБИНА СТЫКОВКИ 7500мм (поле
+// pairD, см. getPairInfo). Стыкуются они штатным нахлёстом 2300мм — как любая пара выступ/вырез. Грань
+// привязки пользователь разрешила определять с погрешностью ("грань стыковки и привязки на графике
+// допустимо определять с погрешностью").
+var END_COMPO_PAIR="compopair",END_COMPO_PAIR_23="compopair23",END_COMPO_PAIR_27="compopair27";
+var COMPO_ROW_PAIR=true;
+function buildCompoPairUnit(remaining,maxDepth,fromRight,projection){
+  var is27=projection===2.7,t=fA(is27?COMPO_PAIR_D[0]:COMPO_PAIR[1]),pi=getPairInfo(t);
+  if(!t||!pi||Math.abs(pi.proj-projection)>0.05)return null;
+  var pool=APARTMENTS.filter(function(a){
+    var ai=getPairInfo(a);
+    return ai&&ai.sign==="-"&&Math.abs(ai.proj-projection)<0.05&&Math.abs(ai.width-pi.width)<=PAIR_DEPTH_TOL&&!isTorec(a)&&!isOType(a)&&!H_TYPE_ONLY_IDS[a.id]&&!a.specialEndPair&&typeAllowed(a.type)&&(!maxDepth||a.d<=maxDepth);
+  });
+  // 1К/2С_7.0х6.5 (ИНД) зарезервирована для универсальной пары с 4С и в узел D не подставляется.
+  if(!pool.length)return null;
+  pool.sort(function(a,b){
+    var ai=getPairInfo(a),bi=getPairInfo(b);
+    var depthDiff=Math.abs(ai.width-pi.width)-Math.abs(bi.width-pi.width);
+    if(Math.abs(depthDiff)>0.01)return depthDiff;
+    return Math.abs((remaining+projection*1000)-a.w)-Math.abs((remaining+projection*1000)-b.w);
+  });
+  var f=pool[0],ov=Math.round(projection*1000);
+  if(!f||f.w>remaining+ov)return null;
+  // Слева партнёр сдвигается в узел обычным back. Справа ряд должен закончиться
+  // полным партнёром, а сам узел будет сдвинут на ov навстречу ряду (см. compWR):
+  // иначе сдвиг back оттаскивал бы партнёра от правого торца, оставляя зазор.
+  return{forms:[f],back:[fromRight?0:ov],mx:[!!fromRight],ysh:[0],w:fromRight?f.w:(f.w-ov),nodeProjection:ov};
+}
+// Подбор той самой квартиры 3С на край ряда, противоположный торцу. Берём НЕпомеченную (без p27/p23) форму,
+// чтобы она садилась встык с соседом без бампа/выреза, смотрящего в пустоту за торцом здания (тот же дефект,
+// от которого защищает ветка ориентации в buildEndUnit). Фильтр глубины ядра и maxDepth соблюдаются как
+// везде. Если пользователь ЯВНО ограничила состав типов галочками профиля и 3С в них не входит — правило не
+// применяется (её собственный фильтр важнее, иначе он молча нарушался бы на 2-4 квартирах этажа).
+function build3CEndUnit(remaining,maxDepth){
+  if(!typeAllowed("3С"))return null;
+  var pool=APARTMENTS.filter(function(a){
+    return a.type==="3С"&&!isTorec(a)&&!getPairInfo(a)&&!COMPOSITE_PENDING_IDS[a.id]&&a.w<=remaining&&(!maxDepth||a.d<=maxDepth)&&depthSetAllowed(baseDepthMM(a))&&mopTypeOk(a);
+  });
+  if(!pool.length)return null;
+  // Ближайшая по ширине к остатку — но не жёстко одна и та же: как и у торцов, берём случайную из близких
+  // по заполнению (иначе на всех этажах в этой позиции всегда стояла бы одна форма).
+  pool.sort(function(a,b){return Math.abs(remaining-a.w)-Math.abs(remaining-b.w);});
+  var bestDiff=Math.abs(remaining-pool[0].w);
+  var tier=pool.filter(function(a){return Math.abs(remaining-a.w)<=bestDiff+1500;});
+  var f=tier[Math.floor(Math.random()*tier.length)];
+  return{forms:[f],back:[0],mx:[false],ysh:[0],w:f.w};
+}
+function buildGEndTorecUnit(remaining,maxDepth,fromRight){
+  if(CURRENT_MOP_TYPE!=="Г")return null;
+  var pool=APARTMENTS.filter(function(a){
+    return(a.type==="3С"||a.type==="4С")&&isTorec(a)&&!getPairInfo(a)&&!COMPOSITE_PENDING_IDS[a.id]
+      &&a.w<=remaining+TOREC_OVERSHOOT_TOL&&(!maxDepth||a.d<=maxDepth)&&torecDepthOk(a)&&mopTypeOk(a)&&typeAllowed(a.type);
+  });
+  if(!pool.length)return null;
+  pool.sort(function(a,b){return Math.abs(remaining-a.w)-Math.abs(remaining-b.w)||b.area-a.area;});
+  var bestDiff=Math.abs(remaining-pool[0].w),tier=pool.filter(function(a){return Math.abs(remaining-a.w)<=bestDiff+1500;});
+  var f=tier[Math.floor(Math.random()*tier.length)];
+  return{forms:[f],back:[0],mx:[!!fromRight],ysh:[torecYShift(f)],w:f.w,gEndRole:"torec"};
+}
+function buildGEndMateUnit(remaining,maxDepth,fromRight){
+  if(CURRENT_MOP_TYPE!=="Г")return null;
+  var pool=APARTMENTS.filter(function(a){
+    return(a.type==="3С"||a.type==="4С")&&!isTorec(a)&&!getPairInfo(a)&&!COMPOSITE_PENDING_IDS[a.id]
+      &&a.w<=remaining+TOREC_OVERSHOOT_TOL&&(!maxDepth||a.d<=maxDepth)&&depthSetAllowed(baseDepthMM(a))&&mopTypeOk(a)&&typeAllowed(a.type);
+  });
+  if(!pool.length)return null;
+  pool.sort(function(a,b){return Math.abs(remaining-a.w)-Math.abs(remaining-b.w)||b.area-a.area;});
+  var bestDiff=Math.abs(remaining-pool[0].w),tier=pool.filter(function(a){return Math.abs(remaining-a.w)<=bestDiff+1500;});
+  var f=tier[Math.floor(Math.random()*tier.length)];
+  return{forms:[f],back:[0],mx:[!!fromRight],ysh:[0],w:f.w,gEndRole:"mate"};
+}
+// Внешний угол Г-типа закрывается только готовой торцевой 3С/4С из каталога.
+// Обычная прямоугольная квартира здесь не подходит: она заполняет ряд, но не заворачивает
+// форму за угол коридора. Поэтому используем тот же строгий торцевой подбор, что и на втором торце.
+function buildGCornerUnit(remaining,maxDepth,fromRight){
+  // Внешний угол обязателен даже на коротком плече. Дополнительный допуск относится
+  // только к этой одной угловой форме; обычные срединные квартиры его не получают.
+  var unit=buildGEndTorecUnit(remaining+5000,maxDepth,fromRight);
+  if(!unit)return null;
+  unit.gEndRole="";
+  unit.gCornerRole=true;
+  return unit;
+}
+// preferPlus15 — если true, кандидаты сперва ограничиваются формами isGenericPlus15. Без этого сортировка
+// buildTorecUnit ("ближе всего заполняет remaining, при близком результате — пара") на настоящих концах ряда
+// (где remaining обычно большой) СИСТЕМАТИЧЕСКИ предпочитает широкие torecPair-комбинации (10-20м, у форм с
+// p27/p23-меткой) узким torecSingle-формам "+1.5" (6.4-9.6м) — а т.к. тир строится ТОЛЬКО из вариантов ТОГО
+// ЖЕ вида (kind), что и лучший, узкие "+1.5"-одиночки почти всегда молча исключаются из выбора, хотя они
+// архитектурно обязательны на краю (пользователь подтвердила это фаззингом/скриншотами). Если после
+// ограничения пул пуст (форма нужной глубины/ширины не нашлась) — используется обычный неограниченный пул
+// (деградация, не крах, как и раньше для остальных случаев buildTorecUnit).
+function buildTorecUnit(remaining,maxDepth,preferPlus15,onlyType){
+  var torecForms=APARTMENTS.filter(function(a){return isTorec(a)&&!COMPOSITE_PENDING_IDS[a.id]&&!isCompoForm(a)&&a.w<=remaining+TOREC_OVERSHOOT_TOL&&(!maxDepth||a.d<=maxDepth)&&typeAllowed(a.type)&&torecDepthOk(a)&&mopTypeOk(a)&&(!onlyType||onlyType.indexOf(a.type)>=0)&&(!preferPlus15||isPlus15Named(a));});
+  if(!torecForms.length){
+    if(preferPlus15)return buildTorecUnit(remaining,maxDepth,false,onlyType);
+    return null;
+  }
+  var units=[];
+  for(var i=0;i<torecForms.length;i++){
+    var t=torecForms[i],pi=getPairInfo(t),special=SPECIAL_PAIR_MAP[t.id];
+    if(!pi&&!special){units.push({kind:"torecSingle",t:t,w:t.w});continue;}
+    var partners;
+    if(special){
+      // Жёстко заданная пара (см. torec-spec-draft.md п.4.3) — партнёр по конкретному id, а не по общим
+      // меткам p27/p23 (у этих форм их либо нет, либо getPairInfo намеренно возвращает null для них —
+      // см. H_TYPE_ONLY_IDS в getPairInfo). Оба партнёра в паре — торцевые (isTorec=true), поэтому
+      // exclusion "!isTorec(b)" здесь НЕ применяется, в отличие от обычного пути ниже.
+      partners=APARTMENTS.filter(function(b){return special.partners.indexOf(b.id)>=0&&(!maxDepth||b.d<=maxDepth)&&typeAllowed(b.type)&&torecDepthOk(b)&&mopTypeOk(b);});
+    } else {
+      partners=APARTMENTS.filter(function(b){
+        if(isTorec(b))return false;
+        var pb=getPairInfo(b);
+        return pb&&pb.sign!==pi.sign&&Math.abs(pb.proj-pi.proj)<0.05&&Math.abs(pb.width-pi.width)<PAIR_DEPTH_TOL&&(!maxDepth||b.d<=maxDepth)&&typeAllowed(b.type)&&depthSetAllowed(baseDepthMM(b))&&mopTypeOk(b);
+      });
+    }
+    var foundPair=false;
+    for(var j=0;j<partners.length;j++){
+      var overlapMM=special?special.overlap:Math.round(pi.proj*1000);
+      var totalW=t.w+partners[j].w-overlapMM;
+      if(totalW<=remaining+TOREC_OVERSHOOT_TOL){units.push({kind:"torecPair",t:t,partner:partners[j],overlap:overlapMM,w:totalW});foundPair=true;}
+    }
+    // Одиночная постановка без пары допустима, раз метка не нашла партнёра в лимите — НО не для помеченной
+    // (p27/p23) "+1.5"-формы: у неё ориентация теперь жёстко задана правилом двери (mx=fromRight, см.
+    // buildEndUnit), а не направлением бампа, поэтому без партнёра её выступ "+" неизбежно смотрел бы в
+    // соседа по ряду — реальный дефект стыковки (checkDockIssues:mismatch, воспроизведён на Т/О сразу после
+    // ввода сдвига TOREC_Y_SHIFT). Такие формы допускаются ТОЛЬКО парой; если пары нет — форма просто не
+    // рассматривается, вместо неё берётся другая "+1.5"-форма (их 17) или, в крайнем случае, обычный пул.
+    if(!foundPair&&!(hasPairMarker(t)&&isGenericPlus15(t)))units.push({kind:"torecSingle",t:t,w:t.w});
+  }
+  if(!units.length){
+    if(preferPlus15)return buildTorecUnit(remaining,maxDepth,false,onlyType);
+    return null;
+  }
+  // Предпочитаем вариант, ближе всего заполняющий остаток; при близком результате — с парой (архитектурно полнее)
+  units.sort(function(a,b){
+    var da=Math.abs(remaining-a.w)-Math.abs(remaining-b.w);
+    if(Math.abs(da)>50)return da;
+    return (a.kind==="torecPair"?0:1)-(b.kind==="torecPair"?0:1);
+  });
+  // Торцевые квартиры не должны быть жёстко привязаны к одной форме (уточнение пользователя: "торцевые
+  // квартиры не должны быть фиксированы, они могут быть в разных вариантах") — раньше при одинаковых
+  // remaining/maxDepth всегда выбирался один и тот же (первый по сортировке) вариант. Теперь среди всех
+  // вариантов ТОГО ЖЕ вида (пара/одиночный), что и лучший по заполнению остатка, но не сильно хуже его
+  // (в пределах VARIETY_TOL по недобору/перебору места), выбор делается случайно — так на торцах реально
+  // появляются разные формы (в т.ч. "+1.5"-варианты глубины), а не всегда одна и та же.
+  var VARIETY_TOL=1500;
+  var best=units[0],bestDiff=Math.abs(remaining-best.w);
+  // Отбор по «ближе всего к остатку» осмыслен ТОЛЬКО когда торец реально закрывает остаток ряда целиком.
+  // На настоящем конце ряда остаток обычно большой, и торец его не закрывает — дальше идёт обычная застройка
+  // (см. buildSideRowWithTorec: остаток после торца заполняет buildRowToLength). После расширения допуска
+  // паринга до 500мм у помеченных форм появилось множество партнёров, а значит и вариантов ширины: такая
+  // форма подгоняется под ЛЮБОЙ остаток точнее любой другой и забирает торец себе всегда (замерено: 240
+  // постановок из 240 на одной форме против 7 разных форм до расширения допуска). Поэтому: если лучший
+  // вариант остаток практически закрывает — оставляем прежний отбор по точности; если нет — точность здесь
+  // ничего не решает, и в тир идут все помещающиеся варианты, чтобы торцы не были фиксированы на одной форме.
+  var FILL_CLOSE=1500;
+  var tier=(bestDiff<=FILL_CLOSE)
+    ? units.filter(function(u){return u.kind===best.kind&&Math.abs(remaining-u.w)<=bestDiff+VARIETY_TOL;})
+    : units.slice();
+  // Внутри тира могут оказаться торцы (t), у которых по факту НЕСКОЛЬКО валидных партнёров РАЗНОГО типа
+  // (напр. 3С_7.5х6.3(+2.7) стыкуется и с 3С_7.5х8.8(-2.7), и с 1К/2С_7.5х6.9(-2.7)) — но т.к. у 3С-партнёра
+  // глубина больше (иная площадь), итоговая ширина пары отличается от 1К/2С-варианта примерно на 2м, что
+  // ВСЕГДА выходит за VARIETY_TOL и молча исключает межтиповой вариант из выбора — на практике торец
+  // компоновался ТОЛЬКО с тем же типом (3С), хотя по каталогу (и правилу стыковки выступ/вырез по проекции
+  // и ширине, а не по типу квартиры) партнёр 1К/2С ничем не хуже. Раз базовый торец (t) уже отобран в тир
+  // как один из лучших по заполнению остатка, любой ДРУГОЙ его валидный партнёр — это не худший, а просто
+  // другой равноправный вариант того же места (максимум площади/количества не страдает: торец тот же самый,
+  // площадь торцевой квартиры не меняется — меняется только площадь соседней, которую эта же функция не
+  // считает "местом" сама по себе); поэтому добавляем такие варианты в тир целиком, а не по абсолютной
+  // разнице ширины.
+  if(best.kind==="torecPair"){
+    var torecIdsInTier={};
+    tier.forEach(function(u){torecIdsInTier[u.t.id]=true;});
+    units.forEach(function(u){
+      if(u.kind==="torecPair"&&torecIdsInTier[u.t.id]&&tier.indexOf(u)<0)tier.push(u);
+    });
+  }
+  // Отбор внутри тира — РАВНОМЕРНО ПО ФОРМАМ ТОРЦА, а не по вариантам. После расширения допуска паринга до
+  // PAIR_DEPTH_TOL=500мм у помеченных форм появилось много партнёров, вариантов-пар у одной такой формы стало
+  // на порядок больше, чем одиночных вариантов у остальных — и случайный выбор ПО ВАРИАНТАМ схлопывал торцы
+  // на одну форму (замерено: на Т/О-типе 240 постановок из 240 приходились на "3С_6.5+1.5х6.3 (+2.7)", тогда
+  // как до расширения допуска на торцах чередовались 7 разных форм). Это противоречит требованию
+  // пользователя, что торцевые квартиры не должны быть фиксированы. Поэтому сперва равновероятно выбираем
+  // саму торцевую форму среди попавших в тир, и только потом — вариант (партнёра) внутри неё.
+  var byForm={},formIds=[];
+  for(var ti=0;ti<tier.length;ti++){
+    var fid=tier[ti].t.id;
+    if(!byForm[fid]){byForm[fid]=[];formIds.push(fid);}
+    byForm[fid].push(tier[ti]);
+  }
+  var pickForm=byForm[formIds[Math.floor(Math.random()*formIds.length)]];
+  return pickForm[Math.floor(Math.random()*pickForm.length)];
+}
+// Оборачивает результат buildTorecUnit в {forms,back,mx} с торцевой формой на НАРУЖНОМ краю юнита (к торцу
+// здания). Геометрия пары "+"/"-" как она есть в Revit (без зеркалирования) всегда стыкуется в ПОРЯДКЕ
+// [+,-]: выступ ("+") лежит на исходящей (обращённой к следующему соседу) грани формы, вырез ("-") — на
 // входящей (обращённой к предыдущему) — см. checkDockIssues/facesRight. Поэтому fromRight=false (торец —
 // самый левый, наружный элемент слева) просто использует эту естественную ориентацию: [торец(+), партнёр(-)].
 // fromRight=true (торец должен быть самым ПРАВЫМ, наружным элементом справа) требует ОБРАТНОГО порядка
@@ -1256,6 +1919,7 @@ function composeFloor(){
   if(!META_SECTION_CONTEXT)LAYOUT_TARGET_AVERAGE=averageConstraintTarget();
   ACTIVE_TYPES=selectedTypes?selectedTypes.slice():null;
   PROFILE_ACTIVE=true;
+  AUTO_LAYOUT_ACTIVE=true;
   var lengthMode=!!constraints.strict.length;
   var areaMode=true; // Диапазон площади обязателен при любом режиме подбора.
   var areaSearchMaxWidth=lengthMode?Math.max(mopF.w,Math.round(Number(constraints.floorLen)*1000)):200000;
@@ -1274,7 +1938,13 @@ function composeFloor(){
   // (openWidth) для суммарной длины каждого карманного сегмента О-типа (ближняя квартира + продолжение).
   function build(openWidth,extendPockets){
     var requestedOpenWidth=openWidth;
-    var localPlaced=[],uid=0,maxFrontGap=0;
+    var localPlaced=[],uid=0,maxFrontGap=0,frontGapCount=0;
+    var EXTERIOR_GAP_ZERO_TOL=200,EXTERIOR_GAP_MAX=1500;
+    function recordExteriorGap(mm){
+      var gap=Math.max(0,Math.round(Number(mm)||0));
+      if(gap>maxFrontGap)maxFrontGap=gap;
+      if(gap>EXTERIOR_GAP_ZERO_TOL)frontGapCount++;
+    }
     function nu(){return ++uid;}
     var mop={uid:nu(),fid:mopF.id,kind:"mop",x:0,y:0,rot:0,mx:false,my:false};
     var segs=computeMopRowSegments(mopF);
@@ -1702,20 +2372,36 @@ function composeFloor(){
         compoL=pickFor(true);
         compoR=pickFor(false);
       }
-      // Серединная схема длину ряда не занимает — ряды строятся на полную длину и сохраняют крайние квартиры.
-      var compWL=(compoL&&!compoL.mid)?compoL.w:0;
-      // Справа верхний модуль схемы A (+2.3) получает рядового партнёра (-2.3).
-      // Поэтому эффективная ширина узла меньше на нахлёст: узел сдвигается к ряду,
-      // а не остаётся на номинальной дистанции от ближайшей квартиры.
-      function compoRowProjection(c){
-        if(!COMPO_ROW_PAIR||!c||c.mid||!c.mods||!c.mods.length||!c.mods[0].f)return 0;
-        if(c.mods[0].f.id===COMPO_PAIR[1])return 2300;
-        if(c.mods[0].f.id===COMPO_PAIR_D[0])return 2700;
+      // У верхнего и нижнего рядов составного торца разные линии примыкания. Определяем модуль,
+      // который фактически смотрит в конкретный ряд, а не используем один общий габарит узла.
+      function compoModuleForRow(c,seg){
+        if(!c||c.mid||!c.mods||!c.mods.length)return null;
+        return (seg.dir<0?c.mods[0]:c.mods[c.mods.length-1]).f||null;
+      }
+      function compoProjectionForRow(c,seg){
+        if(!COMPO_ROW_PAIR)return 0;
+        var f=compoModuleForRow(c,seg);if(!f)return 0;
+        if(f.id===COMPO_PAIR[1])return 2300;
+        if(f.id===COMPO_PAIR_D[0])return 2700;
         return 0;
       }
-      var compoRightProjection=compoRowProjection(compoR);
-      var compWR=(compoR&&!compoR.mid)?Math.max(0,compoR.w-compoRightProjection):0;
-      var compW=compWL+compWR;
+      function compoBaseJoinForRow(c,seg){
+        var f=compoModuleForRow(c,seg);if(!f)return 0;
+        return COMPO_ROW_JOIN_BY_ID[f.id]||f.w;
+      }
+      // Слева партнёр сдвигается внутрь узла через back, поэтому старт ряда остаётся на полном габарите
+      // выступающей формы. Справа back не используется: там эффективная ширина уменьшается на нахлёст.
+      function compoLeftJoin(c,seg){
+        var f=compoModuleForRow(c,seg);if(!f)return 0;
+        return compoProjectionForRow(c,seg)>0?f.w:compoBaseJoinForRow(c,seg);
+      }
+      function compoRightJoin(c,seg){
+        return Math.max(0,compoBaseJoinForRow(c,seg)-compoProjectionForRow(c,seg));
+      }
+      var compWLA=compoLeftJoin(compoL,segA),compWLB=compoLeftJoin(compoL,segB);
+      var compWRA=compoRightJoin(compoR,segA),compWRB=compoRightJoin(compoR,segB);
+      var compWA=compWLA+compWRA,compWB=compWLB+compWRB;
+      var compW=Math.max(compWA,compWB);
       // Сторона, проигравшая жребий на данном конце, получает не "ничего", а квартиру 3С (END_C3) —
       // оба конца здесь настоящие края здания (простые сегменты без угла и без обхода ЛЛУ).
       // На конце, который занял узел: стопка (A/D) сама является торцом — рядам там не нужен ни торец, ни 3С;
@@ -1740,8 +2426,9 @@ function composeFloor(){
         if(here&&!c.mid){
           if(COMPO_ROW_PAIR&&c.mods&&c.mods.length&&c.mods[0].f){
             var thisDir=sideIsA?segA.dir:segB.dir;
-            if(thisDir<0&&c.mods[0].f.id===COMPO_PAIR[1])return END_COMPO_PAIR_23;
-            if(thisDir<0&&c.mods[0].f.id===COMPO_PAIR_D[0])return END_COMPO_PAIR_27;
+            var rowForm=compoModuleForRow(c,sideIsA?segA:segB);
+            if(rowForm&&rowForm.id===COMPO_PAIR[1])return END_COMPO_PAIR_23;
+            if(rowForm&&rowForm.id===COMPO_PAIR_D[0])return END_COMPO_PAIR_27;
           }
           return false;
         }
@@ -1753,7 +2440,8 @@ function composeFloor(){
         // Сдвиг торцевой квартиры гасим только если серединный модуль подобран под НЕсдвинутый просвет
         // (см. расчёт noShift выше). Если он подобран под сдвинутый — сдвиг обязателен, иначе модуль
         // не добирает просвет на величину надбавки.
-        return (here&&c.kind==="C"&&c.noShift)?END_TOREC_NOSHIFT:true;
+        if(here&&c.kind==="C")return c.noShift?END_TOREC_NOSHIFT:END_TOREC_3C;
+        return true;
       }
       var aLeft=endFlagAt(true,true),aRight=endFlagAt(false,true);
       var bLeft=endFlagAt(true,false),bRight=endFlagAt(false,false);
@@ -1785,11 +2473,11 @@ function composeFloor(){
         tB=(iB===topIdx)?topBuilt.len:botBuilt.len;
         totals[iA]=tA+compW;totals[iB]=tB+compW;
       }else{
-        var builtA=buildClosestRow(openWidth-compW,segA,aLeft,aRight,1);
-        srs[iA]=builtA.row;tA=builtA.len;totals[iA]=tA+compW;
-        // Сторона B должна попасть максимально точно в УЖЕ достигнутую длину стороны A.
-        var builtB=buildClosestRow(tA,segB,bLeft,bRight,30);
-        srs[iB]=builtB.row;tB=builtB.len;totals[iB]=tB+compW;
+        var builtA=buildClosestRow(openWidth-compWA,segA,aLeft,aRight,30);
+        srs[iA]=builtA.row;tA=builtA.len;totals[iA]=tA+compWA;
+        // Сторона B должна попасть в ту же общую длину фасада с учётом СВОИХ линий примыкания.
+        var builtB=buildClosestRow(Math.max(0,totals[iA]-compWB),segB,bLeft,bRight,30);
+        srs[iB]=builtB.row;tB=builtB.len;totals[iB]=tB+compWB;
       }
     } else {
       // Нетипичный случай (0, 1 или 3+ простых сегментов) — чаще всего это ровно 1 (Т-тип: один ряд простой,
@@ -1923,20 +2611,21 @@ function composeFloor(){
     // Не центрируем недобранный ряд: центрирование делило остаток на два видимых фасадных зазора.
     // Общий левый торец остается плотным; допустимый остаток может быть только у правого торца.
     var compBlockX0=(plainIdx.length===2)?0:null;
-    var pairSharedX0=(plainIdx.length===2)?(compBlockX0+compWL):null;
     openSegs.forEach(function(seg,idx){
       if(seg.excl)return;
       var ci=cornerInfo[idx];
       if(ci.start||ci.end)return;
-      var sr=srs[idx],coordinated=pairSharedX0!==null&&(idx===iA||idx===iB),x0=coordinated?pairSharedX0:0;
+      var coordinated=compBlockX0!==null&&(idx===iA||idx===iB);
+      var rowCompWL=idx===iA?compWLA:compWLB,rowCompWR=idx===iA?compWRA:compWRB;
+      var sr=srs[idx],x0=coordinated?(compBlockX0+rowCompWL):0;
       // Если специальный узел стоит слева, противоположные правые края рядов остаются на одной линии,
       // а разница длин проявляется только в двух корректных точках примыкания к узлу.
-      if(coordinated&&specialPair&&specialPair.side==="left")x0=pairSharedX0+Math.max(0,(overall-compW)-(totals[idx]-compW));
+      if(coordinated&&specialPair&&specialPair.side==="left")x0+=Math.max(0,(overall-rowCompWL-rowCompWR)-(totals[idx]-rowCompWL-rowCompWR));
       if(!coordinated&&specialPair&&specialPair.side==="left"&&seg.dir>0)x0-=specialPair.geom.rowDelta;
       var pr=placeSideRow(sr,x0,seg.anchorY,seg.dir,rowShiftCap(seg));
-      var rowSpan=(pairSharedX0!==null&&(idx===iA||idx===iB))?Math.max(0,overall-compW):overall;
+      var rowSpan=coordinated?Math.max(0,overall-rowCompWL-rowCompWR):overall;
       var gapMM=Math.max(0,Math.round(rowSpan-pr.total));
-      if(gapMM>maxFrontGap)maxFrontGap=gapMM;
+      recordExteriorGap(gapMM);
       for(var i=0;i<sr.forms.length;i++){
         var f=sr.forms[i],ps=pr.positions[i];var np={uid:nu(),fid:f.id,kind:"apt",x:ps.x,y:mop.y+ps.y,rot:0,mx:!!(sr.mx&&sr.mx[i]),my:seg.dir>0,segId:seg.segId,rowAxis:"x"};
         if((sr.back[i]||0)>0)np.pairedWithPrev=true;localPlaced.push(np);
@@ -1964,7 +2653,7 @@ function composeFloor(){
       // Блок этажа устроен так: [узел слева][ряды][узел справа]. Ряды начинаются после левого узла,
       // поэтому наружная грань правого узла — это конец всего блока, а не конец рядов.
       var outerL=compBlockX0;
-      var outerR=compBlockX0+compWL+tA+compWR;
+      var outerR=compBlockX0+overall;
       // По Y: стопка центрируется на глубине МОП (узлу разрешено быть утопленным относительно фасада,
       // п.4.1); серединная схема центрируется в самом просвете между рядами, который она и добирает.
       var stackDepth=0;
@@ -2379,12 +3068,12 @@ function composeFloor(){
       overall=spanX;
       var gEndNodeOk=!!(gVerticalEndNode&&gVerticalEndNode.placed);
       var gCornerOk=localPlaced.some(function(p){var f=p.kind==="apt"?fA(p.fid):null;return p.gOuterCorner&&f&&(f.type==="3С"||f.type==="4С")&&isTorec(f);});
-      return{placedArr:localPlaced,totalArea:totalArea,overall:spanX,achievedTop:spanX,achievedBot:spanX,requestedWidth:requestedOpenWidth,extendedPockets:extendPockets,frontGapMM:maxFrontGap,frontGapViolation:maxFrontGap>1000,specialPairRequired:!!specialPair,specialPairPlaced:!!(specialPair&&specialPair.placed),gRulesRequired:isGType,gSecondEndValid:gEndNodeOk,gOuterCornerValid:gCornerOk,gVerticalEndMode:gVerticalEndNode&&gVerticalEndNode.placed?gVerticalEndNode.mode:""};
+      return{placedArr:localPlaced,totalArea:totalArea,overall:spanX,achievedTop:spanX,achievedBot:spanX,requestedWidth:requestedOpenWidth,extendedPockets:extendPockets,frontGapMM:maxFrontGap,frontGapCount:frontGapCount,frontGapViolation:maxFrontGap>EXTERIOR_GAP_MAX||frontGapCount>1,specialPairRequired:!!specialPair,specialPairPlaced:!!(specialPair&&specialPair.placed),gRulesRequired:isGType,gSecondEndValid:gEndNodeOk,gOuterCornerValid:gCornerOk,gVerticalEndMode:gVerticalEndNode&&gVerticalEndNode.placed?gVerticalEndNode.mode:""};
     }
     var pairExtra=specialPair&&specialPair.placed?specialPair.w:0;
     var gEndNodeOk=!!(gVerticalEndNode&&gVerticalEndNode.placed);
     var gCornerOk=localPlaced.some(function(p){var f=p.kind==="apt"?fA(p.fid):null;return p.gOuterCorner&&f&&(f.type==="3С"||f.type==="4С")&&isTorec(f);});
-    return{placedArr:localPlaced,totalArea:totalArea,overall:overall,achievedTop:(totals[0]||0)+pairExtra,achievedBot:(totals[1]||0)+pairExtra,requestedWidth:requestedOpenWidth,extendedPockets:extendPockets,frontGapMM:maxFrontGap,frontGapViolation:maxFrontGap>1000,specialPairRequired:!!specialPair,specialPairPlaced:!!(specialPair&&specialPair.placed),gRulesRequired:isGType,gSecondEndValid:gEndNodeOk,gOuterCornerValid:gCornerOk,gVerticalEndMode:gVerticalEndNode&&gVerticalEndNode.placed?gVerticalEndNode.mode:""};
+    return{placedArr:localPlaced,totalArea:totalArea,overall:overall,achievedTop:(totals[0]||0)+pairExtra,achievedBot:(totals[1]||0)+pairExtra,requestedWidth:requestedOpenWidth,extendedPockets:extendPockets,frontGapMM:maxFrontGap,frontGapCount:frontGapCount,frontGapViolation:maxFrontGap>EXTERIOR_GAP_MAX||frontGapCount>1,specialPairRequired:!!specialPair,specialPairPlaced:!!(specialPair&&specialPair.placed),gRulesRequired:isGType,gSecondEndValid:gEndNodeOk,gOuterCornerValid:gCornerOk,gVerticalEndMode:gVerticalEndNode&&gVerticalEndNode.placed?gVerticalEndNode.mode:""};
   }
 
   var result;
@@ -2438,16 +3127,16 @@ function composeFloor(){
   var generation=0;
   var areaOffsets=[0,-500,500,-1000,1000,-1500,1500,-2500,2500,-4000,4000,-6000,6000];
   var maker=function(){
-    CURRENT_MOP_TYPE=mopF.mopType;ACTIVE_TYPES=selectedTypes?selectedTypes.slice():null;PROFILE_ACTIVE=true;CURRENT_DEPTH_SET=null;
+    CURRENT_MOP_TYPE=mopF.mopType;ACTIVE_TYPES=selectedTypes?selectedTypes.slice():null;PROFILE_ACTIVE=true;AUTO_LAYOUT_ACTIVE=true;CURRENT_DEPTH_SET=null;
     try{
       generation++;
       var target=seedLength;
       if(areaMode)target=Math.min(areaSearchMaxWidth,Math.max(isGType?Math.min(mopF.w,6000):mopF.w,seedLength+areaOffsets[(generation-1)%areaOffsets.length]));
       return build(target,seedExtended);
-    }finally{ACTIVE_TYPES=null;CURRENT_DEPTH_SET=null;PROFILE_ACTIVE=false;CURRENT_MOP_TYPE=null;}
+    }finally{ACTIVE_TYPES=null;CURRENT_DEPTH_SET=null;PROFILE_ACTIVE=false;AUTO_LAYOUT_ACTIVE=false;CURRENT_MOP_TYPE=null;}
   };
   var fitFor=function(r){return{label:"Компоновка этажа",targetW:lengthMode?Math.round(constraints.floorLen*1000):r.overall,mopId:mopId,mopName:mopF.name,achievedTop:r.achievedTop,achievedBot:r.achievedBot,overall:r.overall,floors:24,totalArea:r.totalArea};};
-  ACTIVE_TYPES=null;CURRENT_DEPTH_SET=null;PROFILE_ACTIVE=false;CURRENT_MOP_TYPE=null;
+  ACTIVE_TYPES=null;CURRENT_DEPTH_SET=null;PROFILE_ACTIVE=false;AUTO_LAYOUT_ACTIVE=false;CURRENT_MOP_TYPE=null;
   openLayoutVariants(result,maker,fitFor);
 }
 // Обёртка для совместимости с презетами платформ МЕТАМАССИНГ
@@ -4545,6 +5234,92 @@ function layoutGeometry(items){
   var isG=floorHasGType(items),boxArea=((maxX-minX)*(maxY-minY))/1e6,union=isG?floorShapeUnion(all):null;
   return {shapes:all,isGType:isG,footprintArea:isG?union.areaM2:boxArea,footprintContour:isG?union.contour:null,bounds:{minX:minX,minY:minY,maxX:maxX,maxY:maxY,width:(maxX-minX)/1000,depth:(maxY-minY)/1000}};
 }
+// Площадь фактического пересечения двух ортогональных контуров. Габаритные рамки для Г-/L-форм
+// пересекаться могут, сами квартиры — нет. Сканирование по всем X-изломам не зависит от ориентации,
+// зеркалирования и порядка вершин.
+function orthogonalPolygonIntersectionAreaMM2(a,b){
+  var xs=[],i,j;
+  for(i=0;i<a.length;i++)xs.push(a[i][0]);
+  for(i=0;i<b.length;i++)xs.push(b[i][0]);
+  xs=xs.filter(function(v,k,arr){return arr.indexOf(v)===k;}).sort(function(x,y){return x-y;});
+  function spansAtX(poly,x){
+    var ys=[];
+    for(var k=0;k<poly.length;k++){
+      var p=poly[k],q=poly[(k+1)%poly.length];
+      if(Math.abs(p[1]-q[1])>0.01)continue;
+      if(x>=Math.min(p[0],q[0])&&x<Math.max(p[0],q[0]))ys.push(p[1]);
+    }
+    ys.sort(function(m,n){return m-n;});
+    var spans=[];for(var s=0;s+1<ys.length;s+=2)spans.push([ys[s],ys[s+1]]);
+    return spans;
+  }
+  var area=0;
+  for(i=0;i+1<xs.length;i++){
+    var dx=xs[i+1]-xs[i];if(dx<=0.01)continue;
+    var sa=spansAtX(a,(xs[i]+xs[i+1])/2),sb=spansAtX(b,(xs[i]+xs[i+1])/2);
+    for(var ia=0;ia<sa.length;ia++)for(var ib=0;ib<sb.length;ib++){
+      var dy=Math.min(sa[ia][1],sb[ib][1])-Math.max(sa[ia][0],sb[ib][0]);
+      if(dy>0)area+=dx*dy;
+    }
+  }
+  return area;
+}
+function layoutHasLargeApartmentOverlap(items){
+  var polys=[];
+  for(var i=0;i<items.length;i++){
+    var p=items[i],f=fF(p);if(p.kind!=="apt"||!f||!f.pts||!f.pts.length)continue;
+    var local=layoutLocalPolygons(p,f);
+    for(var li=0;li<local.length;li++){
+      var pts=transformPts(local[li],f.w,f.d,p.rot||0,!!p.mx,!!p.my).map(function(q){return[q[0]+p.x,q[1]+p.y];});
+      var minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+      for(var pi=0;pi<pts.length;pi++){minX=Math.min(minX,pts[pi][0]);maxX=Math.max(maxX,pts[pi][0]);minY=Math.min(minY,pts[pi][1]);maxY=Math.max(maxY,pts[pi][1]);}
+      polys.push({pts:pts,minX:minX,minY:minY,maxX:maxX,maxY:maxY,fid:String(p.fid),name:f.name||""});
+    }
+  }
+  // 0,5 м² оставлены на короткие технологические ступени и округление. Показанный пользователем нахлёст
+  // на несколько квадратных метров теперь отбрасывается до появления карточки варианта.
+  var maxArea=500000;
+  for(var a=0;a<polys.length;a++)for(var b=a+1;b<polys.length;b++){
+    var pa=polys[a],pb=polys[b];
+    if(pa.maxX<=pb.minX||pb.maxX<=pa.minX||pa.maxY<=pb.minY||pb.maxY<=pa.minY)continue;
+    var overlapArea=orthogonalPolygonIntersectionAreaMM2(pa.pts,pb.pts);
+    if(overlapArea>maxArea){
+      if(window.LAYOUT_OVERLAP_DEBUG)window.LAYOUT_OVERLAP_DEBUG.push({a:pa.fid,b:pb.fid,area:overlapArea});
+      return true;
+    }
+  }
+  return false;
+}
+
+// Выступ торцевой 3С составного Н-узла обязан иметь ответную рядовую квартиру с вырезом.
+// Проверяем не только наличие метки в каталоге, но и фактическое наложение габаритов на величину
+// выступа: так партнёр не может случайно оказаться в другой части этажа.
+function layoutCompoPartnersOk(items){
+  var entries=[];
+  for(var i=0;i<items.length;i++){
+    var p=items[i],f=fF(p);if(p.kind!=="apt"||!f||!f.pts||!f.pts.length)continue;
+    var pts=transformPts(f.pts,f.w,f.d,p.rot||0,!!p.mx,!!p.my).map(function(q){return[q[0]+p.x,q[1]+p.y];});
+    var minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+    for(var k=0;k<pts.length;k++){minX=Math.min(minX,pts[k][0]);maxX=Math.max(maxX,pts[k][0]);minY=Math.min(minY,pts[k][1]);maxY=Math.max(maxY,pts[k][1]);}
+    entries.push({p:p,f:f,b:{minX:minX,minY:minY,maxX:maxX,maxY:maxY}});
+  }
+  for(var a=0;a<entries.length;a++){
+    var e=entries[a],id=String(e.f.id);
+    if(id!==COMPO_PAIR[1]&&id!==COMPO_PAIR_D[0])continue;
+    if(String(e.p.segId||"").indexOf("compo")!==0)continue;
+    var pi=getPairInfo(e.f),found=false;if(!pi)continue;
+    for(var b=0;b<entries.length;b++){
+      if(a===b)continue;var m=entries[b],mi=getPairInfo(m.f);
+      if(!mi||mi.sign!=="-"||Math.abs(mi.proj-pi.proj)>0.05||Math.abs(mi.width-pi.width)>PAIR_DEPTH_TOL||m.f.specialEndPair)continue;
+      var overlapX=Math.min(e.b.maxX,m.b.maxX)-Math.max(e.b.minX,m.b.minX);
+      var overlapY=Math.min(e.b.maxY,m.b.maxY)-Math.max(e.b.minY,m.b.minY);
+      if(overlapX>=pi.proj*1000-250&&overlapY>500){found=true;break;}
+    }
+    if(!found)return false;
+  }
+  return true;
+}
+
 // ЛЛУ должно оставаться в средней части здания. Считаем его центр по фактическим зонам Revit,
 // а не по габариту МОП. Для прямых секций контролируем главную (длинную) ось; для Г-типа —
 // ближайшую из двух осей плеч, т.к. ядро находится в узле излома. Допуск — 3000 мм.
@@ -4610,6 +5385,11 @@ function layoutImage(metrics){
 }
 function addLayoutOption(result){
   if(!result||!result.placedArr||!result.placedArr.length)return;
+  var hasSpecialEnd=result.placedArr.some(function(p){return !!p.specialEndNode;});
+  var hasD3=result.placedArr.some(function(p){return String(p.fid)===COMPO_PAIR_D[0];});
+  var hasD4=result.placedArr.some(function(p){return String(p.fid)===COMPO_PAIR_D[1];});
+  if((hasSpecialEnd||hasD3&&hasD4)&&layoutHasLargeApartmentOverlap(result.placedArr))return;
+  if((hasD3||result.placedArr.some(function(p){return String(p.fid)===COMPO_PAIR[1]&&String(p.segId||"").indexOf("compo")===0;}))&&!layoutCompoPartnersOk(result.placedArr))return;
   if(result.specialPairRequired&&!result.specialPairPlaced)return;
   if(result.gRulesRequired&&(!result.gSecondEndValid||!result.gOuterCornerValid))return;
   if(result.frontGapViolation)return;
@@ -4677,7 +5457,7 @@ function selectLayoutOption(id){
   placed=choice.result.placedArr.map(function(p){return Object.assign({},p);});
   uidC=placed.reduce(function(m,p){return Math.max(m,p.uid);},0);
   sel=null;lastFit=Object.assign({},choice.fit);
-  ACTIVE_TYPES=null;CURRENT_DEPTH_SET=null;PROFILE_ACTIVE=false;CURRENT_MOP_TYPE=null;
+  ACTIVE_TYPES=null;CURRENT_DEPTH_SET=null;PROFILE_ACTIVE=false;AUTO_LAYOUT_ACTIVE=false;CURRENT_MOP_TYPE=null;
   document.getElementById("layoutChooser").classList.remove("open");
   document.getElementById("hint").style.display="none";
   resetView();draw();updateProps();if(mode==="auto")showAutoPanel();
