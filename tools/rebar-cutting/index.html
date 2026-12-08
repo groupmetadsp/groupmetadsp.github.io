@@ -45,6 +45,22 @@ td{vertical-align:middle}
 .entry th{padding-inline:5px}
 #history:empty{display:none}#history label{min-width:0;max-width:100%}
 #history select{max-width:100%}
+.project-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:16px}
+.project-actions-history{border-inline-start:1px solid var(--line);padding-inline-start:20px}
+.project-actions-title{font-weight:700;margin:0 0 7px}
+.project-actions .toolbar{margin:0}
+.project-actions .toolbar + .project-actions-help{font-size:14px;margin:7px 0 0}
+.project-actions #history:not(:empty){margin-top:10px}
+.project-actions #history label{flex:1 1 100%;font-size:14px}
+.project-actions button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding-inline:12px;text-align:start;max-width:100%}
+.project-actions button svg{flex:none}
+.project-actions-secondary{margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}
+.project-actions button:focus-visible,.project-actions-secondary button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media screen and (max-width:680px){
+ .project-actions{grid-template-columns:minmax(0,1fr);gap:13px}
+ .project-actions-history{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line);padding-top:12px}
+ .project-actions-secondary button{min-height:42px}
+}
 @media screen and (max-width:760px){
   .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
   .entry,.entry tbody,.result-table,.result-table tbody{display:block}
@@ -102,13 +118,27 @@ dialog::backdrop{background:#2227}
     <p class="muted">Загрузите заготовки и позиции КЖ. Для гнутых деталей укажите готовую длину реза из ведомости.</p>
     <div class="panel">
       <label>Название расчёта <input id="job" placeholder="Объект, захватка или номер ведомости"></label>
-      <div class="toolbar">
-        <button id="example">Пример</button><button id="clear">Очистить таблицы</button>
-        <button id="saveProject">Сохранить проект JSON</button><button id="loadProject">Открыть проект JSON</button>
-        <button id="saveHistory">Сохранить в историю</button>
+      <div class="project-actions">
+        <div class="project-actions-file" role="group" aria-labelledby="project-file-label">
+          <p class="project-actions-title" id="project-file-label">Файл расчёта</p>
+          <div class="toolbar">
+            <button type="button" class="primary" id="saveProject"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-1 2Z M7 3v6h10V3 M7 21V13h10v8"/></svg><span>Сохранить в файл</span></button>
+            <button type="button" id="loadProject"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2 M3 19l4-9h15l-4 9H3Z"/></svg><span>Открыть файл</span></button>
+          </div>
+        </div>
+        <div class="project-actions-history" role="group" aria-labelledby="project-history-label">
+          <p class="project-actions-title" id="project-history-label">История расчётов</p>
+          <div class="toolbar">
+            <button type="button" id="saveHistory" aria-describedby="project-history-help"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Добавить в историю</span></button>
+          </div>
+          <p class="muted project-actions-help" id="project-history-help">Доступна только в этом браузере.</p>
+          <div id="history" class="toolbar"></div>
+        </div>
       </div>
-      <div id="history" class="toolbar"></div>
       <p id="notice" class="status" role="status" hidden></p>
+      <div class="toolbar project-actions-secondary">
+        <button type="button" id="example">Пример</button><button type="button" id="clear">Очистить таблицы</button>
+      </div>
     </div>
     <div id="entries"></div>
     <details>
@@ -135,7 +165,7 @@ dialog::backdrop{background:#2227}
       <li><b>Ведомость КЖ.</b> Введите позиции вручную, вставьте таблицу из Excel или импортируйте файл. Для гнутых деталей нужна готовая длина реза из ведомости. В XLSX выберите лист, сопоставьте столбцы и откройте список отклонённых строк. После добавления проверьте количество по исходной ведомости: ошибочные строки пропускаются.</li>
       <li><b>Параметры.</b> Задайте пропил, суммарную торцовку и минимальный деловой остаток. В строгом режиме промежуточные остатки между порогами исключаются из карт.</li>
       <li><b>Результаты.</b> Нажмите «Рассчитать раскрой». Сверьте заказ, раскроенное количество, дефицит, баланс длины и заявку по мерным длинам. Если оптимум не подтверждён, показан лучший найденный вариант. Отметка реза дана от начала заготовки до границы детали перед пропилом. На узких участках смотрите полную подпись в строке под схемой.</li>
-      <li><b>Сохранить расчёт для продолжения работы.</b> Вверху страницы введите название и нажмите «Сохранить проект JSON». В окне сохранения можно изменить имя файла и папку. Файл сохранит заготовки, детали и настройки. Чтобы продолжить, нажмите «Открыть проект JSON», выберите файл и снова нажмите «Рассчитать раскрой». Кнопка «Сохранить в историю» хранит данные только в этом браузере.</li>
+      <li><b>Сохранить расчёт для продолжения работы.</b> Введите название и нажмите «Сохранить в файл». Если браузер откроет окно сохранения, в нём можно выбрать папку и изменить имя файла. Файл сохранит заготовки, детали и настройки. Чтобы продолжить, нажмите «Открыть файл», выберите сохранённый файл и снова нажмите «Рассчитать раскрой». Для быстрого доступа в этом браузере нажмите «Добавить в историю». Чтобы вернуться к записи, выберите её в истории и нажмите «Восстановить».</li>
       <li><b>Выгрузить готовые карты.</b> После расчёта в блоке «Результаты раскроя» нажмите «Печать / PDF» и выберите «Сохранить как PDF» или нажмите «Excel» для скачивания таблицы. Состав PDF можно выбрать в «Разделах отчёта».</li>
     </ol>
     <p><b>Перенос остатков.</b> Эта операция списывает использованные складские стержни и оставляет в ведомости только невыполненные позиции.</p>
@@ -902,11 +932,11 @@ function historyItems() {
 }
 function renderHistory() {
   const items=historyItems();
-  $("history").innerHTML=items.length?`<label>История <select id="saved" aria-label="История раскроев">${items.map((item,i)=>`<option value="${i}">${escapeHTML(item.name||"Без названия")} · ${escapeHTML(new Date(item.saved).toLocaleString("ru-RU"))}</option>`).join("")}</select></label><button id="restore">Восстановить</button><button id="deleteHistory">Удалить запись</button>`:"";
+  $("history").innerHTML=items.length?`<label>Сохранённые расчёты <select id="saved" aria-label="Сохранённые расчёты">${items.map((item,i)=>`<option value="${i}">${escapeHTML(item.name||"Без названия")} · ${escapeHTML(new Date(item.saved).toLocaleString("ru-RU"))}</option>`).join("")}</select></label><button id="restore">Восстановить</button><button id="deleteHistory">Удалить запись</button>`:"";
 }
 function storeHistory(items) {
   try {localStorage.setItem(historyKey,JSON.stringify(items));}
-  catch {throw Error("Хранилище браузера недоступно. Сохраните проект в JSON.");}
+  catch {throw Error("История недоступна. Нажмите «Сохранить в файл».");}
   renderHistory();
 }
 function resultRows() {
@@ -1092,7 +1122,7 @@ $("loadProject").onclick=attempt(async()=>{
 $("saveHistory").onclick=attempt(()=>{
   const items=historyItems();
   storeHistory([{...project(),saved:Date.now()},...items].slice(0,30));
-  setNotice("Исходные данные сохранены в истории браузера.");
+  setNotice("Расчёт добавлен в историю.");
 });
 $("history").onclick=attempt(event=>{
   if(event.target.id==="restore") {openProject(historyItems()[Number($("saved").value)]);setNotice("Исходные данные восстановлены.");}
