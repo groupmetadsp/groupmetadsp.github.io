@@ -208,6 +208,28 @@
           "archived": false
         }
       ]
+    },
+    {
+      "id": "house-1956-analysis",
+      "name": "Аналитика 1956",
+      "materials": [
+        {
+          "id": "house-1956-comic",
+          "name": "Три поросёнка и Волк Себестоимости. Серия 2. Квартал с видом на рентабельность",
+          "url": "/analytics/house-1956/comic.jpg",
+          "primary": false,
+          "status": "",
+          "archived": false
+        },
+        {
+          "id": "house-1956-report",
+          "name": "Архитектурная и экономическая эффективность квартальной застройки — ЖК «19/56» (PDF)",
+          "url": "/analytics/house-1956/report.pdf",
+          "primary": true,
+          "status": "",
+          "archived": false
+        }
+      ]
     }
   ],
   "knowledge": [
