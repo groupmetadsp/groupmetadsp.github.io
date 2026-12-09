@@ -498,8 +498,24 @@ var SC=0.016;
 var mode="manual",libM="apt";
 var profile={"1С":25,"1К/2С":35,"3С":30,"4С":10};
 var areaRanges={"1С":[19,29],"1К/2С":[31,41],"3С":[42,74],"4С":[72,85]};
+var facadePreference={enabled:true,priority:70};
 function getAreaRange(t){return areaRanges[t]||[20,90];}
 function setAreaRange(t,mn,mx){if(!areaRanges[t])areaRanges[t]=[20,90];if(mn!==null)areaRanges[t][0]=parseInt(mn);if(mx!==null)areaRanges[t][1]=parseInt(mx);}
+function facadeEfficiency(item){
+  var width=Math.max(1,Number(item&&item.w)||1),area=Math.max(0,Number(item&&item.area)||0);
+  return area/(width/1000);
+}
+function rankFacadeCandidates(pool,remaining){
+  var ranked=pool.slice().sort(function(a,b){return Math.abs(remaining-a.w)-Math.abs(remaining-b.w);});
+  if(!facadePreference.enabled||ranked.length<2)return ranked;
+  var efficiencies=ranked.map(facadeEfficiency),mn=Math.min.apply(null,efficiencies),mx=Math.max.apply(null,efficiencies),span=Math.max(.0001,mx-mn);
+  var weight=Math.max(0,Math.min(100,Number(facadePreference.priority)||0))/100;
+  return ranked.map(function(item){
+    var fit=1-Math.min(1,Math.abs(remaining-item.w)/Math.max(1,remaining));
+    var efficiency=(facadeEfficiency(item)-mn)/span;
+    return{item:item,score:(1-weight)*fit+weight*efficiency};
+  }).sort(function(a,b){return b.score-a.score;}).map(function(x){return x.item;});
+}
 var META_SECTION_CONTEXT=null;
 var constraints={aptCount:14,areaMin:550,areaMax:700,averageMin:35,averageMax:45,floorLen:50,floorWid:17,mopType:"",mopId:"",strict:{length:false,width:false,mopType:false,profile:false,average:false},
   // profileTypes — галочки у слайдеров "Квартирный профиль (%)" (заменили собой единый чекбокс "Доли
@@ -988,8 +1004,8 @@ function buildRowToLength(targetLen,tolerance,maxDepth,seedForms,edgeDepth){
           if(poolD.length)poolU=poolD;
         }
         poolU=preferEdgeDepth(poolU,remaining,row.length===0);
-        poolU=poolU.slice().sort(function(a,b){return Math.abs(remaining-a.w)-Math.abs(remaining-b.w);});
-        var pickU=(remaining<9000)?poolU[0]:poolU[Math.floor(Math.random()*Math.min(poolU.length,8))];
+        poolU=rankFacadeCandidates(poolU,remaining);
+        var pickU=facadePreference.enabled?poolU[Math.floor(Math.random()*Math.min(poolU.length,3))]:((remaining<9000)?poolU[0]:poolU[Math.floor(Math.random()*Math.min(poolU.length,8))]);
         row.push({kind:"pair",a:pickU.a,b:pickU.b,overlap:pickU.overlap});used+=pickU.w;placedSomething=true;
         profileTallyAdd(pickU.a.type);profileTallyAdd(pickU.b.type);
       }
@@ -1025,8 +1041,8 @@ function buildRowToLength(targetLen,tolerance,maxDepth,seedForms,edgeDepth){
         break;
       }
       pool=preferEdgeDepth(pool,remaining,row.length===0);
-      pool=pool.slice().sort(function(a,b){return Math.abs(remaining-a.w)-Math.abs(remaining-b.w);});
-      var pick=(remaining<9000)?pool[0]:pool[Math.floor(Math.random()*pool.length)];
+      pool=rankFacadeCandidates(pool,remaining);
+      var pick=facadePreference.enabled?pool[Math.floor(Math.random()*Math.min(pool.length,3))]:((remaining<9000)?pool[0]:pool[Math.floor(Math.random()*pool.length)]);
       row.push({kind:"single",apt:pick});used+=pick.w;profileTallyAdd(pick.type);
     }
   }
@@ -3429,22 +3445,15 @@ function libTagHit(a,t){
 function isLibraryPair(a){return !!(a&&(hasPairMarker(a)||SPECIAL_PAIR_MAP[a.id]||a.specialEndPair||a.pairName));}
 // Порядок типов в библиотеке — как назвала пользователь: 1С, 1К/2С, 3С, 4С.
 var LIB_TYPE_ORDER={"1С":0,"1К/2С":1,"3С":2,"4С":3};
-// Сортировка библиотеки: тип -> основная глубина по возрастанию -> формы БЕЗ торцевой надбавки раньше форм
-// с "+1.5" той же основной глубины -> фасадная ширина по возрастанию -> имя. То есть сначала вся глубина 6.5
-// с разными ширинами, потом 6.5+1.5, потом 7.0 и так далее.
+// Сортировка библиотеки: типы идут в заданном порядке, внутри типа — естественно по имени
+// от меньших числовых значений к большим (6.5, 7.0, 7.5, 7.7; затем варианты имени).
 function libSortKey(a,b){
-  var aa=Number(a.area)||0,ab=Number(b.area)||0;
-  if(aa!==ab)return ab-aa;
   var ta=LIB_TYPE_ORDER[a.type],tb=LIB_TYPE_ORDER[b.type];
   if(ta===undefined)ta=99;if(tb===undefined)tb=99;
   if(ta!==tb)return ta-tb;
-  var da=Math.round(baseDepthMM(a)),db=Math.round(baseDepthMM(b));
-  if(da!==db)return da-db;
-  var pa=isPlus15Named(a)?1:0,pb=isPlus15Named(b)?1:0;
-  if(pa!==pb)return pa-pb;
-  var wa=baseWidthMM(a),wb=baseWidthMM(b);
-  if(wa!==wb)return wa-wb;
-  return a.name<b.name?-1:(a.name>b.name?1:0);
+  var byName=String(a.name||"").localeCompare(String(b.name||""),"ru",{numeric:true,sensitivity:"base"});
+  if(byName)return byName;
+  return (Number(a.area)||0)-(Number(b.area)||0);
 }
 function getLib(){
   if(libM==="mop"){return MOPS.filter(function(m){return(fMT==="all"||m.mopType===fMT)&&(fML==="all"||m.lifts===fML);});}
@@ -4808,6 +4817,11 @@ function showAutoPanel(){
     h+=' м\u00b2</div>';
   }
   h+='</div><div class="divider"></div>';
+  h+='<div class="pr"><div class="pk">Фасадная эффективность</div>';
+  h+='<label style="display:flex;align-items:center;gap:6px;margin:7px 0;font-size:10px"><input type="checkbox" id="facade-pref-enabled" '+(facadePreference.enabled?'checked':'')+' onchange="facadePreference.enabled=this.checked;updateFacadePreferenceUI()"> Предпочитать глубокие и узкие модули</label>';
+  h+='<div class="profile-row"><label style="flex-basis:60px;width:60px">Приоритет</label><input type="range" min="0" max="100" step="5" value="'+facadePreference.priority+'" id="facade-pref-priority" '+(facadePreference.enabled?'':'disabled')+' oninput="facadePreference.priority=parseInt(this.value)||0;updateFacadePreferenceUI()"><span class="profile-val" id="facade-pref-value">'+facadePreference.priority+'%</span></div>';
+  h+='<div id="facade-pref-note" style="font-size:9px;color:var(--text-muted);line-height:1.4">Оценка: площадь квартиры на 1 пог. м фасада. Пары считаются как единый узел; обязательные торцы и стыковки имеют приоритет.</div>';
+  h+='</div><div class="divider"></div>';
   h+='<div class="pr"><div class="pk">Глубина квартир в ядре</div>';
   h+='<div style="font-size:9px;color:var(--text-muted);line-height:1.4;margin-bottom:6px">Галочки = обязательное условие, можно выбрать несколько. Без единой галочки на своей стороне — без ограничения по глубине. Не распространяется на 4 квартиры-карманы у ЛЛУ О-типа.</div>';
   var depthVals=[6.0,6.5,7.0,7.5,7.7];
@@ -4869,6 +4883,12 @@ function updProf(el){
   profile[t]=parseInt(el.value);
   el.nextElementSibling.textContent=el.value+"%";
   updateProfileTotalNote();
+}
+function updateFacadePreferenceUI(){
+  var value=document.getElementById("facade-pref-value"),range=document.getElementById("facade-pref-priority"),note=document.getElementById("facade-pref-note");
+  if(value)value.textContent=facadePreference.priority+"%";
+  if(range)range.disabled=!facadePreference.enabled;
+  if(note){note.style.opacity=facadePreference.enabled?"1":".55";note.textContent=facadePreference.enabled?"Приоритет "+facadePreference.priority+"%: внутри выбранного типа выше оцениваются м² на 1 пог. м фасада. Пары считаются как единый узел; обязательные торцы и стыковки важнее.":"Приоритет выключен: используется прежний подбор по заполнению ряда.";}
 }
 // Размещает items (в порядке ряда, каждый {p:placedObj,f:formDef}) вдоль одной стороны МОП согласно
 // planSide (см. computeMopRowSegments): {anchorY,dir,excl}. excl (крыло Т-типа) — тот же алгоритм точного
@@ -5389,12 +5409,13 @@ function layoutLluAxisOffsetMM(items,geo){
   return geo.isGType?Math.min(dx,dy):(b.width>=b.depth?dx:dy);
 }
 function layoutMetrics(result){
-  var items=result.placedArr||[],types={},sale=0,mc=0,mop=0,lift=0,liftMethods=[];
+  var items=result.placedArr||[],types={},sale=0,mc=0,mop=0,lift=0,facadeLengthMM=0,liftMethods=[];
   for(var i=0;i<items.length;i++){
     var p=items[i],f=fF(p);if(!f)continue;
     if(p.kind==="apt"){
       var a=Number(f.area)||0,t=String(f.type||"—");
-      sale+=a;mc++;
+      sale+=a;mc++;facadeLengthMM+=Math.max(0,Number(f.w)||0);
+      if(p.pairedWithPrev){var pairInfo=getPairInfo(f);if(pairInfo)facadeLengthMM-=Math.max(0,Number(pairInfo.proj)||0)*1000;}
       if(!types[t])types[t]={count:0,min:Infinity,max:-Infinity};
       types[t].count++;types[t].min=Math.min(types[t].min,a);types[t].max=Math.max(types[t].max,a);
     }else if(p.kind==="mop"&&f.pts){mop+=layoutMopArea(f);lift+=mopLiftShaftArea(f);liftMethods.push(mopLiftShaftMethod(f));}
@@ -5402,7 +5423,7 @@ function layoutMetrics(result){
   var geo=layoutGeometry(items);if(!geo)return null;
   var gabarit=geo.footprintArea,construction=Math.max(0,gabarit-lift);
   var kepPrelim=construction?sale/construction:0;
-  return {sale:sale,mop:mop,gross:construction,gabarit:gabarit,construction:construction,liftShaftArea:lift,liftShaftMethod:liftMethods.join("; "),kepPrelim:kepPrelim,apartments:mc,average:mc?sale/mc:0,types:types,geo:geo,lluAxisOffsetMM:layoutLluAxisOffsetMM(items,geo)};
+  return {sale:sale,mop:mop,gross:construction,gabarit:gabarit,construction:construction,liftShaftArea:lift,liftShaftMethod:liftMethods.join("; "),kepPrelim:kepPrelim,apartments:mc,average:mc?sale/mc:0,facadeLength:facadeLengthMM/1000,facadeEfficiency:facadeLengthMM>0?sale/(facadeLengthMM/1000):0,types:types,geo:geo,lluAxisOffsetMM:layoutLluAxisOffsetMM(items,geo)};
 }
 function layoutImage(metrics){
   var geo=metrics.geo,b=geo.bounds,cv2=document.createElement("canvas");
@@ -5477,6 +5498,7 @@ function renderLayoutOptions(){
     html+='<span title="'+(m.geo.isGType?'S строительная = площадь пятна Г-секции − шахты лифтов':'S строительная = габарит X × Y − шахты лифтов')+'">'+(m.geo.isGType?'Строительная площадь / этаж (пятно − шахты)':'Строительная площадь / этаж (габарит − шахты)')+'</span><strong>'+layoutNumber(m.construction)+' м²</strong>';
     html+='<span title="S квартир / (площадь здания по контуру − шахты лифтов)">КЭП предварительный</span><strong>'+layoutNumber(m.kepPrelim,3)+'</strong>';
     html+='<span>Количество квартир / этаж</span><strong>'+m.apartments+'</strong>';
+    html+='<span title="Площадь квартир / суммарная ширина квартирных модулей по фасаду">Фасадная эффективность</span><strong>'+layoutNumber(m.facadeEfficiency,2)+' м²/п.м.</strong>';
     var avgRange=averageConstraintRange();
     html+='<span>Средняя площадь квартиры</span><strong>'+layoutNumber(m.average)+' м²'+(LAYOUT_TARGET_AVERAGE>0?' · диапазон '+layoutNumber(avgRange[0])+'–'+layoutNumber(avgRange[1])+(constraints.strict.average?' · обязательно':' · ориентир'):'')+'</strong></div>';
     html+='<table class="layout-types"><thead><tr><th>Тип квартир</th><th>Площадь, от–до</th><th>Доля</th></tr></thead><tbody>';
