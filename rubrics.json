@@ -230,6 +230,20 @@
           "archived": false
         }
       ]
+    },
+    {
+      "id": "eom-berdskaya",
+      "name": "Внутриквартирная электрика",
+      "materials": [
+        {
+          "id": "eom-berdskaya-report",
+          "name": "Варианты комплектации ЭОМ и расчёт экономии — дом № 2 на Бердской (PDF)",
+          "url": "/analytics/eom-berdskaya/report.pdf",
+          "primary": true,
+          "status": "",
+          "archived": false
+        }
+      ]
     }
   ],
   "knowledge": [
