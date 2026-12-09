@@ -4769,6 +4769,23 @@ function sortWithPairing(apts){
   return{list:pairs.concat(singles),back:pairsBack.concat(singlesBack)};
 }
 
+function profileTotalValue(){
+  return ["1С","1К/2С","3С","4С"].reduce(function(sum,t){return sum+(Number(profile[t])||0);},0);
+}
+function profileTotalMessage(){
+  var total=profileTotalValue(),delta=total-100;
+  if(delta===0)return{ok:true,text:"Сумма долей: 100% · корректно."};
+  var amount=Math.abs(delta);
+  return{ok:false,text:"Сумма долей: "+total+"%. "+(delta<0?"Недобор":"Перебор")+": "+amount+" п.п. "+(delta<0?"Добавьте":"Уменьшите")+" доли до общей суммы 100%."};
+}
+function updateProfileTotalNote(){
+  var el=document.getElementById("profile-total-note");if(!el)return;
+  var info=profileTotalMessage();
+  el.textContent=info.text;
+  el.style.color=info.ok?"#49745c":"#9a5b00";
+  el.style.background=info.ok?"#edf6ef":"#fff3dc";
+  el.style.borderColor=info.ok?"#bfd8c5":"#e2bd79";
+}
 function showAutoPanel(){
   var b=document.getElementById("pbody");
   var types=["1С","1К/2С","3С","4С"];
@@ -4780,6 +4797,8 @@ function showAutoPanel(){
     h+='<input type="range" min="0" max="60" value="'+val+'" data-t="'+t+'" id="prof-'+i+'" oninput="updProf(this)">';
     h+='<span class="profile-val" id="profv-'+i+'">'+val+'%</span></div>';
   }
+  var profileInfo=profileTotalMessage();
+  h+='<div id="profile-total-note" style="margin-top:7px;padding:7px 8px;border:1px solid '+(profileInfo.ok?'#bfd8c5':'#e2bd79')+';border-radius:6px;background:'+(profileInfo.ok?'#edf6ef':'#fff3dc')+';color:'+(profileInfo.ok?'#49745c':'#9a5b00')+';font-size:9px;font-weight:700;line-height:1.35">'+profileInfo.text+'</div>';
   h+='</div><div class="divider"></div>';
   h+='<div class="pr"><div class="pk">Диапазоны площадей</div>';
   for(var i=0;i<types.length;i++){
@@ -4851,6 +4870,7 @@ function updProf(el){
   var t=el.dataset.t;
   profile[t]=parseInt(el.value);
   el.nextElementSibling.textContent=el.value+"%";
+  updateProfileTotalNote();
 }
 // Размещает items (в порядке ряда, каждый {p:placedObj,f:formDef}) вдоль одной стороны МОП согласно
 // planSide (см. computeMopRowSegments): {anchorY,dir,excl}. excl (крыло Т-типа) — тот же алгоритм точного
