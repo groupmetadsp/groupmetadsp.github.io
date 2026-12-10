@@ -244,6 +244,36 @@
           "archived": false
         }
       ]
+    },
+    {
+      "id": "bruschatka-analysis",
+      "name": "Брусчатка — анализ рекламаций",
+      "materials": [
+        {
+          "id": "bruschatka-comparison",
+          "name": "Сравнительная таблица оснований брусчатки",
+          "url": "/analytics/bruschatka/#comparison",
+          "primary": true,
+          "status": "",
+          "archived": false
+        },
+        {
+          "id": "bruschatka-method",
+          "name": "Методические указания по устройству покрытий из брусчатки",
+          "url": "/analytics/bruschatka/#method",
+          "primary": false,
+          "status": "",
+          "archived": false
+        },
+        {
+          "id": "bruschatka-gartsovka",
+          "name": "Гарцовка — состав и особенности применения",
+          "url": "/analytics/bruschatka/#gartsovka",
+          "primary": false,
+          "status": "",
+          "archived": false
+        }
+      ]
     }
   ],
   "knowledge": [
