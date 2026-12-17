@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Секция · объём и ТЭП v13 · LITE / FULL</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Секция · объём и ТЭП v27 · LITE / FULL</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#253b4b;font:15px system-ui}header{padding:24px 3%;background:#223b4c;color:white}h1{margin:0;font-size:25px}header p{margin:6px 0 0;color:#c2d5df}main{display:grid;grid-template-columns:290px minmax(360px,1fr) 350px;gap:18px;padding:22px 3%}section{background:white;border-radius:14px;padding:20px;min-width:0}h2{font-size:18px;margin:0 0 18px}label{display:block;font-size:13px;margin:12px 0}input,select,button{font:inherit;border:1px solid #c6d3db;border-radius:6px;padding:8px;max-width:100%}input:not([type=checkbox]),select{display:block;width:100%;margin-top:5px;background:#fff8e7}button{background:#244c65;color:white;cursor:pointer;margin:6px 5px 0 0}input[type=checkbox]{accent-color:#b16d35}svg{width:100%;height:530px;touch-action:none;background:linear-gradient(#f4f8fa,#e6eef2);border-radius:10px}svg text{font:14px system-ui;fill:#203a4e;paint-order:stroke;stroke:#f3f7fa;stroke-width:4px;stroke-linejoin:round}dl{margin:0}dt{font-size:12px;color:#647988;margin-top:12px}dd{margin:2px 0 0;font-size:19px;font-weight:600}.hero{padding:14px;background:#e8f1f6;border-radius:9px;margin-bottom:15px}.hero strong{font-size:27px;display:block}.note{font-size:12px;line-height:1.6;color:#637783}.warn{padding:12px;background:#fff2dc;border-radius:7px;font-size:12px;line-height:1.5}#error{color:#ac2838}details{margin-top:18px}table{border-collapse:collapse;font-size:12px;width:100%}td,th{padding:8px 3px;border-bottom:1px solid #dbe5eb;text-align:right}th:first-child,td:first-child{text-align:left}.active{background:#fff0c5}.wide{grid-column:1/-1}.legend{display:flex;gap:20px;font-size:12px;margin-top:10px}.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;background:#b5cedb}.legend i.com{background:#d69c65}@media(max-width:1150px){main{grid-template-columns:280px 1fr}.summary{grid-column:1/-1}dl{display:grid;grid-template-columns:1fr 1fr}dd{margin-top:10px}}@media(max-width:700px){main{display:block;padding:12px}section{margin-bottom:12px}svg{height:420px}}@media print{header{background:white;color:#203a4e}.controls,button,#angle{display:none}main{grid-template-columns:1fr 1fr}.summary{grid-column:auto}svg{height:440px}}.bad{color:#ad2638;background:#fff0f1;padding:10px;border-radius:7px}.invalid{border:2px solid #c52d42!important;background:#fff0f1!important}.m{color:#166681;font-size:12px;margin-right:5px}input:not([type=checkbox]),select{background:white}
 
 /* v12: Full workspace isolated from legacy Light workspace */
@@ -93,24 +93,47 @@
 @media(max-width:520px){#fullRoot{padding:12px}.metric{padding:12px}.metric strong{font-size:20px}.full-svg{height:315px}.mode-switch button{min-width:90px}.full-metrics{gap:7px}}
 @media print{.mode-switch,.full-top .actions,.full-panel button,.model-foot,#fullScenarios,#fullComparison,#reverseControls{display:none!important}#fullRoot{padding:0}.full-grid{grid-template-columns:1fr 1fr}.right-panel{grid-column:1/-1}.full-svg{height:360px}.full-metrics{grid-template-columns:repeat(5,1fr)}.metric strong{font-size:16px}#liteRoot[hidden],#fullRoot[hidden]{display:none!important}}
 
+
+/* Только компактные подсказки: остальной дизайн исходного инструмента не меняется */
+.meta-hint-line{display:flex;align-items:flex-start;gap:6px;font-size:11px;line-height:1.45;margin:3px 0 5px}
+.meta-hint-state{font-weight:650}
+.meta-hint-ok{color:#26784f}
+.meta-hint-bad{color:#b32d3a}
+.meta-hint-neutral{color:#697d89}
+.meta-hint-details{margin:0;position:relative;flex:0 0 auto}
+.meta-hint-details>summary{list-style:none;display:inline-flex;justify-content:center;align-items:center;width:17px;height:17px;border:1px solid #9bafba;border-radius:50%;color:#567281;font-size:11px;font-weight:700;cursor:pointer;user-select:none}
+.meta-hint-details>summary::-webkit-details-marker{display:none}
+.meta-hint-extra{position:absolute;z-index:30;left:-180px;top:23px;width:min(320px,80vw);max-height:240px;overflow:auto;background:white;border:1px solid #c6d4de;border-radius:8px;box-shadow:0 7px 20px #17374729;padding:10px;color:#526777;font-size:11px;line-height:1.5;font-weight:400}
+
+/* v23: two independent navigation rows; preserve original controls and colors */
+.app-switches{display:flex;flex-direction:column;gap:7px;min-width:255px;max-width:100%;align-items:stretch}
+.app-switches .mode-switch{justify-content:stretch;width:100%}
+.app-switches .mode-switch button{flex:1;min-width:0;white-space:nowrap}
+.app-switches .section-switch button{font-size:12px;padding:10px 12px}
+@media(max-width:520px){.app-switches{width:100%}.app-switches .section-switch button{font-size:11px}}
+
+/* Width fields: distinguish calculated output from editable input. */
+.width-range{display:block;margin-top:5px;color:#687d8b;font-size:11px;line-height:1.35;font-weight:400}
+#fullRoot #fFacadeWidth[readonly]{background:#edf1f3;color:#526675;border-color:#d7e0e5;cursor:default;box-shadow:none;appearance:textfield}
+#fFacadeWidth::-webkit-inner-spin-button,#fFacadeWidth::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 </style>
 <link rel="stylesheet" href="/tools/platforma-theme1.css?v=4">
 <script src="/analytics/tool-statistics-config.js"></script>
 <script src="/analytics/tool-events.js" data-tool="massing-platforms"></script>
-<header class="app-header"><div><h1>Секция: объём и ТЭП</h1><p>v13 · расчёт секции и предварительный массинг · работает без интернета</p></div><div class="mode-switch" role="group" aria-label="Режим работы"><button id="modeLite" type="button" aria-pressed="false">LITE</button><button id="modeFull" type="button" class="selected" aria-pressed="true">FULL</button></div></header>
+<header class="app-header"><div><h1>Секция: объём и ТЭП</h1><p>v27 · расчёт секции и предварительный массинг</p></div><div class="app-switches"><div class="mode-switch" role="group" aria-label="Режим жилой секции"><button id="modeLite" type="button" aria-pressed="false">LITE</button><button id="modeFull" type="button" class="selected" aria-pressed="true">FULL</button></div><div class="mode-switch section-switch" role="group" aria-label="Тип объекта"><button id="modeResidential" class="selected" type="button" aria-pressed="true">ЖИЛЫЕ СЕКЦИИ</button><button id="modeParking" type="button" aria-pressed="false">НАЗЕМНЫЙ ПАРКИНГ</button></div></div></header>
 <div id="liteRoot" hidden><main><section class="controls"><h2>Параметры</h2>
-<label>Тип МОП<select id="type"><option>Н</option><option>Т</option><option>О</option></select></label>
-<label>Количество этажей<input id="floors" type="number" min="1" max="26" step="1" value="19"></label><div id="platform" class="warn"></div><label>Средняя площадь квартиры, м²<input id="avg" type="number" min="36" max="55" step="0.1" value="50.0"></label>
+<label>Тип МОП<select id="type"><option>Н</option><option>Т</option></select></label>
+<label>Количество этажей<input id="floors" type="number" min="1" max="26" step="1" value="19"></label><div id="platform" class="warn"></div><label>Средняя площадь квартиры, м²<input id="avg" type="number" min="35" max="55" step="0.1" value="50.0"></label>
 
-<label>Ширина секции, м<input id="width" type="number" min="21.2" max="22.6" step="0.1" value="22.0"></label>
-<label>Квартиры на типовом этаже, м²<input id="target" type="number" min="31" step="10" value="640"></label>
+<label>Ширина в конструкциях, м<input id="width" type="number" min="21.2" max="22.6" step="0.1" value="22.0" aria-describedby="liteWidthRange"><span class="width-range" id="liteWidthRange">Диапазон: 21,2–22,6 м</span></label>
+<label>Квартиры на типовом этаже, м²<input id="target" type="number" min="500" step="10" value="650"></label>
 <label><input id="commercial" type="checkbox"> Первый этаж коммерческий</label>
-<div id="consistency"></div>
+<div id="consistency"></div><div class="note" id="liteNewHints"></div>
 <p class="note" id="firstnote"></p><div id="error" role="alert"></div>
 </section><section><h2>Объём здания</h2><svg id="view" viewBox="0 0 650 560" aria-label="Объёмная схема здания с размерами" role="img"></svg>
 <label>Поворот здания<input id="angle" type="range" min="15" max="75" value="35"></label><div class="legend"><span><i></i>Жилые этажи</span><span><i class="com"></i>Коммерция</span></div><p class="note">Высота ПТ показана условно до середины верхнего этажа; подпись — расчётное значение. Схематичный прямоугольный объём. Полосы показывают этажи; верхняя часть 2,5 м — выход на кровлю и парапет, не жилой этаж.</p></section>
 <section class="summary"><h2>Итоговые данные</h2><div id="results"></div><button id="save" disabled>Скачать параметры JSON</button><button onclick="print()">Печать / PDF</button><p class="note">Итоговое количество квартир округляется вниз после деления общей площади квартир на среднюю площадь. Это расчёт, не готовая квартирография. JSON — параметры для последующего подключения к массингу, не файл проекта «Метарайон».</p></section>
-<section class="wide"><h2>Диапазоны и расчёт</h2><div id="basis"></div><details><summary>Формулы и ограничения</summary><p class="note">Источник: КЭП (3).xlsx, лист «Массинг. ТЭП и габарит», с уточнениями пользователя. КЭП = КЭП от + (средняя − 36) / (55 − 36) × (КЭП до − КЭП от). Интерполяция только внутри 36–55 м². Пятно в конструкциях = площадь квартир типового / КЭП. Строительная площадь без шахт = пятно − количество лифтов × 4,59 м². Длина в конструкциях = пятно / ширину в конструкциях. Габарит с фасадом: +0,4 м к ширине и длине. Габаритная длина округляется вверх до 0,1 м; строительные площади рассчитываются без этого округления.</p><p class="note">Первый этаж = типовой − 60 м² для всех типов. Жилой первый этаж включается в площадь квартир, коммерческий учитывается отдельно. Типовых этажей = этажность − 1. Высота первого этажа: квартиры 3,3 м, коммерция 3,6 м; типового 2,92 м; кровля 2,5 м. Проверки длины ≤50 м и высоты ПТ ≤75 м — ограничения исходной модели, не нормативная экспертиза.</p><p class="note">Т: 1Л 1–10, 2Л 11–19, 3Л 20–26. Н: 3Л 11–19, 4Л 20–26. О: 3Л 20–26. Квартир всего = площадь квартир всего / средняя площадь квартиры, с округлением вниз до целого. Проверка целого числа квартир типового этажа сохранена. Для жилого первого этажа количество показано как оценка, если его площадь не делится на ту же среднюю.</p></details></section></main></div>
+<section class="wide"><h2>Диапазоны и расчёт</h2><div id="basis"></div><details><summary>Формулы и ограничения</summary><p class="note">Источник: КЭП (3).xlsx, лист «Массинг. ТЭП и габарит», с уточнениями пользователя. КЭП = S квартир типового / (ширина в конструкциях × длина в конструкциях − S шахт). Автоматический целевой КЭП уточняется по таблицам типов и средней площади квартир. Табличный КЭП: интерполяция внутри 35–50 м², выше 50 м² сохраняется последнее табличное значение (без экстраполяции). Пятно в конструкциях = площадь квартир типового / КЭП + площадь лифтовых шахт. Строительная площадь без шахт = ширина в конструкциях × длина в конструкциях − площадь лифтовых шахт. Грузовой лифт: 2,7 × 1,8 = 4,86 м²; пассажирский: 1,8 × 1,8 = 3,24 м² (для Т и Н). Длина в конструкциях = пятно / ширину в конструкциях. Габарит с фасадом: +0,4 м к ширине и длине. Габаритная длина округляется вверх до 0,1 м; строительные площади рассчитываются без этого округления.</p><p class="note">Первый этаж = типовой − 60 м² для всех типов. Жилой первый этаж включается в площадь квартир, коммерческий учитывается отдельно. Типовых этажей = этажность − 1. Высота первого этажа: квартиры 3,3 м, коммерция 3,6 м; типового 2,92 м; кровля 2,5 м. Проверки длины ≤50 м и высоты ПТ ≤75 м — ограничения исходной модели, не нормативная экспертиза.</p><p class="note">Т: 1 грузовой 1–10, 2 грузовых 11–19, 2 грузовых + 1 пассажирский 20–26. Н: 2 грузовых + 1 пассажирский 11–19, 2 грузовых + 2 пассажирских 20–26. О: прежнее условное допущение 3 шахты по 4,59 м² (параметры не заданы). Квартир всего = площадь квартир всего / средняя площадь квартиры, с округлением вниз до целого. Проверка целого числа квартир типового этажа сохранена. Для жилого первого этажа количество показано как оценка, если его площадь не делится на ту же среднюю.</p></details></section></main></div>
 
 <div id="fullRoot" hidden>
   <div class="full-top">
@@ -124,7 +147,7 @@
   </div>
   <div class="full-metrics">
     <div class="metric emphasis"><small>Площадь квартир всего</small><strong id="fmArea">—</strong><span>м² · жилая продаваемая</span></div>
-    <div class="metric"><small>КЭП (модель)</small><strong id="fmKep">—</strong><span>целевой / принятый</span></div>
+    <div class="metric"><small>КЭП (авто)</small><strong id="fmKep">—</strong><span>целевой / принятый</span></div>
     <div class="metric"><small>Габарит здания</small><strong id="fmSize">—</strong><span>ширина × длина, м</span></div>
     <div class="metric"><small>Количество квартир</small><strong id="fmCount">—</strong><span>оценка, округление вниз</span></div>
     <div class="metric"><small>Строительная площадь</small><strong id="fmGross">—</strong><span>м² · без шахт по модели v11</span></div>
@@ -134,18 +157,28 @@
       <div id="forwardControls">
         <h2>Параметры секции <span class="pin-tag" id="fProfile">Н · 3 лифта</span></h2>
         <div class="full-controls">
-          <label>Тип МОП<select id="fType"><option value="Н">Н</option><option value="Т">Т</option><option value="О">О</option></select></label>
+          <label>Тип МОП<select id="fType"><option value="Н">Н</option><option value="Т">Т</option></select></label>
           <label>Этажность<input id="fFloors" type="number" step="1" min="1" max="26" value="19"></label>
-          <label>Ширина в конструкциях, м<input id="fWidth" type="number" step="0.1" value="22.0"></label>
-          <label>S квартир типового, м²<input id="fArea" type="number" step="0.01" value="640"></label>
-          <label>Средняя квартира, м²<input id="fAvg" type="number" step="0.1" min="36" max="55" value="50"></label>
-          <label>КЭП, доли<input id="fKep" type="number" step="0.001" min="0.55" max="0.90" value="0.715"></label>
+          <label>Ширина в конструкциях, м<input id="fWidth" type="number" step="0.1" value="22.0" aria-describedby="fWidthRange"><span class="width-range" id="fWidthRange">Диапазон: 21,2–22,6 м</span></label>
+          <label>S квартир типового, м²<input id="fArea" type="number" step="0.01" value="650"></label>
+          <div class="hint span2" id="fAreaHint" aria-live="polite"></div>
+          <label>Средняя квартира, м²<input id="fAvg" type="number" step="0.1" min="35" max="55" value="50"></label>
+          <label>Количество квартир на этаже<input id="fApartmentCount" type="number" min="1" step="1" value="12"></label>
+          <div class="hint span2" id="fCountHint" aria-live="polite"></div>
+          <label>КЭП, доли · автоматически<input id="fKep" type="number" step="0.001" min="0.55" max="0.90" value="0.715" readonly aria-readonly="true"></label>
+          <label class="span2">S этажа в конструкциях, м² · расчёт<input id="fStructArea" type="number" min="100" step="0.01" value="866.00" readonly aria-readonly="true" title="Рассчитывается: ширина в конструкциях × длина в конструкциях"></label>
+          <div class="hint span2" id="fStructAreaHint" aria-live="polite"></div>
+          <div class="hint span2" id="fKepHint" aria-live="polite"></div>
           <label class="span2"><input id="fCommercial" type="checkbox"> Первый этаж коммерческий</label>
         </div>
         <div class="control-sub">
           <h3>Что удерживать при изменении длины</h3>
-          <label>Фиксация параметра<select id="fPin"><option value="area">Площадь квартир → менять КЭП</option><option value="kep">КЭП → менять площадь квартир</option><option value="length">Длина → при изменении ширины менять КЭП</option></select></label>
-          <label style="display:block;margin-top:11px">Длина по фасаду, м<input id="fLength" type="number" min="1" step="0.1" value="41.2"></label>
+          <label>Фиксация параметра<select id="fPin"><option value="area">Площадь квартир → расчёт S в конструкциях</option><option value="length">Длина → расчёт S квартир</option></select></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:11px">
+             <label style="display:block">Длина по фасаду, м<input id="fLength" type="number" min="1" step="0.1" value="41.2"></label>
+             <label style="display:block">Ширина по фасаду, м · расчёт<input id="fFacadeWidth" type="number" step="0.1" value="22.4" readonly aria-readonly="true" title="Ширина в конструкциях + 0,2 м с каждой стороны" aria-describedby="fFacadeWidthNote"><span class="width-range" id="fFacadeWidthNote">Авто: +0,4 м к ширине в конструкциях</span></label>
+           </div>
+           <div class="hint" id="fLengthHint" aria-live="polite"></div>
           <p class="hint" id="fPinHelp">Изменение длины сохраняет площадь квартир типового этажа и изменяет КЭП.</p>
         </div>
         <div class="control-sub">
@@ -160,7 +193,8 @@
         <p class="helper">Задайте требуемую суммарную площадь квартир. Подбор переберёт допустимые платформы и этажность, учитывая ограничения исходной модели.</p>
         <div class="full-controls">
           <label class="span2">Целевая площадь квартир, м²<input id="rGoal" type="number" min="100" step="100" value="12000"></label>
-          <label>Тип платформы<select id="rType"><option value="all">Т / Н / О — все</option><option value="Н">Н</option><option value="Т">Т</option><option value="О">О</option></select></label>
+          <label class="span2">Средняя площадь квартиры, м²<input id="rAvg" type="number" min="35" max="55" step="0.1" value="50"><span class="hint">Допуск при подборе: ±2 м² от заданного значения (в пределах 35–55 м²).</span></label>
+          <label>Тип платформы<select id="rType"><option value="all">Т / Н — все</option><option value="Н">Н</option><option value="Т">Т</option></select></label>
           <label>Макс. этажей<input id="rMaxFloor" type="number" min="1" max="26" value="26" step="1"></label>
           <label>Макс. длина, м<input id="rMaxLength" type="number" min="15" value="50" step="0.1"></label>
           <label>Макс. высота ПТ, м<input id="rMaxHeight" type="number" min="5" value="75" step="1"></label>
@@ -170,7 +204,7 @@
           <label>Ранжирование<select id="rSort"><option value="gross">Минимальная Sстр здания</option><option value="delta">Ближе к цели</option></select></label>
           <label class="span2"><input id="rShapes" type="checkbox"> Показывать альтернативные пропорции секции (узкая / широкая)</label>
         </div>
-        <p class="helper">Средняя площадь квартиры берётся из прямого режима. Перебор: ширина 0,1 м; КЭП 0,001 в рабочих диапазонах Т и Н. Для О сохранён ориентировочный диапазон v12. По умолчанию решения должны попасть в заданный допуск.</p>
+        <p class="helper">Средняя площадь задаётся здесь; допустимое отклонение ±2 м². Перебор: ширина 0,1 м; КЭП вычисляется автоматически для каждого варианта. Для профилей без фактической калибровки используется базовая модель. По умолчанию решения должны попасть в заданный допуск.</p>
         <div class="search-note">Статус «Расчётно допустим» означает соответствие ограничениям этого калькулятора. <b>АМ, математическая сборка квартирографии и геометрическая реализуемость квартир не проверяются.</b></div>
         <button id="rFind" class="gold" type="button">Подобрать варианты</button>
       </div>
@@ -188,8 +222,11 @@
       <div id="fInspect" class="full-inspect"></div>
       <div class="control-sub">
         <h3>Логика расчёта</h3>
-        <p class="helper">Использована исходная упрощённая модель v11: S квартир типового этажа / КЭП; первый этаж −60 м²; площади шахт по 4,59 м²; фиксированные высоты этажей. Это предварительный массинг, не нормативная экспертиза и не готовая квартирография.</p>
-        <p class="helper">В отличие от режима «LITE», во «FULL» разрешён ручной КЭП. В сравнении показаны результаты одной модели для всех вариантов.</p>
+        <p class="helper"><b>Фасадные габариты:</b> ширина по фасаду = ширина в конструкциях + 0,2 м слева + 0,2 м справа; длина по фасаду = длина в конструкциях + 0,2 м с одного торца + 0,2 м с другого торца. То есть <b>+0,4 м к длине и +0,4 м к ширине</b>, не +0,2 м суммарно. Длина по фасаду в модели округляется вверх до 0,1 м; это округление не влияет на строительную площадь.</p>
+        <p class="helper"><b>Площадь этажа:</b> S в конструкциях = ширина в конструкциях × длина в конструкциях. Площадь грузового лифта = 2,7 × 1,8 = 4,86 м²; пассажирского = 1,8 × 1,8 = 3,24 м². S шахт = число грузовых × 4,86 + число пассажирских × 3,24. <b>S строительная без шахт = S в конструкциях − S шахт.</b></p>
+        <p class="helper"><b>КЭП:</b> S квартир типового этажа / S строительная без шахт. В режиме FULL рекомендуемый КЭП определяется автоматически по типу МОП, этажности (составу лифтов), средней площади квартиры и площади без шахт. S квартир и геометрия связаны расчётной моделью; рекомендации КЭП эмпирические, не нормативные.</p>
+        <div class="helper" id="fLogicExample" aria-live="polite" style="margin-top:10px;padding:10px;border:1px solid #dce5e9;border-radius:8px;background:#f7fafb"></div>
+        <details><summary class="helper" style="cursor:pointer">Состав лифтов и дополнительные допущения</summary><p class="helper">Т 1–10: 1 грузовой; Т 11–19: 2 грузовых; Т 20–26: 2 грузовых + 1 пассажирский. Н 11–19: 2 грузовых + 1 пассажирский; Н 20–26: 2 грузовых + 2 пассажирских. Для О сохранена прежняя условная площадь шахт, так как их состав не уточнён. Первый этаж в модели: S квартир/коммерции = S типового − 60 м². Модель — предварительный массинг, не нормативная экспертиза и не готовая квартирография.</p></details>
       </div>
     </section>
   </div>
@@ -203,12 +240,36 @@
 </div>
 
 <script>const $=id=>document.getElementById(id),fmt=x=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(x);let current=null;const fmtAvg=x=>new Intl.NumberFormat('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1}).format(x);
-function profile(type,n){if(type==='Т')return n>=1&&n<=10?{lifts:1,lo:1,hi:10}:n>=11&&n<=19?{lifts:2,lo:11,hi:19}:n>=20&&n<=26?{lifts:3,lo:20,hi:26}:null;if(type==='Н')return n>=11&&n<=19?{lifts:3,lo:11,hi:19}:n>=20&&n<=26?{lifts:4,lo:20,hi:26}:null;return n>=20&&n<=26?{lifts:3,lo:20,hi:26}:null;}
-function calculate(x){if(!Number.isInteger(x.floors))throw Error('Этажность должна быть целой.');const q=profile(x.type,x.floors);if(!q)throw Error('Этажность вне диапазонов выбранной платформы.');const isH=x.type==='Н',wmin=isH?21.2:x.type==='О'?17:15.5,wmax=isH?22.6:x.type==='О'?18:16.9,pmin=isH?600:540,pmax=isH?650:550;if(!(x.avg>=36&&x.avg<=55))throw Error('Средняя площадь: от 36 до 55 м².');if(!(x.p>=pmin&&x.p<=pmax))throw Error(`Площадь квартир типового этажа: ${pmin}–${pmax} м².`);if(!(x.structWidth>=wmin&&x.structWidth<=wmax))throw Error(`Ширина в конструкциях: ${wmin}–${wmax} м.`);const kmin=isH?.70:x.type==='Т'?.72:.73,kmax=isH?.72:x.type==='Т'?.73:.74,kep=kmin+(x.avg-36)/19*(kmax-kmin),gross=x.p/kep,b=gross-q.lifts*4.59,structLength=gross/x.structWidth,first=x.p-60,com=x.commercial?first:0,total=(x.floors-1)*x.p+(x.commercial?0:first),typCount=x.p/x.avg,firstCount=x.commercial?0:first/x.avg,whole=Math.abs(typCount-Math.round(typCount))<1e-8,firstHeight=x.commercial?3.6:3.3;return {...x,...q,wmin,wmax,pmin,pmax,kmin,kmax,kep,gross,b,structLength,width:x.structWidth+.4,length:Math.ceil(Number(((structLength+.4)*10).toPrecision(15)))/10,first,com,total,typCount,firstCount,totalCount:Math.floor(total/x.avg),whole,firstHeight,height:firstHeight+(x.floors-1)*2.92+2.5,fireHeight:.2+firstHeight+(x.floors-2)*2.92+.9};}
-function suggestions(r){let aa=[],pp=[];for(let n=1;n<=30;n++){const avg=r.p/n,p=n*r.avg;if(avg>=36&&avg<=55)aa.push({n,v:avg});if(p>=r.pmin&&p<=r.pmax)pp.push({n,v:p});}aa.sort((a,b)=>Math.abs(a.v-r.avg)-Math.abs(b.v-r.avg));pp.sort((a,b)=>Math.abs(a.v-r.p)-Math.abs(b.v-r.p));return {avg:aa[0],p:pp[0]};}
-function render(){current=null;$('save').disabled=true;['avg','target'].forEach(id=>$(id).classList.remove('invalid'));$('consistency').innerHTML='';const type=$('type').value,n=+$('floors').value,q=profile(type,n);$('platform').textContent=q?`${type}-тип · ${q.lifts}Л · ${q.lo}–${q.hi} этажей`:'Нет подходящего диапазона';$('firstnote').textContent='Первый этаж: площадь типового минус 60 м².';try{const r=current=calculate({type,floors:n,avg:$('avg').dataset.exact?Number($('avg').dataset.exact):+$('avg').value,p:+$('target').value,structWidth:+$('width').value,commercial:$('commercial').checked});$('error').textContent='';const ss=suggestions(r);if(!r.whole){['avg','target'].forEach(id=>$(id).classList.add('invalid'));$('consistency').innerHTML=`<div class="bad">${fmt(r.p)} / ${fmtAvg(r.avg)} = ${fmt(r.typCount)} квартир — не целое число.<br>${ss.avg?`Ближайшая средняя (отображение округлено): ${fmtAvg(ss.avg.v)} м² → ${ss.avg.n} квартир. <button id="fixavg">Принять среднюю</button>`:''}${ss.p?`<br>Ближайшая площадь этажа: ${fmt(ss.p.v)} м² → ${ss.p.n} квартир. <button id="fixp">Принять площадь</button>`:''}</div>`;if(ss.avg)$('fixavg').onclick=()=>{$('avg').dataset.exact=ss.avg.v;$('avg').value=ss.avg.v.toFixed(1);render()};if(ss.p)$('fixp').onclick=()=>{$('target').value=ss.p.v;render()};}else $('consistency').textContent=`${Math.round(r.typCount)} квартир на типовом этаже — согласовано.`;
-const pairs=[['Тип платформы',r.type+' · '+r.lifts+'Л'],['Средняя квартира',fmtAvg(r.avg)+' м²'],['КЭП расчётный',fmt(r.kep*100)+'%'],['Квартиры на типовом этаже',fmt(r.p)+' м²'],['Квартир на типовом этаже'+(r.whole?'':', несоответствие'),fmt(r.typCount)],['М · Первый этаж',r.commercial?'Коммерция':'Квартиры'],['Продаваемая площадь первого этажа',fmt(r.first)+' м²'],['М · Площадь квартир всего',fmt(r.total)+' м²'],['М · Площадь коммерции',fmt(r.com)+' м²'],['М · Квартир всего (округление вниз)',fmt(r.totalCount)],['Квартир первого этажа, оценка',fmt(r.firstCount)],['М · Габарит с фасадом',fmt(r.width)+' × '+fmt(r.length)+' м'],['Высота архитектурная',fmt(r.height)+' м'],['Высота ПТ',fmt(r.fireHeight)+' м'],['Строительная площадь этажа без шахт',fmt(r.b)+' м²'],['Строительная площадь здания без шахт',fmt(r.b*r.floors)+' м²']];$('results').innerHTML=`<div class="hero"><strong>${fmt(r.width)} × ${fmt(r.length)} м</strong>${r.floors} этажей · высота ${fmt(r.height)} м</div><dl>`+pairs.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>'+(r.structLength>50?'<p class="bad">Длина в конструкциях больше 50 м.</p>':'')+(r.fireHeight>75?'<p class="bad">Высота ПТ больше 75 м.</p>':'');$('basis').innerHTML=`<table><tr><th>Параметр</th><th>От</th><th>До</th><th>Принято</th></tr>`+[['Этажность',r.lo,r.hi,r.floors],['Площадь квартир типового, м²',r.pmin,r.pmax,r.p],['Средняя квартира, м²',36,55,r.avg],['КЭП',r.kmin,r.kmax,r.kep],['Ширина в конструкциях, м',r.wmin,r.wmax,r.structWidth]].map(a=>'<tr>'+a.map(v=>'<td>'+(typeof v==='number'?fmt(v):v)+'</td>').join('')+'</tr>').join('')+'</table><p class="note">М — ключевые параметры для массинга. Квартир всего: общая площадь квартир / средняя площадь, округление вниз. Дробное число квартир типового этажа выделяется как несоответствие.</p>';draw(r);$('save').disabled=false;window.platformToolUsage?.automaticResult(r, true, 'lite');}catch(e){$('error').textContent=e.message;$('results').innerHTML='';$('basis').textContent='Исправьте параметры для расчёта.';$('view').innerHTML='';}}
-['avg','floors','width','target','commercial'].forEach(id=>$(id).addEventListener('input',render));$('type').onchange=()=>{const h=$('type').value==='Н';const o=$('type').value==='О';$('width').value=h?22:o?17:16;$('width').min=h?21.2:o?17:15.5;$('width').max=h?22.6:o?18:16.9;$('target').value=h?640:550;$('floors').value=$('type').value==='О'?20:19;render()};$('angle').oninput=()=>{if(current)draw(current)};$('save').onclick=()=>{if(!current)return;const r=current,url=URL.createObjectURL(new Blob([JSON.stringify({schema:'section-v11',source:'КЭП (3).xlsx / Массинг. ТЭП и габарит',inputs:r,massing:{width:r.width,length:r.length,height:r.height,floors:r.floors,apartmentArea:r.total,commercialArea:r.com,apartmentCount:r.totalCount,apartmentCountRounding:'floor(totalApartmentArea / averageApartmentArea)',firstFloor:r.commercial?'commercial':'residential'}},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='section_v11.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+function profile(type,n){
+  // T/N lift configuration confirmed by user; floor 20 belongs to the 20–26 group.
+  const q=type==='Т'?(n>=1&&n<=10?{freight:1,passenger:0,lo:1,hi:10}:n>=11&&n<=19?{freight:2,passenger:0,lo:11,hi:19}:n>=20&&n<=26?{freight:2,passenger:1,lo:20,hi:26}:null):
+    type==='Н'?(n>=11&&n<=19?{freight:2,passenger:1,lo:11,hi:19}:n>=20&&n<=26?{freight:2,passenger:2,lo:20,hi:26}:null):
+    n>=20&&n<=26?{freight:0,passenger:0,lo:20,hi:26,legacyLifts:3}:null;
+  return q?{...q,lifts:q.legacyLifts||q.freight+q.passenger,
+    shaftArea:q.legacyLifts?q.legacyLifts*4.59:q.freight*(2.7*1.8)+q.passenger*(1.8*1.8)}:null;
+}
+// Актуализированный базовый КЭП для режима LITE, без эмпирической поправки по S.
+function liteKep(type,floors,avg){
+  const map={
+    'Т|1':[[35,.725],[40,.730],[45,.735],[50,.738]],
+    'Т|2':[[35,.720],[40,.725],[45,.730],[50,.735]],
+    'Т|3':[[35,.715],[40,.720],[45,.725],[50,.730]],
+    'Н|3':[[35,.705],[40,.710],[45,.720],[50,.730]],
+    'Н|4':[[35,.695],[40,.710],[45,.715],[50,.720]]
+  };
+  const pr=profile(type,floors);const seq=pr&&map[`${type}|${pr.lifts}`];
+  if(!seq)return (type==='О'?.73:.70)+(avg-36)/19*.01;
+  if(avg<=seq[0][0])return seq[0][1];
+  for(let i=1;i<seq.length;i++)if(avg<=seq[i][0]){
+    const [x0,y0]=seq[i-1],[x1,y1]=seq[i];return y0+(avg-x0)/(x1-x0)*(y1-y0);
+  }
+  return seq[seq.length-1][1];
+}
+function calculate(x){if(!Number.isInteger(x.floors))throw Error('Этажность должна быть целой.');const q=profile(x.type,x.floors);if(!q)throw Error('Этажность вне диапазонов выбранной платформы.');const isH=x.type==='Н',wmin=isH?21.2:x.type==='О'?17:15.5,wmax=isH?22.6:x.type==='О'?18:16.9,pmin=isH?600:x.type==='Т'?500:540,pmax=isH?680:550;if(!(x.avg>=35&&x.avg<=55))throw Error('Средняя площадь: от 35 до 55 м².');if(!(x.p>=pmin&&x.p<=pmax)&&!x.allowAreaOutside)throw Error(`Площадь квартир типового этажа: ${pmin}–${pmax} м².`);if(!(x.structWidth>=wmin&&x.structWidth<=wmax))throw Error(`Ширина в конструкциях: ${wmin}–${wmax} м.`);const kmin=isH?.70:x.type==='Т'?.72:.73,kmax=isH?.72:x.type==='Т'?.73:.74,kep=liteKep(x.type,x.floors,x.avg),gross=x.p/kep+q.shaftArea,b=gross-q.shaftArea,structLength=gross/x.structWidth,first=x.p-60,com=x.commercial?first:0,total=(x.floors-1)*x.p+(x.commercial?0:first),typCount=x.p/x.avg,firstCount=x.commercial?0:first/x.avg,whole=Math.abs(typCount-Math.round(typCount))<1e-8,firstHeight=x.commercial?3.6:3.3;return {...x,...q,wmin,wmax,pmin,pmax,kmin,kmax,kep,gross,b,structLength,width:x.structWidth+.4,length:Math.ceil(Number(((structLength+.4)*10).toPrecision(15)))/10,first,com,total,typCount,firstCount,totalCount:Math.floor(total/x.avg),whole,firstHeight,height:firstHeight+(x.floors-1)*2.92+2.5,fireHeight:.2+firstHeight+(x.floors-2)*2.92+.9};}
+function suggestions(r){let aa=[],pp=[];for(let n=1;n<=30;n++){const avg=r.p/n,p=n*r.avg;if(avg>=35&&avg<=55)aa.push({n,v:avg});if(p>=r.pmin&&p<=r.pmax)pp.push({n,v:p});}aa.sort((a,b)=>Math.abs(a.v-r.avg)-Math.abs(b.v-r.avg));pp.sort((a,b)=>Math.abs(a.v-r.p)-Math.abs(b.v-r.p));return {avg:aa[0],p:pp[0]};}
+function render(){current=null;$('save').disabled=true;['avg','target'].forEach(id=>$(id).classList.remove('invalid'));$('consistency').innerHTML='';const type=$('type').value,n=+$('floors').value,q=profile(type,n);$('liteWidthRange').textContent=`Диапазон: ${fmt(Number($('width').min))}–${fmt(Number($('width').max))} м`;$('platform').textContent=q?`${type}-тип · ${q.lifts}Л · ${q.lo}–${q.hi} этажей`:'Нет подходящего диапазона';$('firstnote').textContent='Первый этаж: площадь типового минус 60 м².';try{const r=current=calculate({type,floors:n,avg:$('avg').dataset.exact?Number($('avg').dataset.exact):+$('avg').value,p:+$('target').value,structWidth:+$('width').value,commercial:$('commercial').checked});$('error').textContent='';const ss=suggestions(r);const delta=Math.abs(r.typCount-Math.round(r.typCount));$('liteNewHints').textContent=`Квартир на этаже: ${fmt(r.typCount)}; допуск ±0,1 квартиры: ${delta<=.1?'допустимо':'вне допуска'}. Для Т S квартир типового 500–550 м²; для Н — 600–680 м². Табличный КЭП актуализирован; эмпирические поправки по строительной площади и подбор осей — в FULL.`;if(!r.whole){['avg','target'].forEach(id=>$(id).classList.add('invalid'));$('consistency').innerHTML=`<div class="bad">${fmt(r.p)} / ${fmtAvg(r.avg)} = ${fmt(r.typCount)} квартир — не целое число.<br>${ss.avg?`Ближайшая средняя (отображение округлено): ${fmtAvg(ss.avg.v)} м² → ${ss.avg.n} квартир. <button id="fixavg">Принять среднюю</button>`:''}${ss.p?`<br>Ближайшая площадь этажа: ${fmt(ss.p.v)} м² → ${ss.p.n} квартир. <button id="fixp">Принять площадь</button>`:''}</div>`;if(ss.avg)$('fixavg').onclick=()=>{$('avg').dataset.exact=ss.avg.v;$('avg').value=ss.avg.v.toFixed(1);render()};if(ss.p)$('fixp').onclick=()=>{$('target').value=ss.p.v;render()};}else $('consistency').textContent=`${Math.round(r.typCount)} квартир на типовом этаже — согласовано.`;
+const pairs=[['Тип платформы',r.type+' · '+r.lifts+'Л'],['Грузовые / пассажирские',r.type==='О'?'не уточнено':r.freight+' / '+r.passenger],['Площадь шахт',fmt(r.shaftArea)+' м²'],['Средняя квартира',fmtAvg(r.avg)+' м²'],['КЭП расчётный',fmt(r.kep*100)+'%'],['Квартиры на типовом этаже',fmt(r.p)+' м²'],['Квартир на типовом этаже'+(r.whole?'':', несоответствие'),fmt(r.typCount)],['М · Первый этаж',r.commercial?'Коммерция':'Квартиры'],['Продаваемая площадь первого этажа',fmt(r.first)+' м²'],['М · Площадь квартир всего',fmt(r.total)+' м²'],['М · Площадь коммерции',fmt(r.com)+' м²'],['М · Квартир всего (округление вниз)',fmt(r.totalCount)],['Квартир первого этажа, оценка',fmt(r.firstCount)],['М · Габарит с фасадом',fmt(r.width)+' × '+fmt(r.length)+' м'],['Высота архитектурная',fmt(r.height)+' м'],['Высота ПТ',fmt(r.fireHeight)+' м'],['Строительная площадь этажа без шахт',fmt(r.b)+' м²'],['Строительная площадь здания без шахт',fmt(r.b*r.floors)+' м²']];$('results').innerHTML=`<div class="hero"><strong>${fmt(r.width)} × ${fmt(r.length)} м</strong>${r.floors} этажей · высота ${fmt(r.height)} м</div><dl>`+pairs.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>'+(r.structLength>50?'<p class="bad">Длина в конструкциях больше 50 м.</p>':'')+(r.fireHeight>75?'<p class="bad">Высота ПТ больше 75 м.</p>':'');$('basis').innerHTML=`<table><tr><th>Параметр</th><th>От</th><th>До</th><th>Принято</th></tr>`+[['Этажность',r.lo,r.hi,r.floors],['Площадь квартир типового, м²',r.pmin,r.pmax,r.p],['Средняя квартира, м²',35,55,r.avg],['КЭП',r.kmin,r.kmax,r.kep],['Ширина в конструкциях, м',r.wmin,r.wmax,r.structWidth]].map(a=>'<tr>'+a.map(v=>'<td>'+(typeof v==='number'?fmt(v):v)+'</td>').join('')+'</tr>').join('')+'</table><p class="note">М — ключевые параметры для массинга. Квартир всего: общая площадь квартир / средняя площадь, округление вниз. Дробное число квартир типового этажа выделяется как несоответствие.</p>';draw(r);$('save').disabled=false;window.platformToolUsage?.automaticResult(r, true, 'lite');}catch(e){$('error').textContent=e.message;$('results').innerHTML='';$('basis').textContent='Исправьте параметры для расчёта.';$('view').innerHTML='';}}
+['avg','floors','width','target','commercial'].forEach(id=>$(id).addEventListener('input',render));$('type').onchange=()=>{const h=$('type').value==='Н';const o=$('type').value==='О';$('width').value=h?22:o?17:16;$('width').min=h?21.2:o?17:15.5;$('width').max=h?22.6:o?18:16.9;$('target').value=h?650:550;$('floors').value=$('type').value==='О'?20:19;render()};$('angle').oninput=()=>{if(current)draw(current)};$('save').onclick=()=>{if(!current)return;const r=current,url=URL.createObjectURL(new Blob([JSON.stringify({schema:'section-v11',source:'КЭП (3).xlsx / Массинг. ТЭП и габарит',inputs:r,massing:{width:r.width,length:r.length,height:r.height,floors:r.floors,apartmentArea:r.total,commercialArea:r.com,apartmentCount:r.totalCount,apartmentCountRounding:'floor(totalApartmentArea / averageApartmentArea)',firstFloor:r.commercial?'commercial':'residential'}},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='section_v11.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
 function draw(r){const svg=$('view'),theta=+$('angle').value*Math.PI/180,L=r.length,W=r.width,H=r.height;const project=(x,y,z)=>[(x*Math.cos(theta)-y*Math.sin(theta)),(x*Math.sin(theta)+y*Math.cos(theta))*.45-z];const corners=[[0,0,0],[L,0,0],[L,W,0],[0,W,0],[0,0,H],[L,0,H],[L,W,H],[0,W,H]].map(p=>project(...p));const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1]),mnX=Math.min(...xs),mxX=Math.max(...xs),mnY=Math.min(...ys),mxY=Math.max(...ys),scale=Math.min(430/(mxX-mnX),400/(mxY-mnY));const pt=(x,y,z)=>{const p=project(x,y,z);return [100+(430-(mxX-mnX)*scale)/2+(p[0]-mnX)*scale,65+(400-(mxY-mnY)*scale)/2+(p[1]-mnY)*scale]};const points=a=>a.map(p=>pt(...p).join(',')).join(' ');let out='';const poly=(a,c)=>out+=`<polygon points="${points(a)}" fill="${c}" stroke="#6e8f9f" stroke-width="1"/>`;for(let i=0;i<r.floors;i++){const z=i===0?0:r.firstHeight+(i-1)*2.92,top=i===0?r.firstHeight:r.firstHeight+i*2.92;const c=i===0&&r.commercial;poly([[L,0,z],[L,W,z],[L,W,top],[L,0,top]],c?'#bd814e':'#8daebe');poly([[0,W,z],[L,W,z],[L,W,top],[0,W,top]],c?'#e1ad78':'#cbdde5');}const z=H-2.5;poly([[L,0,z],[L,W,z],[L,W,H],[L,0,H]],'#6f8a98');poly([[0,W,z],[L,W,z],[L,W,H],[0,W,H]],'#a4bac5');poly([[0,0,H],[L,0,H],[L,W,H],[0,W,H]],'#dce6eb');const line=(a,b,label,dx=0,dy=0)=>{const p=pt(...a),q=pt(...b),xx=(p[0]+q[0])/2+dx,yy=(p[1]+q[1])/2+dy;out+=`<path d="M${p} L${q}" stroke="#244b65" fill="none" stroke-dasharray="4 3"/><circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#244b65"/><circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#244b65"/><text x="${xx}" y="${yy}" text-anchor="middle">${label}</text>`;};line([0,W+5,0],[L,W+5,0],`Длина ${fmt(L)} м`,0,22);line([L+5,0,0],[L+5,W,0],`Ширина ${fmt(W)} м`,30,23);line([L+8,0,0],[L+8,0,H],`Высота арх. ${fmt(H)} м`,0,-22);line([-7,W,0],[-7,W,Math.max(0,r.firstHeight+(r.floors-2)*2.92+1.46)],`Высота ПТ ${fmt(r.fireHeight)} м`,0,0);out+=`<text x="25" y="28">${r.floors} этажей · МОП ${r.type}</text>`;svg.innerHTML=out;}
 
@@ -221,10 +282,23 @@ $('avg').addEventListener('input',()=>{delete $('avg').dataset.exact;render()});
   const nfmt = (x,d=1) => Number.isFinite(x) ? new Intl.NumberFormat('ru-RU',{minimumFractionDigits:0,maximumFractionDigits:d}).format(x) : '—';
   const fixed = (x,d) => Number.isFinite(x) ? Number(x).toFixed(d) : '';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const ranges = { 'Н':{wmin:21.2,wmax:22.6,pmin:600,pmax:650},'Т':{wmin:15.5,wmax:16.9,pmin:540,pmax:550},'О':{wmin:17,wmax:18,pmin:540,pmax:550} };
+  const ranges = { 'Н':{wmin:21.2,wmax:22.6,pmin:600,pmax:680},'Т':{wmin:15.5,wmax:16.9,pmin:500,pmax:550},'О':{wmin:17,wmax:18,pmin:540,pmax:550} };
   const kepAuto = (type,avg) => (type==='Н'?.70:type==='Т'?.72:.73)+(avg-36)/19*(type==='Н'?.02:.01);
+  // v21: КЭП строго по последней пользовательской матрице, без эмпирической
+  // поправки по строительной площади. Этажность определяет профиль лифтов.
   const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
-  let st = {type:'Н',floors:19,avg:50,p:640,structWidth:22,commercial:false,kep:kepAuto('Н',50),pin:'area',pinnedLength:null,angle:35,view:'iso'};
+  function autoKep(type,floors,avg,netArea){
+    const q=profile(type,floors);
+    const hp=q&&hintProfiles[`${type}|${q.lifts}`];
+    return hp?linearHint(hp.avg,hp.kep,avg):liteKep(type,floors,avg);
+  }
+  function solveGross(type,floors,avg,p,initial){
+    // Табличный КЭП относится к площади этажа БЕЗ шахт.
+    // S в конструкциях = S квартир / КЭП + S шахт.
+    const shaft=profile(type,floors)?.shaftArea||0;
+    return p/autoKep(type,floors,avg)+shaft;
+  }
+  let st = {type:'Н',floors:19,avg:50,p:650,structWidth:22,commercial:false,kep:0.71,structArea:null,pin:'area',pinnedLength:null,angle:35,view:'iso'};
   let result=null, searchResults=[], scenarios=[], activeId=null, comparing=true, isFull=true, loading=false, lightSignature=null;
   const liteSignature=()=>[E('type').value,E('floors').value,E('avg').value,E('avg').dataset.exact||'',E('target').value,E('width').value,E('commercial').checked].join('|');
   const storeKey='META_SECTION_V12_SCENARIOS';
@@ -232,8 +306,8 @@ $('avg').addEventListener('input',()=>{delete $('avg').dataset.exact;render()});
   function loadStorage(){try{const x=JSON.parse(localStorage.getItem(storeKey)||'[]');if(Array.isArray(x))scenarios=x.filter(a=>a&&a.state&&a.id).slice(0,50);}catch(e){scenarios=[];}}
   function persist(){try{localStorage.setItem(storeKey,JSON.stringify(scenarios));}catch(e){E('fullWarning').textContent='Сохранение в браузере недоступно. Варианты останутся до закрытия страницы; используйте экспорт JSON.';}}
   function fromLite(){
-    st.type=E('type').value;st.floors=+E('floors').value;st.avg=Number(E('avg').dataset.exact||E('avg').value);st.p=+E('target').value;st.structWidth=+E('width').value;st.commercial=E('commercial').checked;
-    st.kep=kepAuto(st.type,st.avg);st.pin='area';st.pinnedLength=null;st.angle=+E('angle').value;st.view='iso';
+    st.type=E('type').value==='Т'?'Т':'Н';st.floors=+E('floors').value;st.avg=Number(E('avg').dataset.exact||E('avg').value);st.p=+E('target').value;st.structWidth=+E('width').value;st.commercial=E('commercial').checked;
+    st.structArea=null;st.kep=kepAuto(st.type,st.avg);st.pin='area';st.pinnedLength=null;st.angle=+E('angle').value;st.view='iso';
   }
   function toLite(){
     const newType=st.type; if(E('type').value!==newType){E('type').value=newType;E('type').onchange();}
@@ -252,84 +326,187 @@ $('avg').addEventListener('input',()=>{delete $('avg').dataset.exact;render()});
     if(isFull)redraw();
   }
   function resultFor(s) {
-    let r=calculate({type:s.type,floors:s.floors,avg:s.avg,p:s.p,structWidth:s.structWidth,commercial:s.commercial});
-    if(!(s.kep>=0.55&&s.kep<=0.90))throw Error('КЭП: допустимо 0,550–0,900.');
-    const k=s.kep, gross=s.p/k, b=gross-r.lifts*4.59, structLength=gross/s.structWidth;
+    const gross=Number.isFinite(s.structArea)&&s.structArea>0?s.structArea:solveGross(s.type,s.floors,s.avg,s.p);
+    const shafts=profile(s.type,s.floors)?.shaftArea||0;
+    if(gross<=shafts)throw Error('Площадь в конструкциях должна превышать площадь лифтовых шахт.');
+    const k=autoKep(s.type,s.floors,s.avg,gross-shafts);
+    const p=Number.isFinite(s.structArea)&&s.structArea>0?(gross-shafts)*k:s.p;
+    let r=calculate({type:s.type,floors:s.floors,avg:s.avg,p,structWidth:s.structWidth,commercial:s.commercial,allowAreaOutside:true});
+    if(!(k>=0.55&&k<=0.90))throw Error('Расчётный КЭП вне допустимого диапазона.');
+    const b=gross-r.shaftArea,structLength=gross/s.structWidth;
     const length=Math.ceil(Number(((structLength+.4)*10).toPrecision(15)))/10;
-    return {...r,kep:k,gross,b,structLength,length,width:s.structWidth+.4,actualKep:s.p/((s.structWidth+.4)*length-r.lifts*4.59)};
+    return {...r,kep:k,p,gross,b,structLength,length,width:s.structWidth+.4,actualKep:p/b};
+  }
+  // КЭП по последней таблице пользователя (01.12.2026): Т/1, Т/2, Т/3, Н/3, Н/4.
+  // Внутри 35–50 м² линейная интерполяция, выше/ниже — крайний узел.
+  // Площадь этажа в конструкциях определяется из заданной площади квартир и КЭП.
+  const hintProfiles={
+    'Т|1':{avg:[35,40,45,50],floor:null,kep:[.725,.730,.735,.738]},
+    'Т|2':{avg:[35,40,45,50],floor:null,kep:[.720,.725,.730,.735]},
+    'Т|3':{avg:[35,40,45,50],floor:[800,800,800,800],kep:[.715,.720,.725,.730]},
+    'Н|3':{avg:[35,40,45,50],floor:[920,920,855,855],kep:[.705,.710,.720,.730]},
+    'Н|4':{avg:[35,40,45,50],floor:[885,855,855,855],kep:[.695,.710,.715,.720]}
+  };
+  function linearHint(xs,ys,x){
+    if(x<=xs[0])return ys[0];
+    if(x>=xs[xs.length-1])return ys[ys.length-1];
+    const i=xs.findIndex(v=>v>=x);
+    if(xs[i]===x)return ys[i];
+    const t=(x-xs[i-1])/(xs[i]-xs[i-1]);
+    return ys[i-1]+t*(ys[i]-ys[i-1]);
+  }
+  const hintNumber=(v,d=2)=>Number.isFinite(v)?nfmt(v,d):'—';
+  function closestApartmentOptions(p,avg,rg){
+    if(!Number.isFinite(avg)||avg<=0||!Number.isFinite(p))return {n:NaN,nearest:1,choices:[],avgForNearest:NaN};
+    const n=p/avg,nearest=Math.max(1,Math.round(n));
+    const choices=[];
+    for(let q=Math.max(1,nearest-3);q<=nearest+3;q++){
+      const proposed=q*avg;
+      if(proposed>=rg.pmin-1e-8&&proposed<=rg.pmax+1e-8)
+        choices.push({count:q,p:proposed,delta:Math.abs(proposed-p)});
+    }
+    choices.sort((a,b)=>a.delta-b.delta);
+    return {n,nearest,choices:choices.slice(0,3),avgForNearest:p/nearest};
+  }
+  const endAxes=[3.6,6,6.4,6.6,8.8,9];
+  const middleAxes=[3,3.3,6,6.3,6.5,8,8.8,9];
+  function axisOptions(target){
+    // The existing model only knows facade and structural dimensions;
+    // suggestions treat the structural length as a preliminary sum of axes.
+    const found=[];
+    for(const a of endAxes)for(const b of endAxes)for(const m of middleAxes){
+      for(let count=0;count<=20;count++){
+        if(count===0&&m!==middleAxes[0])continue;
+        const sum=a+b+count*m;
+        if(sum<10||sum>80)continue;
+        found.push({a,b,m,count,sum,delta:Math.abs(target-sum)});
+      }
+    }
+    found.sort((a,b)=>a.delta-b.delta||a.count-b.count||a.sum-b.sum);
+    const uniq=new Set();return found.filter(x=>{
+      const key=x.sum.toFixed(4);
+      if(uniq.has(key))return false;
+      uniq.add(key);return true;
+    }).slice(0,3);
+  }
+  function hintButton(value,label,handler){
+    return `<button type="button" class="plain sm" data-hint="${handler}" data-val="${value}" style="padding:3px 7px;margin:3px 3px 3px 0;font-size:11px">${label}</button>`;
+  }
+  // Компактные рекомендации: цвет отражает соответствие, подробности доступны по «?».
+  const shortHint=(valid,summary,details)=>`<div class="meta-hint-line"><span class="meta-hint-state ${valid?'meta-hint-ok':'meta-hint-bad'}">${valid?'✓':'!'} ${summary}</span><details class="meta-hint-details"><summary title="Пояснение и варианты">?</summary><div class="meta-hint-extra">${details}</div></details></div>`;
+  function updateManualHints(){
+    const q=profile(st.type,st.floors),rg=ranges[st.type];
+    const opts=closestApartmentOptions(st.p,st.avg,rg);
+    const delta=Math.abs(opts.n-Math.round(opts.n));
+    const good=Number.isFinite(delta)&&delta<=.1+1e-9;
+    if(document.activeElement!==E('fApartmentCount'))E('fApartmentCount').value=opts.nearest;
+    const areaGood=st.p>=rg.pmin-1e-8&&st.p<=rg.pmax+1e-8;
+    const optimal=st.type==='Т'?550:st.type==='Н'?650:null;
+    const isOptimal=optimal!==null&&Math.abs(st.p-optimal)<=10+1e-8;
+    const areaGoal=`${hintNumber(rg.pmin,0)}–${hintNumber(rg.pmax,0)}`;
+    const areaText=!areaGood?`Вне диапазона ${areaGoal} м²`:isOptimal?'Оптимальное значение':`Допустимый диапазон: ${areaGoal} м²`;
+    const areaState=!areaGood?'meta-hint-bad':isOptimal?'meta-hint-ok':'meta-hint-neutral';
+    const areaMark=!areaGood?'!':isOptimal?'✓':'•';
+    E('fAreaHint').innerHTML=`<div class="meta-hint-line"><span class="meta-hint-state ${areaState}">${areaMark} ${areaText}</span><details class="meta-hint-details"><summary title="Диапазон площади">?</summary><div class="meta-hint-extra">Тип ${st.type}: допустимая площадь квартир типового этажа ${areaGoal} м².${optimal!==null?' Оптимальное значение — '+optimal+' м², допуск ±10 м².':''} Введённое значение не заменяется автоматически.</div></details></div>`;
+    const avgRecommended=st.p/opts.nearest;
+    const pText=opts.choices.length?opts.choices.map(x=>hintButton(x.p.toFixed(3),`${x.count} кв. → ${hintNumber(x.p,2)} м²`,'area')).join(' '):'Кратных площадей в разрешённом диапазоне не найдено.';
+    const avgButton=Number.isFinite(avgRecommended)?hintButton(avgRecommended.toFixed(5),`Принять среднюю ${hintNumber(avgRecommended,3)} м²`,'avg'):'';
+    E('fCountHint').innerHTML=shortHint(good,
+      `Рекомендовано: ${opts.nearest} кв. · ${hintNumber(avgRecommended,3)} м²/кв.`,
+      `При S типового ${hintNumber(st.p,2)} м² и средней ${hintNumber(st.avg,3)} м² получается ${hintNumber(opts.n,3)} квартиры. Допуск: ±0,1 квартиры. При изменении количества квартир пересчитывается средняя площадь (S типового не меняется). ${avgButton}<div style="margin-top:5px">Альтернативные площади типового: ${pText}</div>`);
+    const gross=result?result.gross:(Number.isFinite(st.structArea)?st.structArea:NaN);
+    if(Number.isFinite(gross)){
+      E('fStructAreaHint').innerHTML=shortHint(true,`S в конструкциях: ${hintNumber(gross,2)} м²`,`Расчёт: ${hintNumber(st.structWidth,2)} × ${hintNumber(result?result.structLength:gross/st.structWidth,2)} = ${hintNumber(gross,2)} м². Размеры в конструкциях не включают фасадный слой утеплителя (по 0,2 м с каждой стороны). Для КЭП из этой площади отдельно вычитаются лифтовые шахты.`);
+      const netArea=gross-(q?.shaftArea||0);
+      const kval=autoKep(st.type,st.floors,st.avg,netArea), hp=q&&hintProfiles[`${st.type}|${q.lifts}`];
+      E('fKepHint').innerHTML=shortHint(true,`Авто КЭП: ${kval.toFixed(3)}`,
+        `По ${hp?'последней таблице КЭП':'базовой модели О'}: тип ${st.type}, ${q?q.lifts:'—'} лифта, этажность ${st.floors}, средняя квартира ${hintNumber(st.avg,2)} м². КЭП определяется по средней площади квартиры линейной интерполяцией между узлами 35 / 40 / 45 / 50 м². Поправки по площади не используются. S без шахт = S квартир типового / КЭП = ${hintNumber(netArea,2)} м²; S в конструкциях = S без шахт + S шахт. Грузовой лифт — 4,86 м², пассажирский — 3,24 м². При изменении длины или ширины и зафиксированной геометрии пересчитывается S квартир, но не табличный КЭП. Вне узлов 35–50 м² применяется крайнее значение. Ручного выбора КЭП нет.`);
+    }else{E('fStructAreaHint').textContent='—';E('fKepHint').textContent='—';}
+    if(result){
+      const axes=axisOptions(result.structLength);
+      if(axes.length){
+        const best=axes[0],lengthGood=best.delta<=.1+1e-9;
+        const caption=x=>`${hintNumber(x.a,1)} + ${x.count?x.count+'×'+hintNumber(x.m,1)+' + ':''}${hintNumber(x.b,1)} = ${hintNumber(x.sum,2)} м`;
+        const buttons=axes.map(x=>hintButton((x.sum+.4).toFixed(4),caption(x)+` (Δ ${hintNumber(x.delta,2)} м)`,'length')).join(' ');
+        E('fLengthHint').innerHTML=shortHint(lengthGood,`Ближайшая длина по осям: ${hintNumber(best.sum+.4,2)} м`,
+          `Принята длина в конструкциях ${hintNumber(result.structLength,2)} м, фасадная ${hintNumber(result.length,1)} м. Сопоставление с осями предварительное; точная привязка крайних осей к фасаду отсутствует. Торцевые: ${endAxes.join('; ')} м. Срединные: ${middleAxes.join('; ')} м. Варианты: ${buttons}`);
+      }else E('fLengthHint').textContent='Нет подходящих осевых комбинаций';
+    }else E('fLengthHint').textContent='—';
+  }
+  function applyHint(btn){
+    const val=Number(btn.dataset.val);if(!Number.isFinite(val))return;
+    const action=btn.dataset.hint;
+    if(action==='area')change('area',val);
+    if(action==='avg')change('avg',val);
+    if(action==='length'){
+      change('length',val);
+    }
   }
   function refreshCalculated(){try{result=resultFor(st);E('fullError').textContent='';}catch(e){result=null;E('fullError').textContent=e.message;}}
+  function reconcileByArea(){
+    st.structArea=solveGross(st.type,st.floors,st.avg,st.p,st.structArea);
+    st.kep=autoKep(st.type,st.floors,st.avg,st.structArea-(profile(st.type,st.floors)?.shaftArea||0));
+  }
+  function reconcileByGross(){
+    if(!(Number.isFinite(st.structArea)&&st.structArea>0))return;
+    st.kep=autoKep(st.type,st.floors,st.avg,st.structArea-(profile(st.type,st.floors)?.shaftArea||0));
+    st.p=st.kep*(st.structArea-(profile(st.type,st.floors)?.shaftArea||0));
+  }
   function setProfile(){
     const r=ranges[st.type];if(!r)return;
     st.structWidth=clamp(st.structWidth,r.wmin,r.wmax);st.p=clamp(st.p,r.pmin,r.pmax);
-    const q=profile(st.type,st.floors);
-    if(!q)st.floors=st.type==='О'?20:st.type==='Н'?19:19;
-    st.kep=kepAuto(st.type,st.avg);
-    if(st.pin==='length'&&st.pinnedLength)st.kep=st.p/(st.structWidth*(st.pinnedLength-.4));
+    if(!profile(st.type,st.floors))st.floors=st.type==='О'?20:19;
+    st.pin='area';st.pinnedLength=null;reconcileByArea();
   }
   function change(name,value){
-    let prev={...st};
-    if(!Number.isFinite(value)&&name!=='type'&&name!=='commercial'&&name!=='pin'){return;}
-    if(name==='type'){
-      st.type=value;setProfile();
-    } else if(name==='pin'){
-      st.pin=value;
-      st.pinnedLength=value==='length'&&result?result.length:null;
-    } else if(name==='length'){
-      if(st.pin==='length')return;
+    if(!Number.isFinite(value)&&name!=='type'&&name!=='commercial'&&name!=='pin')return;
+    if(name==='type'){st.type=value==='Т'?'Т':'Н';st.p=st.type==='Н'?650:550;setProfile();}
+    else if(name==='pin'){
+      st.pin=value;st.pinnedLength=value==='length'&&result?result.length:null;
+    }else if(name==='length'){
       if(!(value>0.4))return;
-      if(st.pin==='area')st.kep=st.p/(st.structWidth*(value-0.4));
-      else st.p=st.kep*st.structWidth*(value-0.4);
-    } else if(name==='width'){
+      st.structArea=st.structWidth*(value-0.4);reconcileByGross();
+      if(st.pin==='length')st.pinnedLength=value;
+    }else if(name==='width'){
       st.structWidth=value;
-      if(st.pin==='length'&&st.pinnedLength)st.kep=st.p/(st.structWidth*(st.pinnedLength-.4));
-    } else if(name==='area'){
-      st.p=value;
-      if(st.pin==='length'&&st.pinnedLength)st.kep=st.p/(st.structWidth*(st.pinnedLength-.4));
-    } else if(name==='kep'){
-      st.kep=value;
-      if(st.pin==='length'&&st.pinnedLength)st.p=st.kep*st.structWidth*(st.pinnedLength-.4);
-    } else if(name==='avg'){
-      st.avg=value;
-    } else if(name==='floors'){
-      st.floors=Math.round(value);
-    } else if(name==='commercial'){
-      st.commercial=value;
-    } else if(name==='angle'){
-      st.angle=value;
-    }
-    refreshCalculated();
-    if(!result&&name!=='angle'){
-      // Keep invalid numeric field so the user can see why it is invalid, but do not draw a misleading geometry.
-    }
-    syncControls();redraw();
+      if(st.pin==='length'&&st.pinnedLength){st.structArea=st.structWidth*(st.pinnedLength-0.4);reconcileByGross();}
+      else reconcileByArea();
+    }else if(name==='area'){st.p=value;reconcileByArea();}
+    else if(name==='avg'){st.avg=value;reconcileByArea();}
+    else if(name==='floors'){st.floors=Math.round(value);reconcileByArea();}
+    else if(name==='commercial'){st.commercial=value;}
+    else if(name==='angle'){st.angle=value;}
+    refreshCalculated();syncControls();redraw();
   }
   function syncControls(){
     loading=true;
-    const fields={fType:st.type,fFloors:st.floors,fWidth:fixed(st.structWidth,2),fArea:fixed(st.p,2),fAvg:fixed(st.avg,2),fKep:fixed(st.kep,4),fPin:st.pin,fAngle:st.angle};
+    const fields={fType:st.type,fFloors:st.floors,fWidth:fixed(st.structWidth,2),fArea:fixed(st.p,2),fAvg:fixed(st.avg,2),fKep:fixed(result?result.kep:st.kep,4),fStructArea:fixed(result?result.gross:st.structArea,2),fPin:st.pin,fAngle:st.angle};
     for(const [id,v] of Object.entries(fields)){if(document.activeElement!==E(id))E(id).value=v;}
     E('fCommercial').checked=st.commercial;
     const rg=ranges[st.type],q=profile(st.type,st.floors);
-    E('fWidth').min=rg.wmin;E('fWidth').max=rg.wmax;E('fArea').min=rg.pmin;E('fArea').max=rg.pmax;
+    E('fWidth').min=rg.wmin;E('fWidth').max=rg.wmax;E('fWidthRange').textContent=`Диапазон: ${nfmt(rg.wmin,1)}–${nfmt(rg.wmax,1)} м`;E('fArea').min=rg.pmin;E('fArea').max=rg.pmax;
     E('fFloorSlider').min=st.type==='О'?20:st.type==='Н'?11:1;
     E('fFloorSlider').max=26;E('fFloorSlider').value=st.floors;E('floorSliderLabel').textContent=st.floors;
-    E('fProfile').textContent=`${st.type} · ${q?q.lifts:'—'} лифта`;E('fLength').disabled=st.pin==='length';
+    E('fProfile').textContent=`${st.type} · ${q?q.lifts:'—'} лифта`;E('fLength').disabled=false;
+    E('fFacadeWidth').value=fixed(st.structWidth+0.4,1);
     if(result&&document.activeElement!==E('fLength'))E('fLength').value=fixed(result.length,1);
-    E('fPinHelp').textContent=st.pin==='area'?'Длина меняется через КЭП при неизменной площади квартир.':st.pin==='kep'?'Длина меняется через площадь квартир при неизменном КЭП.':'Длина зафиксирована. Изменение ширины или площади квартир корректирует КЭП; изменение КЭП корректирует площадь.';
+    E('fPinHelp').textContent=st.pin==='area'?'Площадь квартир задаётся вручную; S в конструкциях и КЭП пересчитываются. При изменении длины площадь квартир обновляется.':'При изменении ширины сохраняется длина; S квартир и КЭП пересчитываются автоматически.';
     loading=false;
   }
   function fmtMetric(id,v){E(id).textContent=v;}
   function redraw(){
     refreshCalculated();
     syncControls();
-    if(!result){for(const id of ['fmArea','fmKep','fmSize','fmCount','fmGross'])fmtMetric(id,'—');E('fInspect').innerHTML='';E('fullView').innerHTML='<text x="25" y="50">Проверьте исходные данные</text>';E('fullWarning').textContent='';return;}
+    updateManualHints();
+    if(!result){for(const id of ['fmArea','fmKep','fmSize','fmCount','fmGross'])fmtMetric(id,'—');E('fInspect').innerHTML='';E('fLogicExample').textContent='Нет расчёта: проверьте исходные параметры.';E('fullView').innerHTML='<text x="25" y="50">Проверьте исходные данные</text>';E('fullWarning').textContent='';return;}
     const r=result;
     window.platformToolUsage?.automaticResult(r, true, 'full');
     fmtMetric('fmArea',nfmt(r.total,1));fmtMetric('fmKep',nfmt(r.kep*100,2)+'%');fmtMetric('fmSize',nfmt(r.width,1)+' × '+nfmt(r.length,1));fmtMetric('fmCount',nfmt(r.totalCount,0));fmtMetric('fmGross',nfmt(r.b*r.floors,1));
-    E('fInspect').innerHTML=[['Платформа',r.type],['Количество этажей',r.floors],['Количество лифтов',r.lifts],['Квартиры типового этажа, м²',nfmt(r.p,2)],['Квартир на типовом',nfmt(r.typCount,2)],['Первый этаж',r.commercial?'Коммерция':'Квартиры'],['S первого этажа, м²',nfmt(r.first,1)],['S коммерции, м²',nfmt(r.com,1)],['S этажа без шахт, м²',nfmt(r.b,2)],['Площадь в конструкциях, м²',nfmt(r.gross,2)],['Длина по фасаду, м',nfmt(r.length,1)],['Высота архитектурная, м',nfmt(r.height,2)],['Высота ПТ, м',nfmt(r.fireHeight,2)]].map(([a,b])=>`<span>${a}</span><strong>${b}</strong>`).join('');
+    E('fLogicExample').innerHTML=`<b>Расчёт выбранной секции · ${r.type}, ${r.floors} этажей</b><div style="margin-top:5px">Ширина: ${nfmt(r.structWidth,2)} + 0,2 + 0,2 = <b>${nfmt(r.width,2)} м по фасаду</b></div><div>Длина: ${nfmt(r.structLength,2)} + 0,2 + 0,2 = ${nfmt(r.structLength+.4,2)} м; после округления вверх = <b>${nfmt(r.length,1)} м по фасаду</b></div><div>S в конструкциях = ${nfmt(r.structWidth,2)} × ${nfmt(r.structLength,2)} = <b>${nfmt(r.gross,2)} м²</b></div><div>Лифты: ${r.type==='О'?`${r.lifts} шт. (условная площадь 4,59 м²/шт.)`:`${r.freight} груз. × 4,86 + ${r.passenger} пасс. × 3,24`} = <b>${nfmt(r.shaftArea,2)} м² шахт</b></div><div>S строительная без шахт = ${nfmt(r.gross,2)} − ${nfmt(r.shaftArea,2)} = <b>${nfmt(r.b,2)} м²</b></div><div>КЭП по площади без шахт = ${nfmt(r.p,2)} / ${nfmt(r.b,2)} = <b>${nfmt(r.p/r.b,4)}</b></div><div style="margin-top:5px">${Math.abs(r.p/r.b-r.kep)>0.001?'Контрольное значение по площади без шахт отличается от табличного КЭП: '+nfmt(r.kep,4)+'.':'Автоматический расчётный КЭП: '+nfmt(r.kep,4)+'.'}</div>`;
+    E('fInspect').innerHTML=[['Платформа',r.type],['Количество этажей',r.floors],['Количество лифтов',r.lifts],['Грузовые / пассажирские',r.type==='О'?'не уточнено':r.freight+' / '+r.passenger],['Площадь лифтовых шахт, м²',nfmt(r.shaftArea,2)],['Квартиры типового этажа, м²',nfmt(r.p,2)],['Квартир на типовом',nfmt(r.typCount,2)],['Первый этаж',r.commercial?'Коммерция':'Квартиры'],['S первого этажа, м²',nfmt(r.first,1)],['S коммерции, м²',nfmt(r.com,1)],['S этажа без шахт, м²',nfmt(r.b,2)],['Проверка S: W × Lконстр − шахты',nfmt(r.structWidth*r.structLength-r.shaftArea,2)],['Площадь в конструкциях, м²',nfmt(r.gross,2)],['Длина в конструкциях, м',nfmt(r.structLength,2)],['Ширина по фасаду, м',nfmt(r.width,2)],['Длина по фасаду, м',nfmt(r.length,1)],['Высота архитектурная, м',nfmt(r.height,2)],['Высота ПТ, м',nfmt(r.fireHeight,2)]].map(([a,b])=>`<span>${a}</span><strong>${b}</strong>`).join('');
     let warn=[];if(!r.whole)warn.push('Количество квартир типового этажа дробное. Итоговое число квартир оценочное.');if(r.fireHeight>75)warn.push('Высота ПТ превышает 75 м (ограничение модели).');if(r.structLength>50)warn.push('Длина в конструкциях превышает 50 м.');
     if(st.pin==='length'&&st.pinnedLength&&Math.abs(r.length-st.pinnedLength)>.16)warn.push('Зафиксированная длина не может быть выдержана при текущих ограничениях.');
-    E('fullWarning').textContent=warn.join(' ');
+    const rg=ranges[st.type];if(r.p<rg.pmin-.0001||r.p>rg.pmax+.0001)warn.push('S квартир типового за пределами допустимого диапазона: '+rg.pmin+'–'+rg.pmax+' м².'); E('fullWarning').textContent=warn.join(' ');
     drawFull(r);
   }
   function drawFull(r){
@@ -379,21 +556,22 @@ $('avg').addEventListener('input',()=>{delete $('avg').dataset.exact;render()});
     const goal=Number(E('rGoal').value),maxFloors=Number(E('rMaxFloor').value),
       maxLength=Number(E('rMaxLength').value),maxHeight=Number(E('rMaxHeight').value),
       tolPct=Number(E('rTolerance').value),whole=E('rWhole').checked,commercial=E('rCom').checked,
-      showShapes=E('rShapes').checked,sort=E('rSort').value;
-    const types=E('rType').value==='all'?['Н','Т','О']:[E('rType').value];
+      showShapes=E('rShapes').checked,sort=E('rSort').value, targetAvg=Number(E('rAvg').value);
+    const types=E('rType').value==='all'?['Н','Т']:[E('rType').value];
     const stats=E('rStats'),tbl=E('rTable');searchResults=[];
-    if(![goal,maxFloors,maxLength,maxHeight,tolPct,st.avg].every(Number.isFinite)||goal<=0||
-      maxFloors<1||maxFloors>26||maxLength<=0||maxHeight<=0||tolPct<0||tolPct>20||st.avg<36||st.avg>55){
-      stats.textContent='';tbl.innerHTML='<p class="no-data">Проверьте входные параметры: цель > 0, этажность 1–26, ограничения > 0, допуск 0–20%, средняя квартира 36–55 м².</p>';return;
+    if(![goal,maxFloors,maxLength,maxHeight,tolPct,targetAvg].every(Number.isFinite)||goal<=0||
+      maxFloors<1||maxFloors>26||maxLength<=0||maxHeight<=0||tolPct<0||tolPct>20||targetAvg<35||targetAvg>55){
+      stats.textContent='';tbl.innerHTML='<p class="no-data">Проверьте входные параметры: цель > 0, этажность 1–26, ограничения > 0, допуск 0–20%, средняя квартира 35–55 м².</p>';return;
     }
     const tol=goal*tolPct/100;
+    const avgLow=Math.max(35,targetAvg-2),avgHigh=Math.min(55,targetAvg+2);
     const bestGroups=new Map(),bestShapes=new Map();
     let iterations=0,within=0,geometric=0;
     const gross=a=>a.r.b*a.r.floors;
     // First, accept only results with integer apartments and compliant area when whole is enabled.
     const rank=(a,b)=>sort==='gross'?
-      gross(a)-gross(b)||Math.abs(a.delta)-Math.abs(b.delta)||a.r.length-b.r.length:
-      Math.abs(a.delta)-Math.abs(b.delta)||gross(a)-gross(b)||a.r.length-b.r.length;
+      gross(a)-gross(b)||Math.abs(a.delta)-Math.abs(b.delta)||Math.abs(a.r.avg-targetAvg)-Math.abs(b.r.avg-targetAvg)||a.r.length-b.r.length:
+      Math.abs(a.delta)-Math.abs(b.delta)||gross(a)-gross(b)||Math.abs(a.r.avg-targetAvg)-Math.abs(b.r.avg-targetAvg)||a.r.length-b.r.length;
     const prefer=(a,b)=>rank(a,b)||Math.abs(a.r.structWidth-st.structWidth)-Math.abs(b.r.structWidth-st.structWidth)||a.r.length-b.r.length;
     for(const type of types){
       const rg=ranges[type],kr=reverseKep[type];
@@ -404,28 +582,40 @@ $('avg').addEventListener('input',()=>{delete $('avg').dataset.exact;render()});
         const ideal=(goal+(commercial?0:60))/denominator;
         const pValues=[];
         if(whole){
-          const lo=Math.ceil((rg.pmin-1e-7)/st.avg),hi=Math.floor((rg.pmax+1e-7)/st.avg);
-          for(let a=lo;a<=hi;a++)pValues.push({p:a*st.avg,count:a});
+          // Search integral apartment counts; average = apartment area / count.
+          // The allowed average may differ from the user's target by up to 2 m².
+          const minCount=Math.max(1,Math.ceil((rg.pmin-1e-8)/avgHigh));
+          const maxCount=Math.floor((rg.pmax+1e-8)/avgLow);
+          for(let count=minCount;count<=maxCount;count++){
+            const low=Math.max(rg.pmin,count*avgLow),high=Math.min(rg.pmax,count*avgHigh);
+            if(low>high+1e-8)continue;
+            const used=new Set();
+            const add=p=>{if(p<low-1e-8||p>high+1e-8)return;const key=p.toFixed(6);if(!used.has(key)){used.add(key);pValues.push({p,count,avg:p/count});}};
+            for(let p=Math.ceil(low);p<=Math.floor(high);p++)add(p);
+            add(clamp(ideal,low,high));
+            add(clamp(count*targetAvg,low,high));
+            add(low);add(high);
+          }
         }else{
-          // Exploratory, non-apartment-consistent mode: grid every 1m² plus exact ideal.
-          for(let p=Math.ceil(rg.pmin);p<=Math.floor(rg.pmax);p++)pValues.push({p,count:p/st.avg});
+          // Exploratory mode keeps the specified average, with fractional apartment count.
+          for(let p=Math.ceil(rg.pmin);p<=Math.floor(rg.pmax);p++)pValues.push({p,count:p/targetAvg,avg:targetAvg});
           const p=clamp(ideal,rg.pmin,rg.pmax);
-          if(!pValues.some(x=>Math.abs(x.p-p)<1e-7))pValues.push({p,count:p/st.avg});
+          if(!pValues.some(x=>Math.abs(x.p-p)<1e-7))pValues.push({p,count:p/targetAvg,avg:targetAvg});
         }
         for(const item of pValues){
           const p=item.p;
           // Area and apartment count do not depend on KEP or width, so prune early.
           const total=denominator*p-(commercial?0:60);
           const delta=total-goal,ok=Math.abs(delta)<=tol+1e-7;
-          const group=`${type}|${n}|${p.toFixed(5)}`;
+          const group=`${type}|${n}|${p.toFixed(5)}|${item.count}`;
           // 0.1 m width increments including endpoints.
           const wSteps=Math.round((rg.wmax-rg.wmin)*10);
-          const kSteps=Math.round((kr.max-kr.min)*1000);
+          const kSteps=0; // KEP is automatic from the exact user table
           for(let wi=0;wi<=wSteps;wi++){
             const width=Number((rg.wmin+wi/10).toFixed(3));
             for(let ki=0;ki<=kSteps;ki++){
               const kep=Number((kr.min+ki/1000).toFixed(4));iterations++;
-              const ss={...st,type,floors:n,p,structWidth:width,commercial,kep,pin:'area',pinnedLength:null};
+              const ss={...st,type,floors:n,p,avg:item.avg,structWidth:width,commercial,structArea:null,kep,pin:'area',pinnedLength:null};
               let r;try{r=resultFor(ss);}catch(e){continue;}
               // The user sets max length by *facade*, and max fire height by the v11 formula.
               if(r.length>maxLength+1e-8||r.fireHeight>maxHeight+1e-8)continue;
@@ -463,16 +653,17 @@ $('avg').addEventListener('input',()=>{delete $('avg').dataset.exact;render()});
       `<span>Перебрано сочетаний: <b>${nfmt(iterations,0)}</b></span>`,
       `<span>В габаритах: <b>${nfmt(geometric,0)}</b></span>`,
       `<span class="count-good">В допуске ±${nfmt(tolPct,1)}%: <b>${valid.length} разных вариантов квартирографии / этажности</b></span>`,
+      `<span>Средняя квартира: <b>${nfmt(targetAvg,1)} ±2 м²</b></span>`,
       `<span>Показано: <b>${searchResults.length}</b></span>`
     ];
     if(!valid.length)stat.push(`<span class="count-bad">Совпадений в допуске нет — ниже только ближайшие варианты</span>`);
-    if(types.includes('О'))stat.push('<span>Диапазон КЭП О — ориентир v12</span>');
+    
     stats.innerHTML=stat.join('');
     if(!searchResults.length){
       tbl.innerHTML='<p class="no-data">Под заданные габариты, этажность и количество квартир решения не найдены. Попробуйте увеличить длину / этажность или отключить проверку целого числа квартир для предварительной оценки.</p>';return;
     }
-    tbl.innerHTML='<table><thead><tr><th>Статус</th><th>Платформа</th><th>Этажи</th><th>Квартир/эт</th><th>S квартир всего, м²</th><th>Отклонение, м² / %</th><th>Sстр здания, м²*</th><th>КЭП прин., %</th><th>КЭП геом., %*</th><th>Ширина × длина, м</th><th>Действие</th></tr></thead><tbody>'+
-      searchResults.map((a,i)=>`<tr><td class="status-col"><span class="search-status ${a.ok?'ok':'out'}">${a.ok?'Расчётно допустим':'Вне допуска'}</span></td><td>${a.r.type}${a.r.type==='О'?' <abbr title="КЭП ориентировочный">*</abbr>':''}</td><td>${a.r.floors}</td><td>${nfmt(a.r.typCount,2)}</td><td>${nfmt(a.r.total,1)}</td><td>${a.delta>=0?'+':''}${nfmt(a.delta,1)} / ${a.delta>=0?'+':''}${percent(a.delta)}%</td><td>${nfmt(gross(a),1)}</td><td>${nfmt(a.r.kep*100,2)}</td><td>${nfmt(a.r.actualKep*100,2)}</td><td>${nfmt(a.r.width,1)} × ${nfmt(a.r.length,1)}</td><td><button class="primary sm" type="button" data-apply="${i}">Открыть</button></td></tr>`).join('')+'</tbody></table>';
+    tbl.innerHTML='<table><thead><tr><th>Статус</th><th>Платформа</th><th>Этажи</th><th>Средняя квартира, м²</th><th>Квартир/эт</th><th>S квартир всего, м²</th><th>Отклонение, м² / %</th><th>Sстр здания, м²*</th><th>КЭП прин., %</th><th>КЭП по площади без шахт, %</th><th>Ширина × длина, м</th><th>Действие</th></tr></thead><tbody>'+
+      searchResults.map((a,i)=>`<tr><td class="status-col"><span class="search-status ${a.ok?'ok':'out'}">${a.ok?'Расчётно допустим':'Вне допуска'}</span></td><td>${a.r.type}${a.r.type==='О'?' <abbr title="КЭП ориентировочный">*</abbr>':''}</td><td>${a.r.floors}</td><td>${nfmt(a.r.avg,2)}</td><td>${nfmt(a.r.typCount,2)}</td><td>${nfmt(a.r.total,1)}</td><td>${a.delta>=0?'+':''}${nfmt(a.delta,1)} / ${a.delta>=0?'+':''}${percent(a.delta)}%</td><td>${nfmt(gross(a),1)}</td><td>${nfmt(a.r.kep*100,2)}</td><td>${nfmt(a.r.actualKep*100,2)}</td><td>${nfmt(a.r.width,1)} × ${nfmt(a.r.length,1)}</td><td><button class="primary sm" type="button" data-apply="${i}">Открыть</button></td></tr>`).join('')+'</tbody></table>';
   }
   function setWorkMode(mode){E('fullRoot').classList.toggle('reverse',mode==='reverse');E('fwdTab').classList.toggle('selected',mode!=='reverse');E('revTab').classList.toggle('selected',mode==='reverse');if(mode==='reverse'){findReverse();}}
   function saveScenario(){
@@ -495,27 +686,29 @@ $('avg').addEventListener('input',()=>{delete $('avg').dataset.exact;render()});
   function saveFile(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
   const csvSafe=v=>'"'+String(v).replaceAll('"','""')+'"';
   function exportCsv(){const arr=scenarios.filter(x=>x.selected).map(o=>{try{return {name:o.name,r:resultFor(o.state)};}catch(e){return null;}}).filter(Boolean);if(!arr.length&&result)arr.push({name:'Текущий',r:result});const head=['Вариант','Тип МОП','Этажей','S квартир типового','КЭП','Площадь квартир всего','Квартир всего','Ширина по фасаду','Длина по фасаду','Строительная площадь без шахт','Высота ПТ'];const rows=arr.map(({name,r})=>[name,r.type,r.floors,r.p,r.kep,r.total,r.totalCount,r.width,r.length,r.b*r.floors,r.fireHeight]);saveFile(new Blob(['\ufeff'+[head,...rows].map(row=>row.map(csvSafe).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'section_v13_compare.csv');}
-  function exportJson(){saveFile(new Blob([JSON.stringify({schema:'section-v13',model:'simplified-v11',quickSearch:'grid width 0.1m; KEP 0.001; integer apartments by default',current:fSnapshot(),scenarios},null,2)],{type:'application/json'}),'section_v13_full.json');}
+  function exportJson(){saveFile(new Blob([JSON.stringify({schema:'section-v13',model:'simplified-v11',quickSearch:'width 0.1m; automatic KEP from area excluding shafts, avg, lift profile; integer apartments by default',current:fSnapshot(),scenarios},null,2)],{type:'application/json'}),'section_v13_full.json');}
   function setup(){
-    loadStorage();fromLite();refreshCalculated();
+    loadStorage();fromLite();reconcileByArea();refreshCalculated();
     E('modeLite').onclick=()=>switchMode('lite');E('modeFull').onclick=()=>switchMode('full');
     const bindInput=(id,name,conv=Number)=>{E(id).addEventListener('change',()=>{if(!loading)change(name,conv(E(id).value));});};
-    bindInput('fType','type',String);bindInput('fFloors','floors');bindInput('fWidth','width');bindInput('fArea','area');bindInput('fAvg','avg');bindInput('fKep','kep');bindInput('fPin','pin',String);bindInput('fLength','length');
-    for(const [id,key] of [['fFloors','floors'],['fWidth','width'],['fArea','area'],['fAvg','avg'],['fKep','kep'],['fLength','length']])E(id).addEventListener('input',()=>{if(E(id).value.trim()!==''&&Number.isFinite(+E(id).value))change(key,+E(id).value);});
+    E('fApartmentCount').addEventListener('change',()=>{const count=Number(E('fApartmentCount').value);if(Number.isInteger(count)&&count>0)change('avg',st.p/count);});
+    E('fullRoot').addEventListener('click',e=>{const btn=e.target.closest('[data-hint]');if(btn)applyHint(btn);});
+    bindInput('fType','type',String);bindInput('fFloors','floors');bindInput('fWidth','width');bindInput('fArea','area');bindInput('fAvg','avg');bindInput('fPin','pin',String);bindInput('fLength','length');
+    for(const [id,key] of [['fFloors','floors'],['fWidth','width'],['fArea','area'],['fAvg','avg'],['fLength','length']])E(id).addEventListener('input',()=>{if(E(id).value.trim()!==''&&Number.isFinite(+E(id).value))change(key,+E(id).value);});
     E('fCommercial').onchange=()=>change('commercial',E('fCommercial').checked);
     E('fAngle').oninput=()=>change('angle',+E('fAngle').value);
     E('fFloorSlider').oninput=()=>change('floors',+E('fFloorSlider').value);
     for(const [id,mode] of [['fViewIso','iso'],['fViewPlan','plan'],['fViewFront','front']])E(id).onclick=()=>{st.view=mode;redraw();};
     E('fwdTab').onclick=()=>setWorkMode('forward');E('revTab').onclick=()=>setWorkMode('reverse');E('rFind').onclick=findReverse;
-    for(const id of ['rGoal','rMaxFloor','rMaxLength','rMaxHeight','rType','rWhole','rCom','rTolerance','rSort','rShapes'])E(id).addEventListener('change',findReverse);
-    E('rTable').addEventListener('click',e=>{const b=e.target.closest('[data-apply]');if(!b)return;const i=+b.dataset.apply;if(!searchResults[i])return;st={...searchResults[i].ss,angle:st.angle,view:st.view};syncControls();setWorkMode('forward');redraw();});
-    E('fullReset').onclick=()=>{st={type:'Н',floors:19,avg:50,p:640,structWidth:22,commercial:false,kep:kepAuto('Н',50),pin:'area',pinnedLength:null,angle:35,view:'iso'};activeId=null;syncControls();redraw();};
+    for(const id of ['rGoal','rAvg','rMaxFloor','rMaxLength','rMaxHeight','rType','rWhole','rCom','rTolerance','rSort','rShapes'])E(id).addEventListener('change',findReverse);
+    E('rTable').addEventListener('click',e=>{const b=e.target.closest('[data-apply]');if(!b)return;const i=+b.dataset.apply;if(!searchResults[i])return;st={...searchResults[i].ss,angle:st.angle,view:st.view,structArea:null,pin:'area'};reconcileByArea();syncControls();setWorkMode('forward');redraw();});
+    E('fullReset').onclick=()=>{st={type:'Н',floors:19,avg:50,p:650,structWidth:22,commercial:false,kep:0.71,structArea:null,pin:'area',pinnedLength:null,angle:35,view:'iso'};reconcileByArea();activeId=null;syncControls();redraw();};
     E('fullPrint').onclick=()=>print();E('fullJson').onclick=exportJson;E('fullCsv').onclick=exportCsv;
     E('scenarioSave').onclick=saveScenario;E('scenarioCompare').onclick=()=>{renderComparison();E('fullComparison').scrollIntoView({behavior:'smooth',block:'start'});};
     E('scenarioList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const prop=['open','copy','delete'].find(x=>b.dataset[x]!==undefined);if(!prop)return;const idx=+b.dataset[prop];const o=scenarios[idx];if(!o)return;
       if(prop==='delete'){scenarios.splice(idx,1);if(activeId===o.id)activeId=null;}
       else if(prop==='copy'){scenarios.splice(idx+1,0,{...o,id:String(Date.now())+'copy',name:o.name+' (копия)',state:{...o.state}});}
-      else{st={...o.state};activeId=o.id;syncControls();setWorkMode('forward');redraw();window.scrollTo({top:0,behavior:'smooth'});}
+      else{st={...o.state};if(!Number.isFinite(st.structArea))reconcileByArea();activeId=o.id;syncControls();setWorkMode('forward');redraw();window.scrollTo({top:0,behavior:'smooth'});}
       persist();renderScenarios();renderComparison();});
     E('scenarioList').addEventListener('change',e=>{const b=e.target.closest('[data-compare]');if(!b)return;const o=scenarios[+b.dataset.compare];if(!o)return;o.selected=b.checked;persist();renderComparison();});
     let drag=null;const svg=E('fullView');
@@ -540,4 +733,156 @@ $('avg').addEventListener('input',()=>{delete $('avg').dataset.exact;render()});
   setup();
 })();
 
-</script></html>
+</script>
+<style>
+/* Отдельная изолированная вкладка наземного паркинга; стили жилых секций не изменяются */
+body.pk-active #fullRoot,body.pk-active #liteRoot{display:none!important}
+#pkRoot{display:none;padding:18px 2.3% 38px;max-width:1760px;margin:auto;color:#243744}
+body.pk-active #pkRoot{display:block}
+#pkRoot *{box-sizing:border-box}
+#pkRoot .pk-tabs{display:flex;gap:6px;margin-bottom:15px;flex-wrap:wrap}
+#pkRoot .pk-grid{display:grid;grid-template-columns:minmax(280px,345px) minmax(350px,1fr) minmax(275px,330px);gap:13px;align-items:start}
+#pkRoot .pk-card{background:#fff;border:1px solid #dce5e9;border-radius:14px;padding:17px;min-width:0}
+#pkRoot h2{font-size:16px;margin:0 0 15px}
+#pkRoot h3{font-size:13px;margin:14px 0 9px}
+#pkRoot .pk-fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#pkRoot label{font-size:12px;color:#607586;display:block}
+#pkRoot label.wide{grid-column:1/-1}
+#pkRoot input,#pkRoot select{display:block;width:100%;font:inherit;font-size:13px;border:1px solid #c6d4de;border-radius:8px;padding:9px;background:#fff;color:#233847;margin-top:5px}
+#pkRoot button{border-radius:8px;border:1px solid #c6d4de;padding:9px 13px;background:white;color:#24495f;cursor:pointer;font:inherit;font-size:12px}
+#pkRoot button.selected{background:#e8bd72;color:#293744;border-color:#e8bd72;font-weight:bold}
+#pkRoot .pk-pills{display:flex;gap:7px;flex-wrap:wrap}
+#pkRoot .pk-svg{width:100%;height:490px;border:1px solid #e4e9eb;border-radius:12px;background:linear-gradient(160deg,#f8fbfc,#e5eef3)}
+#pkRoot .pk-svg text{font-family:system-ui;font-size:13px;fill:#294657;stroke:#f1f7fb;stroke-width:3px;paint-order:stroke}
+#pkRoot .pk-note{font-size:11px;color:#687d8b;line-height:1.5;margin:8px 0}
+#pkRoot .pk-stats{display:grid;grid-template-columns:1fr auto;gap:9px;font-size:12px}
+#pkRoot .pk-stats span{color:#667e89}#pkRoot .pk-stats strong{text-align:right;white-space:nowrap}
+#pkRoot .pk-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:15px}
+#pkRoot .pk-metric{padding:14px;background:#fff;border:1px solid #dae4e9;border-radius:12px}
+#pkRoot .pk-metric small{display:block;color:#67808e;font-size:12px}#pkRoot .pk-metric strong{display:block;font-size:22px;margin-top:5px}
+#pkRoot .pk-warn{background:#fff4e3;color:#875d2a;padding:10px;border-radius:8px;margin-top:12px;font-size:12px;line-height:1.5}
+#pkRoot .pk-bad{background:#fff0ef;color:#a52a32}
+#pkRoot details{margin-top:15px}#pkRoot summary{cursor:pointer;font-weight:600;font-size:13px}
+#pkRoot table{width:100%;border-collapse:collapse;font-size:12px}#pkRoot td,#pkRoot th{padding:8px;border-bottom:1px solid #e1e8eb;text-align:right}#pkRoot td:first-child,#pkRoot th:first-child{text-align:left}
+#pkRoot .pk-bottom{margin-top:14px}#pkRoot .pk-scroll{overflow-x:auto}
+#pkRoot .pk-cost{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+#pkRoot .pk-cost div{background:#f1f6f8;border-radius:8px;padding:13px}#pkRoot .pk-cost small{display:block;color:#667c88}#pkRoot .pk-cost strong{font-size:17px;display:block;margin-top:4px}
+#pkRoot .pk-params{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#pkRoot .pk-small{font-size:11px}#pkRoot .pk-small input{font-size:12px}
+@media(max-width:1360px){#pkRoot .pk-grid{grid-template-columns:320px minmax(330px,1fr)}#pkRoot .pk-right{grid-column:1/-1}#pkRoot .pk-metrics{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){#pkRoot .pk-grid{display:block}#pkRoot .pk-card{margin-bottom:12px}#pkRoot .pk-metrics{grid-template-columns:repeat(2,1fr)}#pkRoot .pk-params{grid-template-columns:repeat(2,1fr)}#pkRoot .pk-cost{grid-template-columns:repeat(2,1fr)}}
+</style>
+<div id="pkRoot">
+ <div class="pk-tabs"><button id="pkReturn">← Жилые секции</button><button class="selected" type="button">Наземный паркинг · упрощённый объём</button><button id="pkOpenOriginal">Открыть подробный конфигуратор ↗</button><button id="pkExport">Экспорт JSON</button></div>
+ <div class="pk-metrics">
+  <div class="pk-metric"><small>Машиноместа · всего</small><strong id="pkTopSpaces">—</strong></div>
+  <div class="pk-metric"><small>Габариты по осям</small><strong id="pkTopSize">—</strong></div>
+  <div class="pk-metric"><small>КЭП 1 · доля мест</small><strong id="pkTopKep1">—</strong></div>
+  <div class="pk-metric"><small>КЭП 2 · м²/место</small><strong id="pkTopKep2">—</strong></div>
+  <div class="pk-metric"><small>Площадь автостоянки · всего</small><strong id="pkTopRoom">—</strong></div>
+ </div>
+ <div class="pk-grid">
+  <section class="pk-card"><h2>Параметры наземного паркинга</h2>
+   <div class="pk-pills"><button id="pkVariant1" class="selected">Вариант 1</button><button id="pkVariant2">Вариант 2</button></div>
+   <div class="pk-fields" style="margin-top:13px">
+    <label class="wide">Модуль размещения<select id="pkModule"><option value="3">3 места · шаг 7,8 м</option><option value="2">2 места · шаг 5,3 м</option></select></label>
+    <label>Центральные пролёты<input id="pkSpans" type="number" min="1" max="12" step="1" value="4"></label>
+    <label>Количество ярусов<input id="pkFloors" type="number" min="1" max="10" step="1" value="1"></label>
+    <label class="wide">Деформационный шов 500 мм<select id="pkJoint"><option value="axes">Между осями колонн (+0,5 м)</option><option value="clear">В свету между колоннами (+0,8 м)</option></select></label>
+    <label>Толщина плиты, мм<input id="pkThick" value="200" readonly></label>
+    <label>Высота одного яруса, м<input value="3,0" readonly></label>
+    <label>Цель КЭП 1, не менее %<input id="pkTargetK1" type="number" min="0" max="100" step="1" placeholder="Не задано"></label>
+    <label>Цель КЭП 2, не более м²/место<input id="pkTargetK2" type="number" min="1" step="0.5" placeholder="Не задано"></label>
+   </div>
+   <p class="pk-note">Сохранены геометрические сценарии источника: фиксированные торцы, модуль центральных пролётов, автоматический шов при исходной длине более 40 м, число ярусов.</p>
+   <div id="pkWarnings"></div>
+   <details><summary>Расчётная логика и формулы</summary><div class="pk-note" id="pkFormula"></div></details>
+  </section>
+  <section class="pk-card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><h2>Интерактивный объём</h2><div class="pk-pills"><button id="pkIso" class="selected">3D</button><button id="pkPlan">План</button><button id="pkFront">Фасад</button></div></div>
+    <svg id="pkVolume" class="pk-svg" viewBox="0 0 700 530" role="img" aria-label="Условный объём паркинга с габаритами и этажностью; без внутренней планировки"></svg>
+    <p class="pk-note">Только внешний габарит в осях и ярусы. Размещение машиномест, колонн, рамп, лестниц и осей внутри графики не показывается.</p>
+    <label style="max-width:240px">Поворот 3D, °<input type="range" id="pkAngle" min="15" max="75" value="35"></label>
+  </section>
+  <section class="pk-card pk-right"><h2>Расчётные ТЭП</h2><div class="pk-stats" id="pkInspect"></div><div class="pk-warn" style="margin-top:16px">КЭП паркинга отличается от КЭП жилой секции: КЭП 1 = 13,25 м² × число мест / площадь автостоянки; КЭП 2 = площадь автостоянки / число мест.</div></section>
+ </div>
+
+</div>
+<script>
+(()=>{'use strict';
+ const $=id=>document.getElementById(id),N=v=>Number(v),fmt=(x,d=2)=>Number.isFinite(x)?new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(x):'—',rub=x=>x===null?'—':fmt(x,0)+' ₽';
+ const SOURCE='https://groupmetadsp.github.io/tools/surface-parking-configurator/';
+ let variant=1,view='iso',current=null;
+ function params(){return {variant,module:N($('pkModule').value),spans:N($('pkSpans').value),floors:N($('pkFloors').value),joint:$('pkJoint').value,thickness:200};}
+ // Геометрические и расчётные константы восстановлены из рабочего app.html исходного конфигуратора.
+ function calculate(p){
+  if(![1,2].includes(p.variant)||![2,3].includes(p.module)||!Number.isInteger(p.spans)||p.spans<1||p.spans>12||!Number.isInteger(p.floors)||p.floors<1||p.floors>10)throw Error('Пролёты: 1–12, ярусы: 1–10, только целые значения.');
+  let W=33.5,E=p.variant===1?7.95:12.85,step=p.module===3?7.8:5.3,C=p.spans*step,L0=2*E+C,hasJoint=L0>40+1e-8,j=hasJoint?(p.joint==='clear'?.8:.5):0,open=hasJoint?j-.3:0,L=L0+j;
+  const cut=Math.ceil(p.spans/2),axes=[E],bays=[];
+  for(let k=1;k<=p.spans;k++){axes.push(E+k*step+(hasJoint&&k>cut?j:0));if(hasJoint&&k===cut)axes.push(E+k*step+j);}
+  for(let k=0;k<p.spans;k++)bays.push(E+k*step+(hasJoint&&k>=cut?j:0));
+  const colY=[.6,4.7,11.9,21.6,28.8,32.9],columns=[],colKeys=new Set();
+  function column(x,y,rot=false){const w=rot?1.2:.3,h=rot?.3:1.2,key=[x,y,w,h].map(n=>n.toFixed(5)).join('/');if(!colKeys.has(key)){colKeys.add(key);columns.push({x:x-w/2,y:y-h/2,w,h});}}
+  axes.forEach(x=>colY.forEach(y=>column(x,y)));
+  [0,L].forEach((x,i)=>(p.variant===1?colY:[.6,4.7,28.8,32.9]).forEach(y=>column(i?L-.15:.15,y)));
+  if(p.variant===2)for(const right of [false,true])for(const y of [11.15,16.75,22.35]){column(right?L-4.7:4.7,y,true);column(right?L-.6:.6,y,true);}
+  const n=(p.variant===1?10:28)+4*p.spans*p.module;
+  const stairArea=2*2.25*3.71,wallLength=C+(p.variant===1?21.8:0),wallFoot=.3*wallLength,columnFoot=columns.reduce((v,c)=>v+c.w*c.h,0),gross=L*W,room=gross-stairArea-wallFoot-columnFoot-open*W,sale=n*13.25;
+  const runLength=2*C+2*10.9,equalSlope=3/runLength,longSlope=p.variant===1?0:equalSlope,endSlope=p.variant===1?1.5/10.9:equalSlope,slopeLimit=p.variant===1?.18:.06;
+  const slabArea=gross-stairArea,slabVolume=.2*slabArea,columnVolume=columnFoot*3,wallVolume=wallFoot*3,stairVolume=4.08647991683,totalVolume=slabVolume+columnVolume+wallVolume+stairVolume;
+  return {...p,W,E,step,C,L0,L,j,open,hasJoint,axes,bays,columns,n,stairArea,wallLength,wallFoot,columnFoot,gross,room,sale,k1:sale/room,k2:room/n,longSlope,endSlope,maxSlope:Math.max(longSlope,endSlope),slopeLimit,slabArea,slabVolume,columnVolume,wallVolume,stairVolume,totalVolume,formSlab:slabArea,formColumns:columns.length*2*(1.2+.3)*3,formWalls:2*wallLength*3};
+ }
+ function drawVolume(m){
+  const svg=$('pkVolume'),mode=view,L=m.L,W=m.W,H=m.floors*3,theta=N($('pkAngle').value)*Math.PI/180;
+  const proj=(x,y,z)=>mode==='plan'?[x,y]:mode==='front'?[x,-z]:[x*Math.cos(theta)-y*Math.sin(theta),.45*(x*Math.sin(theta)+y*Math.cos(theta))-z];
+  const verts=[[0,0,0],[L,0,0],[L,W,0],[0,W,0],[0,0,H],[L,0,H],[L,W,H],[0,W,H]].map(x=>proj(...x));const xs=verts.map(x=>x[0]),ys=verts.map(x=>x[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),scale=Math.min(490/Math.max(1,maxX-minX),390/Math.max(1,maxY-minY));
+  const pt=(x,y,z)=>{const p=proj(x,y,z);return [95+(490-(maxX-minX)*scale)/2+(p[0]-minX)*scale,65+(390-(maxY-minY)*scale)/2+(p[1]-minY)*scale]};
+  const pts=a=>a.map(v=>pt(...v).map(n=>n.toFixed(2)).join(',')).join(' ');
+  let out='';const poly=(a,fill)=>out+=`<polygon points="${pts(a)}" fill="${fill}" stroke="#7594a6" stroke-width="1.1"/>`;
+  if(mode==='plan')poly([[0,0,H],[L,0,H],[L,W,H],[0,W,H]],'#c5dbe7');
+  else {for(let i=0;i<m.floors;i++){let z=i*3,t=z+3;if(mode==='front')poly([[0,0,z],[L,0,z],[L,0,t],[0,0,t]],i%2?'#c9dce7':'#bad2df');else{poly([[L,0,z],[L,W,z],[L,W,t],[L,0,t]],i%2?'#8caec0':'#9bb9c9');poly([[0,W,z],[L,W,z],[L,W,t],[0,W,t]],i%2?'#cbdfe9':'#bcd4e0');}}if(mode==='iso')poly([[0,0,H],[L,0,H],[L,W,H],[0,W,H]],'#e4ebef');}
+  function guide(a,b,t,dx=0,dy=0){const p=pt(...a),q=pt(...b);out+=`<path d="M${p[0]},${p[1]}L${q[0]},${q[1]}" stroke="#738f9e" stroke-width="1.1" stroke-dasharray="5 4"/><text x="${(p[0]+q[0])/2+dx}" y="${(p[1]+q[1])/2+dy}" text-anchor="middle">${t}</text>`;}
+  if(mode==='plan'){guide([0,W+3,H],[L,W+3,H],'Длина '+fmt(L,2)+' м',0,24);guide([L+3,0,H],[L+3,W,H],'Ширина '+fmt(W,1)+' м',31,0);}else if(mode==='front'){guide([0,-2,0],[L,-2,0],'Длина '+fmt(L,2)+' м',0,30);guide([L+4,0,0],[L+4,0,H],'Высота '+fmt(H,1)+' м',32,0);}else{guide([0,W+4,0],[L,W+4,0],'Длина '+fmt(L,2)+' м',0,24);guide([L+4,0,0],[L+4,W,0],'Ширина '+fmt(W,1)+' м',25,18);guide([L+6,0,0],[L+6,0,H],'Высота '+fmt(H,1)+' м',29,0);}
+  out+=`<text x="20" y="27">Наземный паркинг · ${m.floors} ярус(а) · вариант ${m.variant}</text>`;svg.innerHTML=out;
+ }
+ function render(){
+  try{const m=calculate(params());current=m;
+   const vals=[['pkTopSpaces',fmt(m.n*m.floors,0)],['pkTopSize',fmt(m.L,2)+' × '+fmt(m.W,1)+' м'],['pkTopKep1',fmt(m.k1*100,2)+'%'],['pkTopKep2',fmt(m.k2,2)],['pkTopRoom',fmt(m.room*m.floors,1)+' м²']];vals.forEach(([id,v])=>$(id).textContent=v);
+   const inspect=[['Вариант',m.variant],['Модуль, мест/пролёт',m.module],['Центральных пролётов',m.spans],['Торцевой модуль, м',fmt(m.E)],['Длина по крайним осям, м',fmt(m.L)],['Ширина по крайним осям, м',fmt(m.W)],['Количество ярусов',m.floors],['Высота ярусов, м',fmt(m.floors*3)],['Машиноместа на ярус, шт.',fmt(m.n,0)],['Всего машиномест, шт.',fmt(m.n*m.floors,0)],['Площадь в габаритах на ярус, м²',fmt(m.gross)],['Площадь автостоянки на ярус, м²',fmt(m.room)],['Площадь автостоянки всего, м²',fmt(m.room*m.floors)],['Условно продаваемая S мест на ярус, м²',fmt(m.sale)],['КЭП 1',fmt(m.k1,4)],['КЭП 2, м²/место',fmt(m.k2)],['Деформационный шов, м',fmt(m.j)],['Колонны, шт.',fmt(m.columns.length,0)],['ЖБ на ярус, м³',fmt(m.totalVolume,3)],['Максимальный уклон, %',fmt(m.maxSlope*100,2)]];
+   $('pkInspect').innerHTML=inspect.map(([k,v])=>`<span>${k}</span><strong>${v}</strong>`).join('');
+   const warns=[];if(m.maxSlope>m.slopeLimit+1e-9)warns.push('Превышение предела уклона '+fmt(m.slopeLimit*100,0)+'%.');if(m.L>80)warns.push('Длина больше 80 м: требуется проверка температурных блоков.');if($('pkTargetK1').value!==''&&m.k1*100<N($('pkTargetK1').value))warns.push('КЭП 1 ниже заданной цели.');if($('pkTargetK2').value!==''&&m.k2>N($('pkTargetK2').value))warns.push('КЭП 2 выше заданной цели.');
+   $('pkWarnings').innerHTML=warns.length?`<div class="pk-warn pk-bad">${warns.join(' ')}</div>`:`<div class="pk-warn">Параметры рассчитаны. Уклон ${fmt(m.maxSlope*100,2)}% при пороге ${fmt(m.slopeLimit*100,0)}%.</div>`;
+   $('pkFormula').textContent=`L = 2 × ${fmt(m.E)} + ${m.spans} × ${fmt(m.step)} + ${fmt(m.j)} (шов) = ${fmt(m.L)} м. W = 33,5 м. Места на ярус = ${m.variant===1?10:28} + 4 × ${m.spans} × ${m.module} = ${m.n}. S автостоянки = ${fmt(m.L)} × 33,5 − ${fmt(m.columnFoot)} (колонны) − ${fmt(m.wallFoot)} (стены) − ${fmt(m.stairArea)} (лестницы) − ${fmt(m.open*m.W)} (открытый шов) = ${fmt(m.room)} м². S мест = ${m.n} × 13,25 = ${fmt(m.sale)} м². КЭП 1 = ${fmt(m.sale)}/${fmt(m.room)} = ${fmt(m.k1,4)}. КЭП 2 = ${fmt(m.room)}/${m.n} = ${fmt(m.k2)} м²/место.`;
+   drawVolume(m);save();
+  }catch(e){current=null;$('pkWarnings').innerHTML=`<div class="pk-warn pk-bad">${e.message}</div>`;}
+ }
+ const storageKey='META_PARKING_VOLUME_V1';function save(){try{localStorage.setItem(storageKey,JSON.stringify({...params(),angle:$('pkAngle').value,targetK1:$('pkTargetK1').value,targetK2:$('pkTargetK2').value}));}catch(e){}}
+ function restore(){try{let s=JSON.parse(localStorage.getItem(storageKey)||'null');if(!s)return;variant=[1,2].includes(s.variant)?s.variant:1;for(let [id,key] of [['pkSpans','spans'],['pkFloors','floors'],['pkModule','module'],['pkJoint','joint'],['pkAngle','angle'],['pkTargetK1','targetK1'],['pkTargetK2','targetK2']])if(s[key]!=null)$(id).value=s[key];}catch(e){}}
+ function chooseVariant(v){variant=v;$('pkVariant1').classList.toggle('selected',v===1);$('pkVariant2').classList.toggle('selected',v===2);render()}
+ function chooseView(v){view=v;for(let [id,name] of [['pkIso','iso'],['pkPlan','plan'],['pkFront','front']])$(id).classList.toggle('selected',name===v);$('pkAngle').disabled=v!=='iso';if(current)drawVolume(current);}
+ // Встраивание не вмешивается в обработчики жилой секции.
+ const open=$('modeParking'),residential=$('modeResidential');
+ function setSection(section){
+   const isParking=section==='parking';
+   document.body.classList.toggle('pk-active',isParking);
+   open.classList.toggle('selected',isParking);
+   residential.classList.toggle('selected',!isParking);
+   open.setAttribute('aria-pressed',String(isParking));
+   residential.setAttribute('aria-pressed',String(!isParking));
+   if(isParking)render();
+ }
+ open.onclick=()=>setSection('parking');
+ residential.onclick=()=>setSection('residential');
+ $('pkReturn').onclick=()=>setSection('residential');
+ // LITE/FULL remain residential modes, and return to residential when pressed.
+ $('modeLite').addEventListener('click',()=>setSection('residential'));
+ $('modeFull').addEventListener('click',()=>setSection('residential'));
+ $('pkOpenOriginal').onclick=()=>window.open(SOURCE,'_blank','noopener');
+ $('pkVariant1').onclick=()=>chooseVariant(1);$('pkVariant2').onclick=()=>chooseVariant(2);
+ for(let id of ['pkModule','pkSpans','pkFloors','pkJoint','pkTargetK1','pkTargetK2'])$(id).addEventListener('input',render);
+ $('pkAngle').addEventListener('input',()=>{if(current)drawVolume(current);save()});
+ for(let [id,v] of [['pkIso','iso'],['pkPlan','plan'],['pkFront','front']])$(id).onclick=()=>chooseView(v);
+ $('pkExport').onclick=()=>{if(!current)return;const payload={schema:'META_PARKING_VOLUME_V1',source:SOURCE,inputs:params(),results:current};delete payload.results.columns;delete payload.results.axes;delete payload.results.bays;const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='META_parking_volume.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);};
+ restore();chooseVariant(variant);
+})();
+</script>
+</html>
