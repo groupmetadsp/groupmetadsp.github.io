@@ -187,7 +187,7 @@ if(typeof document!=='undefined'){
  const transferToMassing=document.createElement('button');
  transferToMassing.type='button';
  transferToMassing.id='surfaceTransferToMassing';
- transferToMassing.textContent='Передать в МЕТА Массинг →';
+ transferToMassing.textContent='Передать в текущий МЕТА Массинг →';
  transferToMassing.style.cssText='margin-left:10px;background:#b95228;color:#fff;border:1px solid #b95228;border-radius:6px;padding:9px 13px;font-weight:700;cursor:pointer';
  $('print').insertAdjacentElement('afterend',transferToMassing);
  function readSurfaceSource(){
@@ -226,6 +226,18 @@ if(typeof document!=='undefined'){
     stage:Math.max(1,Math.round(Number(surfaceSource.stage)||1)),
     params:{...params()},modelVersion:1};
    localStorage.setItem(SURFACE_TRANSFER_KEY,JSON.stringify(payload));
+   let massingWindow=null;
+   try{massingWindow=window.top.opener&&!window.top.opener.closed?window.top.opener:null;}catch(e){}
+   if(massingWindow){
+     transferToMassing.disabled=true;
+     transferToMassing.textContent='Передано в текущий Массинг';
+     setTimeout(()=>{
+       try{massingWindow.focus();window.top.close();}
+       catch(e){transferToMassing.disabled=false;transferToMassing.textContent='Передать в текущий МЕТА Массинг →';}
+     },180);
+     return;
+   }
+   // Резервный режим для прямого открытия или блокировки нового окна.
    window.top.location.href='/tools/meta-massing/?surface-transfer=1';
  };
  try{const s=JSON.parse(localStorage.getItem('meta-parking-v1'));if(s){calculate(s);variant=s.variant;['spans','floors','joint','targetK1','targetK2',...COST_IDS].forEach(id=>{if(s[id]!==undefined){if($(id))$(id).value=s[id];if(id in armState)armState[id]=s[id];}});document.querySelector(`input[name=module][value="${s.module}"]`).checked=true;$('spanRange').value=s.spans;}}catch(e){}readSurfaceSource();setVariant(variant);

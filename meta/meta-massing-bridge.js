@@ -315,7 +315,7 @@ overlay.querySelector("#metaPrev").disabled=!snapshot;
     var source={id:String(o.id),type:o.type,w:o.w,h:o.h,levels:o.levels,stage:o.stage,x:o.x,y:o.y};
     localStorage.setItem(SURFACE_TRANSFER,JSON.stringify({direction:"to-configurator",created:Date.now(),source:source,params:o.metaSurfaceParking&&o.metaSurfaceParking.params||null}));
     store();
-    window.top.location.href="/tools/surface-parking-configurator/";
+    openSurfaceConfigurator();
    };
    root.appendChild(surfaceBtn);
   }
@@ -323,6 +323,14 @@ overlay.querySelector("#metaPrev").disabled=!snapshot;
 
  // Отдельный наземный паркинг: связь с параметрическим конфигуратором автостоянки.
  var SURFACE_TRANSFER="meta-surface-parking-transfer-v1";
+ function openSurfaceConfigurator(){
+   var url="/tools/surface-parking-configurator/?return-to-massing=1";
+   var opened=null;
+   try{opened=window.top.open(url,"platforma-surface-parking");}catch(e){}
+   if(opened){try{opened.focus();}catch(e){}return;}
+   // Если браузер заблокировал новое окно, сохраняем прежний маршрут как резервный.
+   window.top.location.href=url;
+ }
  function pendingSurfaceTransfer(){
    try{
      var p=JSON.parse(localStorage.getItem(SURFACE_TRANSFER)||"null");
@@ -370,12 +378,18 @@ overlay.querySelector("#metaPrev").disabled=!snapshot;
        params:o.metaSurfaceParking&&o.metaSurfaceParking.params||null};
      localStorage.setItem(SURFACE_TRANSFER,JSON.stringify(p));
      store();
-     window.top.location.href="/tools/surface-parking-configurator/";
+     openSurfaceConfigurator();
    };
    root.appendChild(btn);
  };
  function readParkingTransfer(){try{var p=JSON.parse(localStorage.getItem(PARKING_TRANSFER)||"null");return p&&p.direction==="to-massing"&&Date.now()-Number(p.created)<86400000?p:null;}catch(e){return null;}}
 
+ window.addEventListener("storage",function(event){
+   if(event.key!==SURFACE_TRANSFER||!event.newValue||!active)return;
+   var surface=pendingSurfaceTransfer();
+   if(!surface)return;
+   try{importSurfaceParking(surface);}catch(e){alert("Ошибка возврата наземного паркинга: "+e.message);}
+ });
 
 function activate(usePrevious){
  overlay.remove();active=true;

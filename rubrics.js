@@ -18,6 +18,10 @@ const DELETED_KEY='platform-hierarchy-deleted-v1';
 const ORDER_KEY='platform-hierarchy-order-v1';
 const LEGACY='platform-rubric-drafts-v1';
 const LEGACY_TOOLS='platform-tool-drafts-v1';
+// До разделения парковочных инструментов карточка `above-ground-parking`
+// называлась «Надземный паркинг» и вела в Массинг. Старый локальный черновик
+// не должен подменять опубликованные название и адрес двух актуальных карточек.
+const CANONICAL_PARKING_TOOLS=new Set(['above-ground-parking','surface-parking-configurator']);
 const el=id=>document.getElementById(id);
 const isRubric=id=>IDS.includes(id);
 const sectionInfo=id=>sections.find(s=>s.id===id);
@@ -176,7 +180,14 @@ function mergedSections(rubric, includeLocalDrafts=false){
     const liveByName=new Map(live.materials.map(m=>[nameKey(m.name),m]));
     s.materials.forEach(m=>{
       const base=materials.get(m.id)||liveByName.get(nameKey(m.name));
-      if(base){materials.set(base.id,{...base,...m,id:base.id,url:m.url||base.url,status:m.status||base.status});}
+      if(base){
+        const merged={...base,...m,id:base.id,url:m.url||base.url,status:m.status||base.status};
+        if(CANONICAL_PARKING_TOOLS.has(base.id)){
+          merged.name=base.name;
+          merged.url=base.url;
+        }
+        materials.set(base.id,merged);
+      }
       else materials.set(m.id,m);
     });
     map.set(s.id,{...s,materials:Array.from(materials.values()),published:false});

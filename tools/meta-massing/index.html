@@ -61,6 +61,7 @@
   if(event.origin!==location.origin||!event.data||event.data.type!=="PLATFORMA_MASSING_ACTIVATED")return;
   gate.remove();
  });
+ if(new URLSearchParams(location.search).get("surface-transfer")==="1")launch("previous");
 })();
 </script>
 </body></html>
