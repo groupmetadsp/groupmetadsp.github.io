@@ -267,6 +267,7 @@ function materialBadges(t){
 }
 const originalNav=navMarkup;
 function materialCount(rubric){
+  if(rubric==='base') return typeof platformBase==='undefined'?0:platformBase.count;
   return mergedSections(rubric).reduce((sum,s)=>sum+(Array.isArray(s.materials)?s.materials.length:0),0);
 }
 const navCountStyle=document.createElement('style');

@@ -816,6 +816,63 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ny-letter{position:relative;display:inline-block;isolation:isolate}.ny-letter::after{content:"";position:absolute;pointer-events:none;width:1.55em;height:1.16em;left:-.24em;top:-.72em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2075%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22r%22%20x2%3D%22.8%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ff5555%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a90018%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M22%2056%20Q24%2017%2058%207%20Q79%200%2086%2019%20L96%2037%20Q79%2026%2070%2030%20L81%2054Z%22%20fill%3D%22url(%23r)%22%20stroke%3D%22%23a20b20%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M22%2054%20Q48%2046%2079%2049%20Q87%2049%2087%2058%20L86%2064%20Q54%2060%2023%2067%20Q15%2066%2016%2059Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23d7dce5%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2292%22%20cy%3D%2238%22%20r%3D%229%22%20fill%3D%22%23fff%22%20stroke%3D%22%23d7dce5%22%20stroke-width%3D%221.2%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;z-index:2;transform:rotate(-12deg)}
 .home-title-line h1,.brand-title{overflow:visible!important}.ny-snow{position:fixed;inset:0;pointer-events:none!important;z-index:999;overflow:hidden;contain:strict}.ny-flake{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 2px #8099bb66;animation:ny-fall linear infinite;will-change:transform;opacity:var(--o)}@keyframes ny-fall{0%{transform:translate3d(0,-12px,0)}50%{transform:translate3d(var(--s),50vh,0)}100%{transform:translate3d(0,calc(100vh + 24px),0)}}@media(prefers-reduced-motion:reduce){.ny-snow{display:none}}
 </style>
+<style>
+
+.base-catalog{max-width:1100px;margin:0 auto;padding-top:26px;font-family:Manrope,Arial,sans-serif;color:var(--ink)}
+.base-catalog .path{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.11em;font-size:10px}
+.base-catalog h1{font-family:"Roboto Condensed",Arial,sans-serif;margin:14px 0 6px;font-size:clamp(40px,4vw,59px);letter-spacing:-.035em;line-height:1;color:var(--ink-strong)}
+.bm-sub{margin:0 0 25px;color:var(--muted);font-size:15px;line-height:1.5}
+.bm-controls{display:flex;gap:10px}
+.bm-search,.bm-select,.bm-filters{min-height:47px;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;align-items:center;padding:0 14px;font-size:13px}
+.bm-search{flex:1;min-width:0;gap:10px;color:var(--muted)}
+.bm-search svg{width:18px;height:18px;flex:none}
+.bm-select,.bm-filters{flex:none;font-weight:700;color:var(--ink-strong)}
+.bm-filters{display:none}
+.bm-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0 29px}
+.bm-tabs>*{font-size:12px;line-height:1.25;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--muted);background:var(--surface)}
+.base-catalog .bm-tabs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.bm-caption{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px;color:var(--muted);font-size:11px}
+.bm-caption strong{font-size:16px;color:var(--ink-strong)}
+.bm-list{border:1px solid var(--line);border-radius:13px;background:var(--surface);overflow:hidden}
+.bm-row{padding:16px 18px;display:flex;gap:12px;justify-content:space-between;align-items:center}
+.bm-row+.bm-row{border-top:1px solid var(--line)}
+.bm-copy{min-width:0}
+.bm-copy strong{display:block;color:var(--ink-strong);font-size:16px;line-height:1.35;font-weight:750;overflow-wrap:anywhere}
+.bm-meta{display:flex;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:10px;letter-spacing:.07em;align-items:center;font-weight:800;margin-bottom:4px}
+.bm-meta>span:first-child{color:var(--accent)}
+.bm-tag{display:inline-block;font-size:9px;font-weight:800;border:1px solid var(--line);border-radius:4px;padding:2px 5px;color:var(--muted)}
+.bm-copy p{margin:4px 0 0;color:var(--muted);line-height:1.45;font-size:12px}
+.bm-action{border:1px solid var(--line);border-radius:8px;padding:7px 9px;white-space:nowrap;font-size:12px;font-weight:800;color:var(--ink-strong)}
+.bm-arrow{border:0;color:var(--muted);font-size:23px;padding-right:2px}
+@media(max-width:760px){.base-catalog{padding-top:16px}.bm-sub{margin-bottom:18px;font-size:13px}.bm-controls{display:grid;grid-template-columns:1fr}.bm-search{font-size:12px}.bm-select,.bm-tabs{display:none}.bm-filters{display:flex;min-height:41px;width:max-content}.bm-caption{margin-top:20px}.bm-row{padding:13px 12px}.bm-copy strong{font-size:14px}.bm-action{font-size:11px}}
+
+.base-catalog .bm-search input{width:100%;min-width:0;color:var(--ink-strong);background:transparent;border:0;font:inherit;padding:10px 0;outline:none}
+.base-catalog .bm-search input::placeholder{color:var(--muted)}
+.base-catalog .bm-search:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.base-catalog :is(button,select,summary,a):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.base-catalog :is(.bm-tabs button,.bm-open,.bm-select,.bm-filters summary,.bm-action){cursor:pointer;font-family:inherit}
+.base-catalog .bm-tabs button:hover{border-color:var(--accent)}
+.base-catalog .bm-open{border:0;background:none;text-align:left;padding:0;color:var(--ink-strong);font:inherit}
+.base-catalog .bm-open:hover{text-decoration:underline}
+.base-catalog .bm-action{display:inline-flex;align-items:center;justify-content:center;min-height:40px;text-decoration:none;background:var(--surface2)}
+.base-catalog .bm-action:hover{border-color:var(--accent)}
+.base-catalog .bm-filters{padding:0;border:none;background:none}
+.base-catalog .bm-filters summary{list-style:none;width:max-content;border:1px solid var(--line);border-radius:9px;padding:11px 13px;background:var(--surface);color:var(--ink-strong)}
+.base-catalog .bm-filters summary::-webkit-details-marker{display:none}
+.base-catalog .bm-filter-panel{display:grid;gap:9px;margin-top:9px}
+.base-catalog .bm-filter-panel label{display:grid;gap:3px;font-size:12px;color:var(--muted)}
+.base-catalog .bm-filter-panel select{font:inherit;color:var(--ink-strong);background:var(--surface);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px}
+.base-catalog .bm-empty{padding:18px;color:var(--muted);font-size:14px}
+.base-catalog .bm-dialog{box-sizing:border-box;width:min(1000px,calc(100% - 28px));max-height:calc(100dvh - 30px);padding:clamp(16px,3vw,26px);margin:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink-strong);overflow:auto}
+.base-catalog .bm-dialog::backdrop{background:rgba(0,0,0,.64)}
+.base-catalog .bm-dialog-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.base-catalog .bm-dialog-head h2{margin:0;font-size:clamp(23px,3.4vw,32px)}
+.base-catalog .bm-dialog p{font-size:14px;color:var(--muted);line-height:1.6}
+.base-catalog .bm-dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.base-catalog .bm-dialog iframe{width:100%;height:min(64dvh,680px);min-height:250px;border:1px solid var(--line);border-radius:9px}
+@media(max-width:760px){.base-catalog .bm-filters{display:block;width:100%}.base-catalog .bm-dialog iframe{display:none}.base-catalog .bm-action{min-height:44px}.base-catalog .bm-open{min-height:28px}}
+
+</style>
 </head>
 <body data-platform-design-root="true"><div id="water-ripple-layer" aria-hidden="true"></div>
 <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -1003,19 +1060,166 @@ function renderHome(){
   `;
 }
 
+const platformBase=(()=>{
+  const {types,disc,materials}={
+  "types": [
+    [
+      "norms",
+      "Нормативы"
+    ],
+    [
+      "memos",
+      "Памятки"
+    ],
+    [
+      "methods",
+      "Методики"
+    ],
+    [
+      "recommendations",
+      "Рекомендации"
+    ],
+    [
+      "analytics",
+      "Аналитика"
+    ],
+    [
+      "checklists",
+      "Чек-листы"
+    ]
+  ],
+  "disc": [
+    [
+      "planning",
+      "Градостроительство"
+    ],
+    [
+      "ГП",
+      "ГП · Генплан"
+    ],
+    [
+      "АР",
+      "АР · Архитектура"
+    ],
+    [
+      "КР",
+      "КР · Конструктивные решения"
+    ],
+    [
+      "ОВ",
+      "ОВ · Отопление и вентиляция"
+    ],
+    [
+      "ВК",
+      "ВК · Водоснабжение и канализация"
+    ],
+    [
+      "ЭОМ",
+      "ЭОМ · Электроснабжение и освещение"
+    ],
+    [
+      "СС",
+      "СС · Сети связи"
+    ],
+    [
+      "ПБ",
+      "ПБ · Пожарная безопасность"
+    ],
+    [
+      "interior",
+      "Дизайн интерьеров"
+    ]
+  ],
+  "materials": [
+    {
+      "id": "acoustic",
+      "title": "Звукоизоляция МКД",
+      "type": "memos",
+      "label": "Памятка",
+      "disc": [
+        "АР",
+        "КР"
+      ],
+      "description": "Требования к ограждениям и допустимые уровни шума. СП 51 и СанПиН.",
+      "terms": "акустика изоляция перегородки стены перекрытия шум жилые многоквартирные дома СП 51.13330.2011 СП 54.13330.2022 СанПиН 1.2.3685-21 2.1.3684-21",
+      "url": "/base/acoustic-mkd-a4.pdf",
+      "file": "Звукоизоляция МКД — нормативная памятка А4.pdf"
+    }
+  ]
+};
+  const activeTypes=types.filter(([id])=>materials.some(m=>m.type===id));
+  const activeDisc=disc.filter(([id])=>materials.some(m=>m.disc.includes(id)));
+  const state={q:'',type:'',disc:''};
+  const normalize=s=>String(s).toLocaleLowerCase('ru').replaceAll('ё','е').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const index=new Map(materials.map(m=>[m.id,normalize([m.title,m.label,m.description,m.terms,...m.disc,...disc.filter(([id])=>m.disc.includes(id)).map(([,name])=>name)].join(' '))]));
+  function options(list,all,value){
+    return [[ '',all ],...list].map(([id,label])=>'<option value="'+escape(id)+'"'+(value===id?' selected':'')+'>'+escape(label)+'</option>').join('');
+  }
+  function filtered(){
+    const terms=normalize(state.q).split(/\s+/).filter(Boolean);
+    return materials.filter(m=>(!state.type||m.type===state.type)&&(!state.disc||m.disc.includes(state.disc))&&terms.every(t=>index.get(m.id).includes(t)));
+  }
+  function list(rows){
+    if(!rows.length) return '<div class="bm-empty">Ничего не найдено. Попробуйте другой запрос или сбросьте фильтры.</div>';
+    return rows.map(m=>'<article class="bm-row"><div class="bm-copy"><div class="bm-meta"><span>'+escape(m.label)+'</span><span>'+m.disc.map(escape).join(' · ')+'</span></div>'
+      +'<strong><button class="bm-open" type="button" data-bm-open="'+escape(m.id)+'">'+escape(m.title)+'</button></strong><p>'+escape(m.description)+'</p></div>'
+      +'<a class="bm-action" href="'+escape(m.url)+'" download="'+escape(m.file)+'" aria-label="Скачать PDF: '+escape(m.title)+'"><span aria-hidden="true">↓&nbsp;</span> PDF</a></article>').join('');
+  }
+  function refresh(root){
+    const rows=filtered();
+    root.querySelector('.bm-list').innerHTML=list(rows);
+    root.querySelector('.bm-result').textContent='Найдено: '+rows.length;
+    root.querySelectorAll('[data-bm-disc]').forEach(el=>el.value=state.disc);
+    root.querySelector('[data-bm-type-select]').value=state.type;
+    root.querySelectorAll('[data-bm-type]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.bmType===state.type)));
+    const summary=root.querySelector('.bm-filters summary');
+    const n=Number(!!state.type)+Number(!!state.disc);
+    summary.textContent=n?'Фильтры · '+n+' ⌄':'Фильтры ⌄';
+  }
+  function render(){
+    const rows=filtered();
+    const choices=[['','Все'],...activeTypes].map(([id,label])=>'<button type="button" data-bm-type="'+escape(id)+'" aria-pressed="'+String(state.type===id)+'">'+escape(label)+'</button>').join('');
+    const disciplines=options(activeDisc,'Все дисциплины',state.disc);
+    return '<div class="wrap base-catalog"><div class="path">ПЛАТФОРМА / БАЗА</div><h1>База</h1><p class="bm-sub">Нормативы, методики и проектные решения</p>'
+      +'<div class="bm-controls"><label class="bm-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input data-bm-query type="search" aria-label="Поиск по Базе" placeholder="Поиск по теме, документу или пункту" value="'+escape(state.q)+'"></label>'
+      +'<select class="bm-select" aria-label="Дисциплина" data-bm-disc>'+disciplines+'</select>'
+      +'<details class="bm-filters"><summary>'+((state.type||state.disc)?'Фильтры · '+(Number(!!state.type)+Number(!!state.disc))+' ⌄':'Фильтры ⌄')+'</summary><div class="bm-filter-panel"><label>Тип материала<select data-bm-type-select>'+options(activeTypes,'Все типы',state.type)+'</select></label><label>Дисциплина<select data-bm-disc>'+disciplines+'</select></label></div></details></div>'
+      +'<div class="bm-tabs" aria-label="Тип материала">'+choices+'</div><div class="bm-caption"><strong>Материалы</strong><span class="bm-result" aria-live="polite">Найдено: '+rows.length+'</span></div><div class="bm-list">'+list(rows)+'</div>'
+      +'<dialog class="bm-dialog" aria-labelledby="bm-dialog-title"></dialog></div>';
+  }
+  document.addEventListener('input',event=>{
+    if(!event.target.matches('[data-bm-query]'))return;
+    state.q=event.target.value;
+    refresh(event.target.closest('.base-catalog'));
+  });
+  document.addEventListener('change',event=>{
+    const el=event.target;
+    if(el.matches('[data-bm-disc]'))state.disc=el.value;
+    else if(el.matches('[data-bm-type-select]'))state.type=el.value;
+    else return;
+    refresh(el.closest('.base-catalog'));
+  });
+  document.addEventListener('click',event=>{
+    const root=event.target.closest('.base-catalog');
+    if(!root)return;
+    const type=event.target.closest('[data-bm-type]');
+    if(type){state.type=type.dataset.bmType;refresh(root);return;}
+    const dialog=root.querySelector('.bm-dialog');
+    if(event.target.closest('[data-bm-close]')||event.target===dialog){dialog.close();return;}
+    const open=event.target.closest('[data-bm-open]');
+    const m=open&&materials.find(m=>m.id===open.dataset.bmOpen);
+    if(!m)return;
+    dialog.innerHTML='<div class="bm-dialog-head"><h2 id="bm-dialog-title">'+escape(m.title)+'</h2><button type="button" class="bm-action" data-bm-close aria-label="Закрыть">×</button></div>'
+      +'<p>'+escape(m.description)+'</p><div class="bm-dialog-actions"><a class="bm-action" href="'+escape(m.url)+'" target="_blank" rel="noopener">Открыть PDF</a><a class="bm-action" href="'+escape(m.url)+'" download="'+escape(m.file)+'">Скачать PDF</a></div>'
+      +(matchMedia('(min-width:761px)').matches?'<iframe title="Предпросмотр памятки «'+escape(m.title)+'»" src="'+escape(m.url)+'"></iframe>':'');
+    dialog.showModal();
+  });
+  return {render,count:materials.length};
+})();
+
 function renderSection(section){
-  if(section.id==='base') return `
-    <div class="wrap">
-      <div class="path">ПЛАТФОРМА / ${section.name}</div>
-      <section class="state" aria-labelledby="base-title">
-        <div class="state-inner">
-          <h2 id="base-title">${section.name}</h2>
-          <p>${section.desc}</p>
-          <p>Материалы появятся здесь.</p>
-        </div>
-      </section>
-    </div>
-  `;
+  if(section.id==='base') return platformBase.render();
   return `
     <div class="wrap">
       <div class="path">ПЛАТФОРМА / ${section.name}</div>
@@ -1333,7 +1537,7 @@ render();
 .platform-tool-statistics:hover{background:color-mix(in srgb,currentColor 15%,transparent)}
 .platform-tool-statistics:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 </style>
-<script src="/rubrics.js?v=parking-route-fix-20261217"></script>
+<script src="/rubrics.js?v=base-catalog-20261218"></script>
 <script>
 (function(){
  const key='platform-pattern-preview';
