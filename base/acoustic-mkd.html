@@ -1,0 +1,71 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Звукоизоляция МКД · Платформа</title><script>try{const p=JSON.parse(localStorage.getItem('platform-ui-design-v3')||'null');if(p?.theme==='light'&&[1,2,3].includes(Number(p.design))) document.documentElement.dataset.readerTheme='light';}catch(e){}</script><style>:root{color-scheme:dark;--bg:#11191d;--surface:#182226;--surface2:#1d2a2f;--line:#354348;--ink:#f0f3f2;--muted:#aebdbe;--accent:#ff9457}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,"Segoe UI",Arial,sans-serif}
+body{background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:72px 72px;background-attachment:fixed}
+a{color:inherit}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:#141d21;border-bottom:1px solid var(--line)}
+.bar{max-width:1512px;margin:0 auto;padding:10px clamp(14px,3vw,42px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.back{min-height:44px;display:inline-flex;align-items:center;gap:8px;color:var(--accent);text-decoration:none;font-weight:700}
+.crumb{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.1em}
+.download{min-height:44px;padding:9px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-size:14px;font-weight:750;background:var(--surface2);white-space:nowrap}
+.download:hover{border-color:var(--accent)}
+main{max-width:1512px;margin:auto;padding:clamp(23px,4vw,56px) clamp(14px,3vw,42px) 40px}
+.kicker{color:var(--accent);font-size:11px;letter-spacing:.15em;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(33px,4vw,54px);line-height:1.06;letter-spacing:-.035em;margin:8px 0}
+.lead{color:var(--muted);margin:0 0 22px;font-size:16px}
+.jump{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 19px}
+.jump a{min-height:39px;display:inline-flex;align-items:center;padding:6px 11px;border:1px solid var(--line);border-radius:7px;background:var(--surface);text-decoration:none;font-size:13px;color:var(--muted)}
+.jump a:hover{color:var(--ink);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+section{min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;scroll-margin-top:80px}
+.panel-title{padding:15px 16px 12px;border-bottom:1px solid var(--line)}
+h2{margin:0;font-size:20px;line-height:1.25;letter-spacing:-.015em}h3{margin:0 0 5px;font-size:15px}
+.panel-title small,.source-caption{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.35}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th:first-child,td:first-child{padding-left:16px}th:last-child,td:last-child{padding-right:16px}
+thead th{background:var(--surface2);font-size:12px;font-weight:750;color:var(--muted)}
+.group th{background:#202c31;font-size:11px;color:var(--accent);letter-spacing:.055em;text-transform:uppercase;padding-top:7px;padding-bottom:7px}
+.value{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:750;font-size:15px}
+.pos{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
+.notes{padding:12px 16px;color:var(--muted);font-size:13px;line-height:1.55}
+.notes p{margin:0 0 7px}.notes p:last-child{margin:0}
+.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px;scroll-margin-top:80px}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.info p{margin:0;color:var(--muted);font-size:14px;line-height:1.56}
+.sources{margin-top:16px;border-top:1px solid var(--line);padding-top:13px;scroll-margin-top:80px}
+.sources ul{list-style:none;margin:7px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.sources a{color:var(--accent);font-size:13px;text-underline-offset:3px}
+@media(max-width:920px){.grid,.details{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.crumb{display:none}.bar{padding-block:7px}.lead{margin-bottom:16px;font-size:14px}.panel-title{padding:12px 11px}h2{font-size:18px}th,td{padding:8px 4px;font-size:13px}th:first-child,td:first-child{padding-left:9px}th:last-child,td:last-child{padding-right:8px}.value{font-size:14px}.pos{font-size:11px}.notes{padding:10px}.details{gap:8px}}
+
+@media(max-width:480px){.lead{font-size:14px}.jump{margin-bottom:12px}.jump a{min-height:34px;padding:4px 8px;font-size:12px}}
+:root[data-reader-theme=light]{color-scheme:light;--bg:#f3f5f6;--surface:#fff;--surface2:#edf1f3;--line:#ced8da;--ink:#182726;--muted:#425655;--accent:#a43b09}
+:root[data-reader-theme=light] body{background-image:linear-gradient(#2538380b 1px,transparent 1px),linear-gradient(90deg,#2538380b 1px,transparent 1px)}
+:root[data-reader-theme=light] header{background:#fff}
+:root[data-reader-theme=light] .group th{background:var(--surface2)}
+.jump a:focus-visible,.download:focus-visible,.back:focus-visible{outline-offset:2px}
+</style></head><body>
+<header><div class="bar"><a class="back" href="/#base">← К базе</a><span class="crumb">ПЛАТФОРМА / БАЗА</span><a class="download" href="/base/acoustic-mkd-a4.pdf" download="Звукоизоляция МКД — нормативная памятка А4.pdf">↓ Скачать PDF</a></div></header>
+<main>
+<div class="kicker">Нормативная памятка</div>
+<h1>Звукоизоляция МКД</h1>
+<p class="lead">СП: проверка конструкции. СанПиН: проверка уровня звука в помещении и на территории.</p>
+<nav class="jump" aria-label="Навигация по памятке"><a href="#construction">Конструкции</a><a href="#limits">Уровни звука</a><a href="#conditions">Условия применения</a><a href="#sources">Первоисточники</a></nav>
+<div class="grid">
+<section class="panel" id="construction"><div class="panel-title"><h2>Ограждающие конструкции</h2><small>СП 51.13330.2011, таблица 2 · Rw ≥ норматива, Ln,w ≤ норматива</small></div>
+<table aria-label="Требования к ограждающим конструкциям"><thead><tr><th scope="col">Конструкция и смежные помещения</th><th class="value" scope="col">Rw ≥<br>дБ</th><th class="value" scope="col">Ln,w ≤<br>дБ</th><th class="pos" scope="col">Поз.</th></tr></thead>
+<tbody><tr class="group"><th colspan="4" scope="rowgroup">Стены, перегородки и входные двери</th></tr><tr><td>Квартира / другая квартира, офис или МОП¹</td><td class="value">52</td><td class="value">–</td><td class="pos">7</td></tr><tr><td>Квартира / магазин</td><td class="value">57</td><td class="value">–</td><td class="pos">8</td></tr><tr><td>Квартира / ресторан, кафе, спортивный зал</td><td class="value">60</td><td class="value">–</td><td class="pos">9</td></tr><tr><td>Комната / комната или кухня / комната; без двери, в одной квартире</td><td class="value">41</td><td class="value">–</td><td class="pos">10</td></tr><tr><td>Санузел / комната в одной квартире²</td><td class="value">43</td><td class="value">–</td><td class="pos">11</td></tr><tr><td>Входная дверь квартиры в коридор, вестибюль или лестничную клетку</td><td class="value">32</td><td class="value">–</td><td class="pos">13</td></tr></tbody>
+<tbody><tr class="group"><th colspan="4" scope="rowgroup">Перекрытия / ударный шум сверху вниз</th></tr><tr><td>Квартира / другая квартира, холл, лестничная клетка или используемый чердак</td><td class="value">52</td><td class="value">60</td><td class="pos">1</td></tr><tr><td>Между комнатами двухуровневой квартиры</td><td class="value">45</td><td class="value">63</td><td class="pos">3</td></tr><tr><td>Квартира над офисом</td><td class="value">52</td><td class="value">63</td><td class="pos">6</td></tr><tr><td>Квартира над магазином³</td><td class="value">57</td><td class="value">60</td><td class="pos">2</td></tr><tr><td>Квартира над рестораном, кафе, спортивным залом³</td><td class="value">60</td><td class="value">58</td><td class="pos">5</td></tr></tbody></table>
+<div class="notes"><p>¹ Для стен: холл, коридор, лестничная клетка, вестибюль.</p><p>Rw — изоляция воздушного шума; Ln,w — приведённый уровень ударного шума.</p></div></section>
+<section class="panel" id="limits"><div class="panel-title"><h2>Допустимые уровни звука</h2><small>СанПиН 1.2.3685-21, таблица 5.35 · экв. / макс., дБА</small></div>
+<table aria-label="Уровни звука по СанПиН"><thead><tr><th scope="col">Где / источник</th><th class="value" scope="col">День<br><small>07:00–23:00</small></th><th class="value" scope="col">Ночь<br><small>23:00–07:00</small></th></tr></thead><tbody><tr><td><strong>Жилая комната квартиры</strong><br><small class="source-caption">Базовые значения · поз. 5</small></td><td class="value">40 / 55</td><td class="value">30 / 45</td></tr><tr><td><strong>Жилая комната: оборудование</strong><br><small class="source-caption">С поправкой −5 дБА · п. 104</small></td><td class="value">35 / 50</td><td class="value">25 / 40</td></tr><tr><td><strong>Территория у жилого дома</strong><br><small class="source-caption">Базовые значения · поз. 14</small></td><td class="value">55 / 70</td><td class="value">45 / 60</td></tr></tbody></table>
+<div class="notes"><h3>Инженерное оборудование</h3><p>Поправка −5 дБА: вентиляция, кондиционирование, холодоснабжение, отопление, водоснабжение, насосы, холодильное и лифтовое оборудование (п. 104). Внутридомовой источник: не более +2 дБА к фону при его отключении (СП 54, п. 7.25).</p><h3>Дневная оговорка СанПиН</h3><p>П. 130 СанПиН 2.1.3684-21 допускает +5 дБ в жилых помещениях в 07:00–23:00. Для типового ТЗ ориентиром служат базовые значения.</p></div></section>
+</div>
+<div class="details" id="conditions">
+<section class="info"><h3>² Санузел: как применять 43 дБ</h3><p>43 дБ применяется, если у смежной стены нет сантехоборудования и к ней не крепятся краны или трубы. При непосредственном креплении приборов или труб к межквартирной стене, ограждающей жилую комнату, предусматривают двойную стену со звукоизоляционным слоем и проверяют допустимый шум (СП 54, п. 7.27).</p></section>
+<section class="info"><h3>³ Встроенная коммерция</h3><p>Ударный шум снизу вверх: проверяют пол нижнего помещения. Торговый зал ≤43 дБ; продуктовый или круглосуточный магазин, ресторан, кафе и спортзал ≤38 дБ; офис ≤45 дБ (СП 51, п. 9.3, табл. 3). При громкой музыке или оборудовании рассчитывают шум с учётом структурной передачи (табл. 1, прим. 5; п. 9.35).</p></section>
+<section class="info"><h3>Фасад: проверка по расчёту</h3><p>Требуемую звукоизоляцию фасада определяют по внешнему шуму, с учётом окон и нормативного притока воздуха. Для шумозащитных окон RAтранс ≥25 дБ в закрытом состоянии и ≥22 дБ в режиме вентиляции. Расчёт может требовать более высоких значений (СП 51, пп. 9.30, 12.11, 12.11а).</p></section>
+</div>
+<section class="sources" id="sources"><h3>Первоисточники</h3><ul><li><a href="https://meganorm.ru/mega_doc/norm/pravila/0/sp_51_13330_2011_svod_pravil_zashchita_ot_shuma.html" rel="noopener" target="_blank">СП 51.13330.2011 · изм. 1–4</a></li><li><a href="https://meganorm.ru/mega_doc/norm_update_29032025/nomenklatura/0/sp_54_13330_2022_svod_pravil_zdaniya_zhilye_mnogokvartirnye.html" rel="noopener" target="_blank">СП 54.13330.2022 · пп. 7.23–7.27</a></li><li><a href="https://sudact.ru/law/postanovlenie-glavnogo-gosudarstvennogo-sanitarnogo-vracha-rf-ot_1430/sanpin-1.2.3685-21/v/gigienicheskie-normativy-fizicheskikh-faktorov-v/tablitsa-5.35/" rel="noopener" target="_blank">СанПиН 1.2.3685-21 · табл. 5.35</a></li><li><a href="https://sudact.ru/law/postanovlenie-glavnogo-gosudarstvennogo-sanitarnogo-vracha-rf-ot_1364/sanpin-2.1.3684-21/viii/" rel="noopener" target="_blank">СанПиН 2.1.3684-21 · п. 130</a></li></ul><p class="source-caption">Дата сверки в исходной памятке: 18.12.2026.</p></section>
+</main></body></html>
