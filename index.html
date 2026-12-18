@@ -1147,6 +1147,25 @@ const platformBase=(()=>{
   ],
   "materials": [
     {
+      "id": "technical-rooms-mkd",
+      "title": "Технические помещения МКД",
+      "type": "methods",
+      "label": "Интерактивный справочник",
+      "disc": [
+        "АР",
+        "ОВ",
+        "ВК",
+        "ЭОМ",
+        "СС",
+        "ПБ"
+      ],
+      "description": "Каталог технических помещений, матрица соседства, пожарные системы, отделка и нормативные ссылки. Шесть вкладок исходной таблицы без раздела «Аналоги и аналитика».",
+      "terms": "технические помещения МКД ИТП насосные электроснабжение электрощитовая ВРУ ТП вентиляция пожарные автостоянка матрица соседства шум отделка СП",
+      "url": "/base/technical-rooms.html",
+      "reader": "/base/technical-rooms.html",
+      "file": ""
+    },
+    {
       "id": "acoustic",
       "title": "Звукоизоляция МКД",
       "type": "memos",
@@ -1194,7 +1213,7 @@ const platformBase=(()=>{
     }
     return rows.map(m=>'<article class="bm-row"><div class="bm-copy"><div class="bm-meta"><span>'+escape(m.label)+'</span><span>'+m.disc.map(escape).join('</span><span>')+'</span></div>'
       +'<strong><a class="bm-open" href="'+escape(m.reader||m.url)+'">'+escape(m.title)+'</a></strong><p>'+escape(m.description)+'</p></div>'
-      +'<div class="bm-actions"><a class="bm-read" href="'+escape(m.reader||m.url)+'">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a><a class="bm-action" href="'+escape(m.url)+'" download="'+escape(m.file)+'" aria-label="Скачать PDF: '+escape(m.title)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>PDF</a></div></article>').join('');
+      +'<div class="bm-actions"><a class="bm-read" href="'+escape(m.reader||m.url)+'">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a>'+(m.file?'<a class="bm-action" href="'+escape(m.url)+'" download="'+escape(m.file)+'" aria-label="Скачать PDF: '+escape(m.title)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>PDF</a>':'')+'</div></article>').join('');
   }
   function refresh(root){
     try{sessionStorage.setItem(stateKey,JSON.stringify(state));}catch(e){}
