@@ -862,7 +862,12 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .base-catalog .bm-filter-panel{display:grid;gap:9px;margin-top:9px}
 .base-catalog .bm-filter-panel label{display:grid;gap:3px;font-size:12px;color:var(--muted)}
 .base-catalog .bm-filter-panel select{font:inherit;color:var(--ink-strong);background:var(--surface);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px}
-.base-catalog .bm-empty{padding:18px;color:var(--muted);font-size:14px}
+.base-catalog .bm-empty{padding:18px;color:var(--muted);font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.base-catalog .bm-empty p{margin:0}
+.base-catalog .bm-reset{border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;font:inherit;color:var(--ink-strong);background:var(--surface2);cursor:pointer}
+.base-catalog .bm-reset:hover{border-color:var(--accent)}
+.base-catalog .bm-filter-panel select{width:100%;min-width:0}
+@media(min-width:761px){.base-catalog .bm-tabs{flex-wrap:wrap}}
 .base-catalog .bm-list{display:grid;gap:10px;border:0;background:none;overflow:visible}
 .base-catalog .bm-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:17px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;transition:border-color .18s,background .18s;}
 .base-catalog .bm-row:hover {border-color:color-mix(in srgb,var(--accent) 42%,var(--line));}
@@ -1158,8 +1163,8 @@ const platformBase=(()=>{
     }
   ]
 };
-  const activeTypes=types.filter(([id])=>materials.some(m=>m.type===id));
-  const activeDisc=disc.filter(([id])=>materials.some(m=>m.disc.includes(id)));
+  const activeTypes=types;
+  const activeDisc=disc;
   const state={q:'',type:'',disc:''};
   const stateKey='platform-base-filters-v1';
   try{
@@ -1180,7 +1185,13 @@ const platformBase=(()=>{
     return materials.filter(m=>(!state.type||m.type===state.type)&&(!state.disc||m.disc.includes(state.disc))&&terms.every(t=>index.get(m.id).includes(t)));
   }
   function list(rows){
-    if(!rows.length) return '<div class="bm-empty">Ничего не найдено. Попробуйте другой запрос или сбросьте фильтры.</div>';
+    if(!rows.length){
+      const hasItems=materials.some(m=>(!state.type||m.type===state.type)&&(!state.disc||m.disc.includes(state.disc)));
+      const hasQuery=Boolean(normalize(state.q));
+      const message=hasItems&&hasQuery?'По запросу ничего не найдено.':'Материалов пока нет.';
+      const reset=state.type||state.disc||state.q?'<button type="button" class="bm-reset" data-bm-reset>'+(hasQuery?'Сбросить поиск и фильтры':'Сбросить фильтры')+'</button>':'';
+      return '<div class="bm-empty"><p>'+message+'</p>'+reset+'</div>';
+    }
     return rows.map(m=>'<article class="bm-row"><div class="bm-copy"><div class="bm-meta"><span>'+escape(m.label)+'</span><span>'+m.disc.map(escape).join('</span><span>')+'</span></div>'
       +'<strong><a class="bm-open" href="'+escape(m.reader||m.url)+'">'+escape(m.title)+'</a></strong><p>'+escape(m.description)+'</p></div>'
       +'<div class="bm-actions"><a class="bm-read" href="'+escape(m.reader||m.url)+'">Читать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></a><a class="bm-action" href="'+escape(m.url)+'" download="'+escape(m.file)+'" aria-label="Скачать PDF: '+escape(m.title)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>PDF</a></div></article>').join('');
@@ -1223,6 +1234,11 @@ const platformBase=(()=>{
   document.addEventListener('click',event=>{
     const root=event.target.closest('.base-catalog');
     if(!root)return;
+    if(event.target.closest('[data-bm-reset]')){
+      state.q='';state.type='';state.disc='';
+      const input=root.querySelector('[data-bm-query]');
+      input.value='';refresh(root);input.focus();return;
+    }
     const type=event.target.closest('[data-bm-type]');
     if(type){state.type=type.dataset.bmType;refresh(root);return;}
   });
