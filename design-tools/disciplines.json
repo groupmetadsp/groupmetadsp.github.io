@@ -22,7 +22,8 @@
     "masonry-sp15":"Проверка гибкости кирпичных стен и перегородок по СП 15.13330.2020",
     "lintels":"Спецификация перемычек для проёма",
     "temperature-joints":"Расчет расстояний между температурно-усадочными швами",
-    "rebar-cutting":"Раскрой арматуры"
+    "rebar-cutting":"Раскрой арматуры",
+    "floor-check":"Полы: проверка и построение"
   },
   "assignments": {
     "apartment-catalog":["architecture","design"],
@@ -36,6 +37,7 @@
     "masonry-sp15":["structures","architecture"],
     "lintels":["structures","architecture"],
     "temperature-joints":["structures"],
-    "rebar-cutting":["structures"]
+    "rebar-cutting":["structures"],
+    "floor-check":["architecture","structures"]
   }
 }

@@ -33,8 +33,15 @@
     const tools = source.tools.find(section => section.id === 'meta-design-tools').materials
       .filter(tool => !tool.archived && /^\/(?!\/)/.test(tool.url))
       .map(tool => ({...tool, pageTitle: defaults.toolTitles?.[tool.id]}));
+    // A newly published floor tool must appear in АР/КР even while the
+    // shared catalog still has its previous revision. A deliberate remote
+    // assignment (including an empty array) remains authoritative.
+    const settings = remote.entry?.settings || defaults;
+    const effectiveSettings = settings.assignments && !Object.hasOwn(settings.assignments, 'floor-check')
+      ? {...settings, assignments: {...settings.assignments, 'floor-check': defaults.assignments?.['floor-check'] || []}}
+      : settings;
     return {
-      tools, settings: remote.entry?.settings || defaults,
+      tools, settings: effectiveSettings,
       revision: remote.entry?.revision || 0, available: remote.available
     };
   };
