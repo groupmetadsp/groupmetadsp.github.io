@@ -650,7 +650,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
  opacity:1!important;
 }
 </style>
-<meta name="platform-release" content="2026-11-18-full-catalog-export-v2">
+<meta name="platform-release" content="2026-12-24-winter-trail">
 <style>
 .mobile-menu-toggle,.mobile-settings,.tool-mobile-description{display:none}
 @media(max-width:760px){
@@ -1627,6 +1627,64 @@ render();
 </script>
 
 <script id="platform-new-year-snow">(()=>{const layer=document.createElement('div');layer.className='ny-snow';layer.setAttribute('aria-hidden','true');const n=innerWidth<700?24:48;for(let i=0;i<n;i++){const f=document.createElement('i');f.className='ny-flake';const size=2+Math.random()*4;f.style.cssText='left:'+Math.random()*100+'%;width:'+size+'px;height:'+size+'px;animation-duration:'+(9+Math.random()*14)+'s;animation-delay:-'+Math.random()*23+'s;--s:'+((Math.random()-.5)*100)+'px;--o:'+(0.25+Math.random()*.55);layer.appendChild(f)}document.body.appendChild(layer)})();</script>
+<script id="winter-trail">
+(()=>{
+ const demo=new URLSearchParams(location.search).get('snow')==='1';
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const home=()=>!document.hidden && document.querySelector('.home-title-line')?.getClientRects().length && !document.querySelector('dialog[open]');
+ function run(){
+   if(!home()||reduce.matches&&!demo){setTimeout(run,8000);return}
+   const el=document.createElement('canvas'), w=innerWidth,h=215,d=Math.min(devicePixelRatio,2);
+   el.width=w*d;el.height=h*d;el.setAttribute('aria-hidden','true');
+   el.style.cssText='position:fixed;bottom:0;left:0;width:100%;height:215px;pointer-events:none;z-index:1000';
+   document.body.append(el);
+   const c=el.getContext('2d'),start=performance.now(),{sin,cos,PI}=Math;
+   c.scale(d,d);
+   const count=Math.max(6,Math.min(18,Math.round(w/72))),size=w<600?.8:1;
+   function dot(x,y,r,b=r,a=0){c.beginPath();c.ellipse(x,y,r,b,a,0,2*PI);c.fill()}
+   function shape(path,color,stroke){
+     const p=new Path2D(path);c.fillStyle=color;c.fill(p);
+     if(stroke){c.strokeStyle=stroke;c.lineWidth=1.2;c.stroke(p)}
+   }
+   function frame(now){
+     const t=(now-start)/1000;
+     if(!home()||t>8||reduce.matches&&!demo){el.remove();setTimeout(run,150000+Math.random()*60000);return}
+     c.clearRect(0,0,w,h);
+     const progress=reduce.matches?.5:t/6;
+     for(let i=0;i<count;i++){
+       const u=(i+.5)/count,age=(progress* (w+220)-110-w*u)/((w+220)/6);
+       if(!reduce.matches&&(age<0||age>2.65))continue;
+       c.save();c.translate(w*u,168+13*sin(6*u)+(i%2?12:-12));c.rotate(PI/2+(i%2?.13:-.13));c.scale(size,size);
+       c.globalAlpha=reduce.matches?.5:.66*Math.min(1,age*9,(2.65-age)*.9);
+       c.shadowColor='#fff';c.shadowOffsetY=2;c.shadowBlur=2;
+       shape('M-10 7 Q-5 -4 0 0 Q5 -4 10 7 Q14 16 5 13 Q0 16 -5 13 Q-14 16 -10 7','#47627d');
+       for(let j=0;j<4;j++)dot((j-1.5)*7,j===0||j===3?-4:-10,3.2,4.7,(j-1.5)*.24);
+       c.restore()
+     }
+     c.save();c.translate(progress*(w+220)-110,166+12*sin(progress*6));c.scale(size,size);
+     const a=reduce.matches?2:t*4;
+     for(let i=0;i<118;i++){
+       const z=(i*.618+a*.046)%1,phi=a*1.7+i*2.4-z*4;
+       c.fillStyle=i%3?'#ffffffde':'#84baddbb';
+       dot((16+59*z)*cos(phi)+z*18,-158*z+9*sin(phi),1+i%4*.53)
+     }
+     for(let i=0;i<13;i++){
+       const p=a+i*2.4;c.save();c.translate(61*cos(p),-72+54*sin(i*7+a*.46));c.rotate(p*.8);
+       shape('M-19 0 L2 -2 L18 -1 L2 0 Z','#ffdc78','#bc8126');c.restore()
+     }
+     c.translate(25*sin(a),-80+24*cos(a*.7));c.rotate(a*.55);
+     shape('M-3 -28 L4 -28 Q2 5 7 30 Q3 35 -3 32 Q-1 16 -3 -28','#ba7542','#613b29');
+     const steel=c.createLinearGradient(-8,-30,18,-10);
+     steel.addColorStop(0,'#445868');steel.addColorStop(.52,'#d7e5ef');steel.addColorStop(1,'#667d92');
+     shape('M-10 -26 L5 -26 L20 -32 Q26 -20 20 -7 L5 -14 L-10 -14Z',steel,'#30495e');
+     shape('M17 -30 L20 -31 Q25 -20 20 -8 L17 -10 Q21 -20 17 -30','#fff');
+     c.restore();requestAnimationFrame(frame)
+   }
+   requestAnimationFrame(frame)
+ }
+ setTimeout(run,demo?350:12000);
+})();
+</script>
 </body>
 </html>
 
